@@ -19,7 +19,9 @@ android {
         applicationId = "com.example.it_lingo"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // Tối thiểu API 24 theo url_launcher, image_picker, shared_preferences
+        // (cũng đáp ứng mobile_scanner >= 23, mlkit và flutter_tts >= 21).
+        minSdk = 24
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
