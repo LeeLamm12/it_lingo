@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:it_lingo/models/term.dart';
+import 'package:it_lingo/screens/term_form_screen.dart';
 
 Map<String, Object?> _validJsonItem({
   String id = 'sec_phishing',
@@ -217,6 +218,70 @@ void main() {
           reason: 'Ngành $major cần ít nhất 5 thuật ngữ',
         );
       }
+    });
+  });
+
+  group('buildTermFromForm / parseAliasesInput', () {
+    test('parseAliasesInput trim khoảng trắng và bỏ phần tử rỗng', () {
+      expect(
+        parseAliasesInput('  XSS , , script injection,  ,Cross-site  '),
+        ['XSS', 'script injection', 'Cross-site'],
+      );
+      expect(parseAliasesInput(' ,  , '), isEmpty);
+    });
+
+    test('tạo mới sinh id user_<timestamp> và trim dữ liệu', () {
+      final created = buildTermFromForm(
+        term: '  VPN  ',
+        definition: '  Mạng riêng ảo.  ',
+        major: 'network',
+        example: '  Kết nối công ty từ xa.  ',
+        sourceUrl: '  https://csrc.nist.gov/glossary  ',
+        aliasesText: ' mạng riêng ảo , , Virtual Private Network ',
+        timestampMs: 1700000000000,
+      );
+
+      expect(created.id, 'user_1700000000000');
+      expect(created.term, 'VPN');
+      expect(created.definition, 'Mạng riêng ảo.');
+      expect(created.major, 'network');
+      expect(created.example, 'Kết nối công ty từ xa.');
+      expect(created.sourceUrl, 'https://csrc.nist.gov/glossary');
+      expect(created.aliases, ['mạng riêng ảo', 'Virtual Private Network']);
+      expect(created.related, isEmpty);
+      expect(created.isFavorite, isFalse);
+      expect(created.wrongCount, 0);
+      expect(created.correctStreak, 0);
+    });
+
+    test('sửa giữ nguyên id, related, isFavorite, wrongCount, correctStreak', () {
+      const existing = Term(
+        id: 'sec_xss',
+        term: 'XSS',
+        definition: 'Định nghĩa cũ.',
+        major: 'security',
+        related: ['sec_sql_injection'],
+        isFavorite: true,
+        wrongCount: 3,
+        correctStreak: 2,
+      );
+
+      final updated = buildTermFromForm(
+        existing: existing,
+        term: 'Cross-Site Scripting',
+        definition: 'Định nghĩa mới.',
+        major: 'security',
+        aliasesText: 'XSS, ',
+      );
+
+      expect(updated.id, 'sec_xss');
+      expect(updated.term, 'Cross-Site Scripting');
+      expect(updated.definition, 'Định nghĩa mới.');
+      expect(updated.aliases, ['XSS']);
+      expect(updated.related, ['sec_sql_injection']);
+      expect(updated.isFavorite, isTrue);
+      expect(updated.wrongCount, 3);
+      expect(updated.correctStreak, 2);
     });
   });
 }
