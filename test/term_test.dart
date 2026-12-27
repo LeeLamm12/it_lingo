@@ -1,0 +1,222 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:it_lingo/models/term.dart';
+
+Map<String, Object?> _validJsonItem({
+  String id = 'sec_phishing',
+  String term = 'Phishing',
+  String definition = 'Lừa đảo trực tuyến để đánh cắp thông tin.',
+  String major = 'security',
+  Object? example = 'Ví dụ email giả mạo.',
+  Object? sourceUrl = 'https://attack.mitre.org/techniques/T1566/',
+  Object? aliases = const ['lừa đảo'],
+  Object? related = const <String>[],
+}) =>
+    {
+      'id': id,
+      'term': term,
+      'definition': definition,
+      'major': major,
+      'example': example,
+      'source_url': sourceUrl,
+      'aliases': aliases,
+      'related': related,
+    };
+
+void main() {
+  group('Term toMap / fromMap / copyWith', () {
+    test('chuyển đổi qua lại giữ nguyên toàn bộ thuộc tính', () {
+      const original = Term(
+        id: 'pro_recursion',
+        term: 'Recursion',
+        definition: 'Hàm tự gọi lại chính nó.',
+        major: 'programming',
+        example: 'Tính giai thừa.',
+        sourceUrl: 'https://developer.mozilla.org/en-US/docs/Glossary/Recursion',
+        aliases: ['đệ quy'],
+        related: ['pro_closure'],
+        isFavorite: true,
+        wrongCount: 2,
+        correctStreak: 3,
+      );
+
+      final restored = Term.fromMap(original.toMap());
+
+      expect(restored.id, original.id);
+      expect(restored.term, original.term);
+      expect(restored.definition, original.definition);
+      expect(restored.major, original.major);
+      expect(restored.example, original.example);
+      expect(restored.sourceUrl, original.sourceUrl);
+      expect(restored.aliases, original.aliases);
+      expect(restored.related, original.related);
+      expect(restored.isFavorite, original.isFavorite);
+      expect(restored.wrongCount, original.wrongCount);
+      expect(restored.correctStreak, original.correctStreak);
+    });
+
+    test('copyWith cập nhật được cả sourceUrl, aliases và related', () {
+      const original = Term(
+        id: 'net_dns',
+        term: 'DNS',
+        definition: 'Phân giải tên miền.',
+        major: 'network',
+      );
+
+      final updated = original.copyWith(
+        sourceUrl: 'https://datatracker.ietf.org/doc/html/rfc1035',
+        aliases: ['Domain Name System'],
+        related: ['net_tcp'],
+        isFavorite: true,
+      );
+
+      expect(updated.id, original.id);
+      expect(updated.term, original.term);
+      expect(updated.sourceUrl, 'https://datatracker.ietf.org/doc/html/rfc1035');
+      expect(updated.aliases, ['Domain Name System']);
+      expect(updated.related, ['net_tcp']);
+      expect(updated.isFavorite, isTrue);
+      // Bản gốc không bị thay đổi.
+      expect(original.sourceUrl, '');
+      expect(original.aliases, isEmpty);
+      expect(original.related, isEmpty);
+    });
+  });
+
+  group('decodeTerms', () {
+    test('đọc dữ liệu hợp lệ thành công', () {
+      final source = jsonEncode([_validJsonItem()]);
+      final terms = decodeTerms(source);
+
+      expect(terms, hasLength(1));
+      expect(terms.first.id, 'sec_phishing');
+      expect(terms.first.sourceUrl, 'https://attack.mitre.org/techniques/T1566/');
+      expect(terms.first.aliases, ['lừa đảo']);
+      expect(terms.first.related, isEmpty);
+      expect(terms.first.isFavorite, isFalse);
+      expect(terms.first.wrongCount, 0);
+      expect(terms.first.correctStreak, 0);
+    });
+
+    test('ném FormatException khi chuỗi không phải JSON hợp lệ', () {
+      expect(() => decodeTerms('{không hợp lệ'), throwsFormatException);
+    });
+
+    test('ném FormatException khi gốc JSON không phải List', () {
+      expect(() => decodeTerms(jsonEncode(_validJsonItem())), throwsFormatException);
+    });
+
+    test('ném FormatException khi có phần tử không phải Map', () {
+      final source = jsonEncode([_validJsonItem(), 'sai kiểu']);
+      expect(() => decodeTerms(source), throwsFormatException);
+    });
+
+    test('ném FormatException khi thiếu khóa hoặc sai kiểu chuỗi', () {
+      final missingKey = _validJsonItem()..remove('example');
+      expect(() => decodeTerms(jsonEncode([missingKey])), throwsFormatException);
+
+      final wrongType = _validJsonItem(sourceUrl: 123);
+      expect(() => decodeTerms(jsonEncode([wrongType])), throwsFormatException);
+    });
+
+    test('ném FormatException khi id rỗng hoặc trùng', () {
+      expect(
+        () => decodeTerms(jsonEncode([_validJsonItem(id: '   ')])),
+        throwsFormatException,
+      );
+
+      final dup = jsonEncode([
+        _validJsonItem(id: 'sec_phishing'),
+        _validJsonItem(id: 'sec_phishing', term: 'Khác'),
+      ]);
+      expect(() => decodeTerms(dup), throwsFormatException);
+    });
+
+    test('ném FormatException khi term hoặc definition rỗng', () {
+      expect(
+        () => decodeTerms(jsonEncode([_validJsonItem(term: '')])),
+        throwsFormatException,
+      );
+      expect(
+        () => decodeTerms(jsonEncode([_validJsonItem(definition: '  ')])),
+        throwsFormatException,
+      );
+    });
+
+    test('ném FormatException khi major không hợp lệ', () {
+      expect(
+        () => decodeTerms(jsonEncode([_validJsonItem(major: 'ai')])),
+        throwsFormatException,
+      );
+    });
+
+    test('ném FormatException khi aliases hoặc related không phải mảng chuỗi', () {
+      expect(
+        () => decodeTerms(jsonEncode([_validJsonItem(aliases: 'not a list')])),
+        throwsFormatException,
+      );
+      expect(
+        () => decodeTerms(jsonEncode([_validJsonItem(aliases: ['ok', 42])])),
+        throwsFormatException,
+      );
+      expect(
+        () => decodeTerms(jsonEncode([_validJsonItem(related: 'net_dns')])),
+        throwsFormatException,
+      );
+      expect(
+        () => decodeTerms(jsonEncode([_validJsonItem(related: [null])])),
+        throwsFormatException,
+      );
+    });
+
+    test('không nạp một phần khi mục sau bị sai', () {
+      final badSecond = jsonEncode([
+        _validJsonItem(id: 'sec_one'),
+        _validJsonItem(id: 'sec_two', major: 'invalid'),
+      ]);
+      expect(() => decodeTerms(badSecond), throwsFormatException);
+    });
+  });
+
+  group('assets/terms.json', () {
+    test('đọc hợp lệ và đạt mọi ràng buộc dữ liệu', () {
+      final raw = File('assets/terms.json').readAsStringSync();
+      final terms = decodeTerms(raw);
+
+      expect(terms.length, greaterThanOrEqualTo(15));
+
+      final countByMajor = <String, int>{
+        for (final major in validMajors) major: 0,
+      };
+      final allIds = terms.map((t) => t.id).toSet();
+
+      for (final t in terms) {
+        countByMajor[t.major] = (countByMajor[t.major] ?? 0) + 1;
+
+        expect(
+          t.sourceUrl.isEmpty || t.sourceUrl.startsWith('https://'),
+          isTrue,
+          reason: '${t.id} có source_url không hợp lệ: ${t.sourceUrl}',
+        );
+
+        for (final relatedId in t.related) {
+          expect(
+            allIds.contains(relatedId),
+            isTrue,
+            reason: '${t.id} trỏ tới related id không tồn tại: $relatedId',
+          );
+        }
+      }
+
+      for (final major in validMajors) {
+        expect(
+          countByMajor[major],
+          greaterThanOrEqualTo(5),
+          reason: 'Ngành $major cần ít nhất 5 thuật ngữ',
+        );
+      }
+    });
+  });
+}

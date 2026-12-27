@@ -1,0 +1,152 @@
+[
+  {
+    "id": "sec_phishing",
+    "term": "Phishing",
+    "definition": "Hình thức lừa đảo qua email, tin nhắn hoặc website giả mạo để đánh cắp mật khẩu và thông tin nhạy cảm.",
+    "major": "security",
+    "example": "Email giả danh ngân hàng yêu cầu bấm vào liên kết để xác minh tài khoản.",
+    "source_url": "https://attack.mitre.org/techniques/T1566/",
+    "aliases": ["lừa đảo trực tuyến", "tấn công giả mạo"],
+    "related": ["sec_ransomware", "net_dns"]
+  },
+  {
+    "id": "sec_sql_injection",
+    "term": "SQL Injection",
+    "definition": "Lỗ hổng bảo mật khi kẻ tấn công chèn câu lệnh SQL độc hại vào dữ liệu đầu vào để thao tác trái phép cơ sở dữ liệu.",
+    "major": "security",
+    "example": "Nhập ' OR '1'='1 vào ô đăng nhập khi ứng dụng không dùng truy vấn có tham số.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/SQL_injection",
+    "aliases": ["SQLi"],
+    "related": ["sec_xss", "pro_api"]
+  },
+  {
+    "id": "sec_xss",
+    "term": "Cross-Site Scripting",
+    "definition": "Lỗ hổng cho phép kẻ tấn công chèn mã script độc hại vào trang web để chạy trên trình duyệt của người dùng khác.",
+    "major": "security",
+    "example": "Bình luận chứa thẻ <script> bị hiển thị trực tiếp mà không mã hóa ký tự đặc biệt.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Cross-site_scripting",
+    "aliases": ["XSS"],
+    "related": ["sec_sql_injection", "net_http"]
+  },
+  {
+    "id": "sec_ransomware",
+    "term": "Ransomware",
+    "definition": "Mã độc mã hóa dữ liệu trên thiết bị hoặc mạng và đòi tiền chuộc để khôi phục quyền truy cập.",
+    "major": "security",
+    "example": "Người dùng mở tệp đính kèm lạ khiến toàn bộ tài liệu trong máy bị khóa.",
+    "source_url": "https://attack.mitre.org/techniques/T1486/",
+    "aliases": ["mã độc tống tiền"],
+    "related": ["sec_phishing", "sec_encryption"]
+  },
+  {
+    "id": "sec_encryption",
+    "term": "Encryption",
+    "definition": "Quá trình biến dữ liệu gốc (bản rõ) thành dạng không đọc được (bản mã) bằng thuật toán và khóa mật mã.",
+    "major": "security",
+    "example": "Dữ liệu lưu trong máy được mã hóa bằng thuật toán AES để người lạ không đọc được.",
+    "source_url": "https://csrc.nist.gov/glossary/term/encryption",
+    "aliases": ["mã hóa"],
+    "related": ["net_tls", "sec_ransomware"]
+  },
+  {
+    "id": "pro_recursion",
+    "term": "Recursion",
+    "definition": "Kỹ thuật một hàm tự gọi lại chính nó để giải bài toán nhỏ hơn cho đến khi gặp điều kiện dừng.",
+    "major": "programming",
+    "example": "Hàm tính giai thừa n! gọi lại chính nó với n - 1 và dừng khi n <= 1.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Recursion",
+    "aliases": ["đệ quy"],
+    "related": ["pro_closure"]
+  },
+  {
+    "id": "pro_api",
+    "term": "API",
+    "definition": "Tập hợp các quy tắc và giao diện cho phép các phần mềm hoặc ứng dụng giao tiếp với nhau.",
+    "major": "programming",
+    "example": "Ứng dụng di động gửi yêu cầu qua API để lấy danh sách sản phẩm từ máy chủ.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/API",
+    "aliases": ["Application Programming Interface", "giao diện lập trình ứng dụng"],
+    "related": ["net_http", "pro_json"]
+  },
+  {
+    "id": "pro_asynchronous",
+    "term": "Asynchronous",
+    "definition": "Cách thực thi không chặn luồng chính, cho phép chương trình tiếp tục việc khác trong khi chờ tác vụ hoàn tất.",
+    "major": "programming",
+    "example": "Trong Dart, dùng async/await với Future để đọc cơ sở dữ liệu mà không treo giao diện.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Asynchronous",
+    "aliases": ["bất đồng bộ", "async"],
+    "related": ["pro_api", "pro_closure"]
+  },
+  {
+    "id": "pro_closure",
+    "term": "Closure",
+    "definition": "Hàm ghi nhớ và truy cập được các biến trong phạm vi bao quanh nó ngay cả khi hàm ngoài đã chạy xong.",
+    "major": "programming",
+    "example": "Hàm tạo bộ đếm trả về một hàm con vẫn giữ lại giá trị biến đếm ban đầu.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
+    "aliases": ["bao đóng"],
+    "related": ["pro_recursion", "pro_asynchronous"]
+  },
+  {
+    "id": "pro_json",
+    "term": "JSON",
+    "definition": "Định dạng trao đổi dữ liệu dạng văn bản nhẹ, dễ đọc với người và dễ phân tích với máy tính.",
+    "major": "programming",
+    "example": "{\"id\": \"net_dns\", \"term\": \"DNS\"} là một đối tượng JSON hợp lệ.",
+    "source_url": "https://datatracker.ietf.org/doc/html/rfc8259",
+    "aliases": ["JavaScript Object Notation"],
+    "related": ["pro_api", "net_http"]
+  },
+  {
+    "id": "net_dns",
+    "term": "DNS",
+    "definition": "Hệ thống phân giải tên miền dễ nhớ thành địa chỉ IP để thiết bị kết nối đến đúng máy chủ.",
+    "major": "network",
+    "example": "DNS chuyển tên miền example.com thành địa chỉ IP tương ứng trước khi tải trang web.",
+    "source_url": "https://datatracker.ietf.org/doc/html/rfc1035",
+    "aliases": ["Domain Name System", "hệ thống tên miền"],
+    "related": ["net_tcp", "sec_phishing"]
+  },
+  {
+    "id": "net_tcp",
+    "term": "TCP",
+    "definition": "Giao thức tầng giao vận hướng kết nối, đảm bảo dữ liệu truyền đi tin cậy, đúng thứ tự và không bị mất.",
+    "major": "network",
+    "example": "TCP thực hiện bắt tay ba bước SYN, SYN-ACK, ACK trước khi gửi dữ liệu.",
+    "source_url": "https://datatracker.ietf.org/doc/html/rfc9293",
+    "aliases": ["Transmission Control Protocol"],
+    "related": ["net_http", "net_tls"]
+  },
+  {
+    "id": "net_http",
+    "term": "HTTP",
+    "definition": "Giao thức tầng ứng dụng dùng để gửi yêu cầu và nhận phản hồi dữ liệu giữa máy khách (client, ví dụ trình duyệt) và máy chủ.",
+    "major": "network",
+    "example": "Trình duyệt gửi yêu cầu GET để tải nội dung trang web và nhận mã trạng thái 200 OK.",
+    "source_url": "https://datatracker.ietf.org/doc/html/rfc9110",
+    "aliases": ["Hypertext Transfer Protocol"],
+    "related": ["net_tcp", "net_tls", "pro_api"]
+  },
+  {
+    "id": "net_tls",
+    "term": "TLS",
+    "definition": "Giao thức mật mã giúp bảo mật dữ liệu truyền qua mạng, chống nghe lén và giả mạo kết nối.",
+    "major": "network",
+    "example": "HTTPS sử dụng TLS để mã hóa dữ liệu trao đổi giữa trình duyệt và máy chủ web.",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc9846.html",
+    "aliases": ["Transport Layer Security"],
+    "related": ["net_http", "sec_encryption"]
+  },
+  {
+    "id": "net_firewall",
+    "term": "Firewall",
+    "definition": "Hệ thống phần cứng hoặc phần mềm kiểm soát lưu lượng mạng vào ra dựa trên các quy tắc bảo mật.",
+    "major": "network",
+    "example": "Tường lửa chặn mọi kết nối từ bên ngoài vào cổng 22 của máy chủ nội bộ.",
+    "source_url": "https://csrc.nist.gov/glossary/term/firewall",
+    "aliases": ["tường lửa"],
+    "related": ["net_tcp", "sec_ransomware"]
+  }
+]
