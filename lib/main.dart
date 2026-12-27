@@ -2,8 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'config/const.dart';
+import 'providers/settings_provider.dart';
 import 'providers/term_provider.dart';
-import 'widgets/term_loader.dart';
+import 'widgets/app_gate.dart';
 
 void main() {
   runApp(const ItLingoApp());
@@ -17,6 +18,7 @@ class ItLingoApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => TermProvider()),
+        ChangeNotifierProvider(create: (_) => SettingsProvider()),
       ],
       child: MaterialApp(
         title: AppConst.appName,
@@ -28,7 +30,7 @@ class ItLingoApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
         themeMode: ThemeMode.system,
-        home: const TermLoader(),
+        home: const AppGate(),
       ),
     );
   }
