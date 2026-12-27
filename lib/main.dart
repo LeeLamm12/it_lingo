@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import 'config/const.dart';
-import 'screens/main_screen.dart';
+import 'providers/term_provider.dart';
+import 'widgets/term_loader.dart';
 
 void main() {
   runApp(const ItLingoApp());
@@ -12,17 +14,22 @@ class ItLingoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: AppConst.appName,
-      theme: ThemeData(
-        colorSchemeSeed: AppColors.seed,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => TermProvider()),
+      ],
+      child: MaterialApp(
+        title: AppConst.appName,
+        theme: ThemeData(
+          colorSchemeSeed: AppColors.seed,
+        ),
+        darkTheme: ThemeData(
+          colorSchemeSeed: AppColors.seed,
+          brightness: Brightness.dark,
+        ),
+        themeMode: ThemeMode.system,
+        home: const TermLoader(),
       ),
-      darkTheme: ThemeData(
-        colorSchemeSeed: AppColors.seed,
-        brightness: Brightness.dark,
-      ),
-      themeMode: ThemeMode.system,
-      home: const MainScreen(),
     );
   }
 }
