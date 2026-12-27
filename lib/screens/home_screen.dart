@@ -6,7 +6,9 @@ import '../models/term.dart';
 import '../providers/settings_provider.dart';
 import '../providers/term_provider.dart';
 import '../widgets/term_tile.dart';
+import 'favorites_screen.dart';
 import 'term_detail_screen.dart';
+import 'term_form_screen.dart';
 
 /// Màn hình danh sách thuật ngữ, mặc định lọc theo chuyên ngành đã chọn (F3).
 /// Bộ lọc nằm trong state cục bộ nên đổi bộ lọc không ghi đè ngành đã lưu.
@@ -44,7 +46,35 @@ class _HomeScreenState extends State<HomeScreen> {
         : allTerms.where((t) => t.major == _filterMajor).toList();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Trang chủ')),
+      appBar: AppBar(
+        title: const Text('Trang chủ'),
+        actions: [
+          IconButton(
+            tooltip: 'Yêu thích',
+            icon: const Icon(Icons.favorite_outline),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const FavoritesScreen(),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        tooltip: 'Thêm thuật ngữ',
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const TermFormScreen(),
+            ),
+          );
+        },
+        child: const Icon(Icons.add),
+      ),
       body: Column(
         children: [
           SingleChildScrollView(
