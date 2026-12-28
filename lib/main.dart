@@ -20,17 +20,29 @@ class ItLingoApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => TermProvider()),
         ChangeNotifierProvider(create: (_) => SettingsProvider()),
       ],
-      child: MaterialApp(
-        title: AppConst.appName,
-        theme: ThemeData(
-          colorSchemeSeed: AppColors.seed,
-        ),
-        darkTheme: ThemeData(
-          colorSchemeSeed: AppColors.seed,
-          brightness: Brightness.dark,
-        ),
-        themeMode: ThemeMode.system,
-        home: const AppGate(),
+      child: Consumer<SettingsProvider>(
+        builder: (context, settings, _) {
+          return MaterialApp(
+            title: AppConst.appName,
+            theme: ThemeData(
+              colorSchemeSeed: AppColors.seed,
+            ),
+            darkTheme: ThemeData(
+              colorSchemeSeed: AppColors.seed,
+              brightness: Brightness.dark,
+            ),
+            themeMode: settings.themeMode,
+            builder: (context, child) {
+              return MediaQuery(
+                data: MediaQuery.of(context).copyWith(
+                  textScaler: TextScaler.linear(settings.fontScale),
+                ),
+                child: child ?? const SizedBox.shrink(),
+              );
+            },
+            home: const AppGate(),
+          );
+        },
       ),
     );
   }

@@ -5,13 +5,15 @@ import '../config/const.dart';
 import '../models/term.dart';
 import '../providers/settings_provider.dart';
 import '../providers/term_provider.dart';
+import '../widgets/term_search_delegate.dart';
 import '../widgets/term_tile.dart';
 import 'favorites_screen.dart';
 import 'term_detail_screen.dart';
 import 'term_form_screen.dart';
 
-/// Màn hình danh sách thuật ngữ, mặc định lọc theo chuyên ngành đã chọn (F3).
-/// Bộ lọc nằm trong state cục bộ nên đổi bộ lọc không ghi đè ngành đã lưu.
+/// Màn hình danh sách thuật ngữ, mặc định lọc theo chuyên ngành đã chọn (F3, F5).
+/// Bộ lọc nằm trong state cục bộ nên đổi chip lọc không ghi đè ngành đã lưu.
+/// Khi đổi ngành ưu tiên trong Cài đặt, bộ lọc mặc định tự cập nhật theo ngành mới.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -22,11 +24,13 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   // null nghĩa là hiển thị "Tất cả".
   String? _filterMajor;
+  String? _lastSavedMajor;
 
   @override
   void initState() {
     super.initState();
-    _filterMajor = context.read<SettingsProvider>().selectedMajor;
+    _lastSavedMajor = context.read<SettingsProvider>().selectedMajor;
+    _filterMajor = _lastSavedMajor;
   }
 
   void _openDetail(Term term) {
@@ -38,8 +42,21 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  void _openSearch() {
+    showSearch<Term?>(
+      context: context,
+      delegate: TermSearchDelegate(),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final savedMajor = context.watch<SettingsProvider>().selectedMajor;
+    if (savedMajor != _lastSavedMajor) {
+      _lastSavedMajor = savedMajor;
+      _filterMajor = savedMajor;
+    }
+
     final allTerms = context.watch<TermProvider>().terms;
     final filteredTerms = _filterMajor == null
         ? allTerms
@@ -49,6 +66,11 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Trang chủ'),
         actions: [
+          IconButton(
+            tooltip: 'Tìm kiếm',
+            icon: const Icon(Icons.search),
+            onPressed: _openSearch,
+          ),
           IconButton(
             tooltip: 'Yêu thích',
             icon: const Icon(Icons.favorite_outline),
@@ -118,7 +140,13 @@ class _HomeScreenState extends State<HomeScreen> {
           Expanded(
             child: filteredTerms.isEmpty
                 ? const Center(
-                    child: Text('Chưa có thuật ngữ'),
+                    child: Padding(
+                      padding: EdgeInsets.all(AppSpacing.md),
+                      child: Text(
+                        'Chưa có thuật ngữ',
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
                   )
                 : ListView.builder(
                     padding: const EdgeInsets.only(
