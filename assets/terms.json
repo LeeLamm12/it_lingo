@@ -369,7 +369,7 @@
     "definition": "Hiện tượng mô hình quá đơn giản hoặc chưa huấn luyện đủ nên không nắm bắt được quy luật dữ liệu, cho kết quả kém cả trên tập huấn luyện lẫn kiểm thử.",
     "major": "ai",
     "example": "Dùng đường thẳng để khớp dữ liệu có xu hướng cong phức tạp.",
-    "source_url": "",
+    "source_url": "https://developers.google.com/machine-learning/glossary/fundamentals",
     "aliases": [
       "chưa khớp",
       "dưới khớp"
@@ -417,7 +417,7 @@
     "definition": "Thuộc tính hoặc biến đầu vào dùng để mô tả dữ liệu và giúp mô hình học máy đưa ra dự đoán.",
     "major": "ai",
     "example": "Trong bài toán dự đoán điểm thi, số giờ tự học và điểm giữa kỳ là các đặc trưng.",
-    "source_url": "",
+    "source_url": "https://developers.google.com/machine-learning/guides/rules-of-ml",
     "aliases": [
       "đặc trưng"
     ],
@@ -585,7 +585,7 @@
     "definition": "Bộ phận đo một đại lượng vật lý như nhiệt độ hoặc độ ẩm và chuyển kết quả thành tín hiệu.",
     "major": "iot",
     "example": "Cảm biến đo nhiệt độ phòng mỗi phút.",
-    "source_url": "https://www.ibm.com/think/topics/operational-technology",
+    "source_url": "https://csrc.nist.gov/glossary/term/sensor",
     "aliases": [
       "cảm biến"
     ],
@@ -600,7 +600,7 @@
     "definition": "Bộ phận biến tín hiệu điều khiển thành chuyển động hoặc tác động vật lý.",
     "major": "iot",
     "example": "Bộ chấp hành mở van nước khi nhận lệnh.",
-    "source_url": "https://www.ibm.com/think/topics/operational-technology",
+    "source_url": "https://csrc.nist.gov/glossary/term/actuator",
     "aliases": [
       "bộ chấp hành"
     ],
@@ -814,7 +814,7 @@
     "definition": "Việc thu thập và truyền số đo hoặc trạng thái từ thiết bị đến hệ thống theo dõi từ xa.",
     "major": "iot",
     "example": "Trạm đo gửi nhiệt độ và mức pin về bảng theo dõi.",
-    "source_url": "https://aws.amazon.com/blogs/database/understanding-time-series-data-and-why-it-matters/",
+    "source_url": "https://csrc.nist.gov/glossary/term/telemetry",
     "aliases": [
       "đo từ xa"
     ],
@@ -1917,10 +1917,10 @@
     "term": "Gateway",
     "definition": "Thành phần làm điểm kết nối để dữ liệu đi từ một mạng sang mạng khác.",
     "major": "network",
-    "example": "Một cổng mạng nối mạng nội bộ với mạng bên ngoài.",
-    "source_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-in-vpc.html",
+    "example": "Gateway nối mạng nội bộ của công ty với mạng bên ngoài.",
+    "source_url": "https://csrc.nist.gov/glossary/term/gateway",
     "aliases": [
-      "cổng mạng"
+      "cổng kết nối mạng"
     ],
     "related": [
       "net_router",
@@ -1933,7 +1933,7 @@
     "definition": "Phần mềm độc hại được tạo ra để phá hoại, đánh cắp dữ liệu hoặc chiếm quyền điều khiển thiết bị.",
     "major": "security",
     "example": "Cài phần mềm crack rồi máy bị cài ngầm chương trình lấy mật khẩu.",
-    "source_url": "",
+    "source_url": "https://csrc.nist.gov/glossary/term/malware",
     "aliases": [
       "Mã độc",
       "Phần mềm độc hại"
@@ -1950,7 +1950,7 @@
     "definition": "Mã độc giả dạng phần mềm hợp pháp để lừa người dùng tự cài vào máy.",
     "major": "security",
     "example": "Một ứng dụng đèn pin giả lặng lẽ đọc tin nhắn chứa mã OTP.",
-    "source_url": "",
+    "source_url": "https://csrc.nist.gov/glossary/term/trojan_horse",
     "aliases": [
       "Trojan horse",
       "Ngựa thành Troy"
@@ -1966,7 +1966,7 @@
     "definition": "Mã độc tự nhân bản và lây qua mạng sang máy khác mà không cần người dùng mở tệp.",
     "major": "security",
     "example": "Sâu WannaCry lây giữa các máy chưa vá lỗi trong cùng mạng.",
-    "source_url": "",
+    "source_url": "https://csrc.nist.gov/glossary/term/worm",
     "aliases": [
       "Sâu máy tính"
     ],
@@ -1981,7 +1981,7 @@
     "definition": "Phần mềm bí mật theo dõi hoạt động của người dùng và gửi thông tin cho bên khác.",
     "major": "security",
     "example": "Chương trình ghi lại phím bấm để lấy tài khoản ngân hàng.",
-    "source_url": "",
+    "source_url": "https://csrc.nist.gov/glossary/term/spyware",
     "aliases": [
       "Phần mềm gián điệp"
     ],
@@ -1996,7 +1996,7 @@
     "definition": "Điểm yếu trong phần mềm, phần cứng hoặc quy trình mà kẻ tấn công có thể khai thác.",
     "major": "security",
     "example": "Website không kiểm tra dữ liệu nhập nên bị chèn câu lệnh SQL.",
-    "source_url": "",
+    "source_url": "https://csrc.nist.gov/glossary/term/vulnerability",
     "aliases": [
       "Lỗ hổng bảo mật"
     ],
@@ -2007,10 +2007,10 @@
   {
     "id": "sec_zero_day",
     "term": "Zero-day",
-    "definition": "Lỗ hổng chưa có bản vá vào lúc bị phát hiện hoặc bị khai thác.",
+    "definition": "Lỗ hổng chưa được biết đến hoặc chưa có bản vá vào lúc bị kẻ tấn công khai thác.",
     "major": "security",
     "example": "Kẻ tấn công lợi dụng lỗi trình duyệt trước khi hãng kịp phát hành bản sửa.",
-    "source_url": "",
+    "source_url": "https://csrc.nist.gov/glossary/term/zero_day_attack",
     "aliases": [
       "0-day",
       "Lỗ hổng chưa vá"
@@ -2026,7 +2026,7 @@
     "definition": "Cách tấn công đánh vào tâm lý con người để lấy thông tin hoặc khiến họ làm điều có hại.",
     "major": "security",
     "example": "Kẻ gian gọi điện xưng là nhân viên kỹ thuật để xin mật khẩu.",
-    "source_url": "",
+    "source_url": "https://csrc.nist.gov/glossary/term/social_engineering",
     "aliases": [
       "Tấn công phi kỹ thuật",
       "Kỹ thuật xã hội"
@@ -2041,7 +2041,7 @@
     "definition": "Tấn công từ chối dịch vụ bằng cách dùng nhiều máy gửi dồn dập yêu cầu làm hệ thống quá tải.",
     "major": "security",
     "example": "Trang bán vé bị hàng nghìn máy truy cập giả làm sập giờ mở bán.",
-    "source_url": "",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Distributed_Denial_of_Service",
     "aliases": [
       "Distributed Denial of Service",
       "Từ chối dịch vụ phân tán"
@@ -2056,7 +2056,7 @@
     "definition": "Cách dò mật khẩu hoặc khóa bằng việc thử lần lượt rất nhiều khả năng.",
     "major": "security",
     "example": "Khóa tài khoản sau 5 lần sai giúp hạn chế việc dò mật khẩu.",
-    "source_url": "",
+    "source_url": "https://attack.mitre.org/techniques/T1110/",
     "aliases": [
       "Tấn công vét cạn",
       "Dò mật khẩu"
@@ -2072,7 +2072,7 @@
     "definition": "Xác thực: kiểm tra người dùng hoặc thiết bị có đúng là đối tượng họ tự nhận hay không.",
     "major": "security",
     "example": "Đăng nhập bằng mật khẩu hoặc vân tay.",
-    "source_url": "",
+    "source_url": "https://csrc.nist.gov/glossary/term/authentication",
     "aliases": [
       "Xác thực",
       "AuthN"
@@ -2088,7 +2088,7 @@
     "definition": "Phân quyền: xác định một người dùng đã xác thực được phép làm những gì.",
     "major": "security",
     "example": "Sinh viên xem được điểm của mình nhưng không sửa được.",
-    "source_url": "",
+    "source_url": "https://csrc.nist.gov/glossary/term/Authorization",
     "aliases": [
       "Phân quyền",
       "AuthZ"
@@ -2104,7 +2104,7 @@
     "definition": "Xác thực đa yếu tố: yêu cầu từ hai loại bằng chứng khác nhau trở lên khi đăng nhập.",
     "major": "security",
     "example": "Nhập mật khẩu rồi nhập thêm mã từ ứng dụng trên điện thoại.",
-    "source_url": "",
+    "source_url": "https://csrc.nist.gov/glossary/term/multi_factor_authentication",
     "aliases": [
       "Multi-Factor Authentication",
       "Xác thực đa yếu tố"
@@ -2120,7 +2120,7 @@
     "definition": "Nguyên tắc chỉ cấp cho người dùng hoặc chương trình đúng quyền cần thiết để làm việc.",
     "major": "security",
     "example": "Ứng dụng đèn pin không được xin quyền đọc danh bạ.",
-    "source_url": "",
+    "source_url": "https://csrc.nist.gov/glossary/term/least_privilege",
     "aliases": [
       "Principle of Least Privilege",
       "Đặc quyền tối thiểu"
@@ -2135,7 +2135,7 @@
     "definition": "Biến dữ liệu thành chuỗi có độ dài cố định bằng hàm một chiều, dùng để kiểm tra dữ liệu mà không lưu bản gốc.",
     "major": "security",
     "example": "Hệ thống lưu giá trị băm có muối của mật khẩu thay vì mật khẩu.",
-    "source_url": "",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Hash_function",
     "aliases": [
       "Băm",
       "Hàm băm"
@@ -2150,7 +2150,7 @@
     "definition": "Chữ ký số tạo bằng khóa riêng, được kiểm tra bằng khóa công khai để xác nhận người ký và phát hiện dữ liệu bị sửa.",
     "major": "security",
     "example": "Tệp cập nhật phần mềm được ký số để máy kiểm tra trước khi cài.",
-    "source_url": "",
+    "source_url": "https://csrc.nist.gov/glossary/term/digital_signature",
     "aliases": [
       "Chữ ký số"
     ],
@@ -2165,10 +2165,13 @@
     "definition": "Công nghệ mạng có dây phổ biến trong mạng cục bộ, truyền dữ liệu theo từng khung (frame).",
     "major": "network",
     "example": "Cắm cáp mạng từ máy tính vào switch.",
-    "source_url": "",
+    "source_url": "https://www.ibm.com/docs/en/zos-basic-skills?topic=2-ethernet",
     "aliases": [
       "IEEE 802.3"
     ],
-    "related": []
+    "related": [
+      "net_switch",
+      "net_mac_address"
+    ]
   }
 ]
