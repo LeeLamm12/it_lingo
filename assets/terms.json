@@ -148,5 +148,205 @@
     "source_url": "https://csrc.nist.gov/glossary/term/firewall",
     "aliases": ["tường lửa"],
     "related": ["net_tcp", "sec_ransomware"]
+  },
+  {
+    "id": "ai_artificial_intelligence",
+    "term": "Artificial Intelligence",
+    "definition": "Lĩnh vực xây dựng các hệ thống máy tính có khả năng thực hiện những nhiệm vụ thường cần trí tuệ con người như suy luận, học hỏi và ra quyết định.",
+    "major": "ai",
+    "example": "Hệ thống dịch ngôn ngữ tự động và chẩn đoán hình ảnh y tế đều ứng dụng AI.",
+    "source_url": "https://csrc.nist.gov/glossary/term/artificial_intelligence",
+    "aliases": ["AI", "trí tuệ nhân tạo"],
+    "related": ["ai_machine_learning", "ai_deep_learning", "ai_llm"]
+  },
+  {
+    "id": "ai_machine_learning",
+    "term": "Machine Learning",
+    "definition": "Nhánh của AI cho phép máy tính tự học quy luật từ dữ liệu để dự đoán hoặc cải thiện độ chính xác mà không cần lập trình cứng từng quy tắc.",
+    "major": "ai",
+    "example": "Bộ lọc thư rác tự học phân biệt email lừa đảo từ hàng triệu email mẫu.",
+    "source_url": "https://csrc.nist.gov/glossary/term/machine_learning",
+    "aliases": ["ML", "học máy"],
+    "related": ["ai_artificial_intelligence", "ai_supervised_learning", "ai_unsupervised_learning", "ai_reinforcement_learning", "sec_phishing"]
+  },
+  {
+    "id": "ai_deep_learning",
+    "term": "Deep Learning",
+    "definition": "Nhánh của học máy sử dụng mạng nơ-ron nhiều lớp ẩn để tự trích xuất đặc trưng phức tạp từ dữ liệu lớn như ảnh, âm thanh và văn bản.",
+    "major": "ai",
+    "example": "Nhận diện khuôn mặt trên điện thoại thường dùng mô hình học sâu.",
+    "source_url": "https://cloud.google.com/discover/what-is-deep-learning",
+    "aliases": ["DL", "học sâu"],
+    "related": ["ai_machine_learning", "ai_neural_network", "ai_transformer"]
+  },
+  {
+    "id": "ai_neural_network",
+    "term": "Neural Network",
+    "definition": "Mô hình gồm nhiều lớp nút (nơ-ron) kết nối với nhau bằng trọng số, xử lý dữ liệu qua các hàm kích hoạt để học quan hệ phi tuyến.",
+    "major": "ai",
+    "example": "Mạng nơ-ron nhiều lớp phân loại chữ viết tay từ ảnh 28x28 điểm ảnh.",
+    "source_url": "https://cloud.google.com/discover/what-is-a-neural-network",
+    "aliases": ["ANN", "mạng nơ-ron", "mạng nơ-ron nhân tạo"],
+    "related": ["ai_deep_learning", "ai_backpropagation", "ai_gradient_descent"]
+  },
+  {
+    "id": "ai_supervised_learning",
+    "term": "Supervised Learning",
+    "definition": "Phương pháp học máy huấn luyện trên dữ liệu đã gắn nhãn sẵn để mô hình học cách dự đoán đầu ra cho dữ liệu mới.",
+    "major": "ai",
+    "example": "Dự đoán giá nhà dựa trên bộ dữ liệu gồm diện tích, vị trí và giá bán thực tế.",
+    "source_url": "https://cloud.google.com/discover/what-is-supervised-learning",
+    "aliases": ["học có giám sát"],
+    "related": ["ai_machine_learning", "ai_unsupervised_learning", "ai_feature"]
+  },
+  {
+    "id": "ai_unsupervised_learning",
+    "term": "Unsupervised Learning",
+    "definition": "Phương pháp học máy phân tích dữ liệu chưa gắn nhãn để tự tìm cấu trúc ẩn, gom cụm hoặc phát hiện bất thường.",
+    "major": "ai",
+    "example": "Phân nhóm khách hàng có hành vi mua sắm tương đồng mà chưa có nhãn sẵn.",
+    "source_url": "https://csrc.nist.gov/glossary/term/unsupervised_learning",
+    "aliases": ["học không giám sát"],
+    "related": ["ai_machine_learning", "ai_supervised_learning", "ai_embedding"]
+  },
+  {
+    "id": "ai_reinforcement_learning",
+    "term": "Reinforcement Learning",
+    "definition": "Phương pháp học máy trong đó tác nhân tương tác với môi trường và nhận thưởng hoặc phạt để tối ưu chiến lược hành động theo thời gian.",
+    "major": "ai",
+    "example": "Bot học chơi cờ vua bằng cách nhận điểm thưởng mỗi khi thắng ván.",
+    "source_url": "https://csrc.nist.gov/glossary/term/reinforcement_learning",
+    "aliases": ["RL", "học tăng cường"],
+    "related": ["ai_machine_learning", "ai_fine_tuning"]
+  },
+  {
+    "id": "ai_overfitting",
+    "term": "Overfitting",
+    "definition": "Hiện tượng mô hình học quá sát dữ liệu huấn luyện (kể cả nhiễu) nên cho kết quả tốt khi huấn luyện nhưng dự đoán kém trên dữ liệu mới.",
+    "major": "ai",
+    "example": "Mô hình đạt độ chính xác 99% trên tập huấn luyện nhưng chỉ 65% trên tập kiểm thử.",
+    "source_url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+    "aliases": ["quá khớp"],
+    "related": ["ai_underfitting", "ai_machine_learning", "ai_feature"]
+  },
+  {
+    "id": "ai_underfitting",
+    "term": "Underfitting",
+    "definition": "Hiện tượng mô hình quá đơn giản hoặc chưa huấn luyện đủ nên không nắm bắt được quy luật dữ liệu, cho kết quả kém cả trên tập huấn luyện lẫn kiểm thử.",
+    "major": "ai",
+    "example": "Dùng đường thẳng để khớp dữ liệu có xu hướng cong phức tạp.",
+    "source_url": "",
+    "aliases": ["chưa khớp", "dưới khớp"],
+    "related": ["ai_overfitting", "ai_machine_learning"]
+  },
+  {
+    "id": "ai_gradient_descent",
+    "term": "Gradient Descent",
+    "definition": "Thuật toán tối ưu lặp đi lặp lại việc điều chỉnh tham số ngược hướng gradient của hàm mất mát để giảm dần sai số mô hình.",
+    "major": "ai",
+    "example": "Mỗi bước huấn luyện cập nhật trọng số theo tốc độ học learning rate để tiến gần đáy sai số.",
+    "source_url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+    "aliases": ["hạ độ dốc", "tối ưu gradient"],
+    "related": ["ai_backpropagation", "ai_neural_network"]
+  },
+  {
+    "id": "ai_backpropagation",
+    "term": "Backpropagation",
+    "definition": "Thuật toán lan truyền sai số ngược từ lớp đầu ra về các lớp ẩn để tính đạo hàm và cập nhật trọng số cho mạng nơ-ron.",
+    "major": "ai",
+    "example": "Sau khi tính hàm mất mát ở lớp cuối, mạng lan truyền ngược gradient để chỉnh từng trọng số.",
+    "source_url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation",
+    "aliases": ["lan truyền ngược"],
+    "related": ["ai_gradient_descent", "ai_neural_network", "ai_deep_learning"]
+  },
+  {
+    "id": "ai_feature",
+    "term": "Feature",
+    "definition": "Thuộc tính hoặc biến đầu vào dùng để mô tả dữ liệu và giúp mô hình học máy đưa ra dự đoán.",
+    "major": "ai",
+    "example": "Trong bài toán dự đoán điểm thi, số giờ tự học và điểm giữa kỳ là các đặc trưng.",
+    "source_url": "",
+    "aliases": ["đặc trưng"],
+    "related": ["ai_supervised_learning", "ai_overfitting", "ai_embedding"]
+  },
+  {
+    "id": "ai_transformer",
+    "term": "Transformer",
+    "definition": "Kiến trúc mạng nơ-ron dựa trên cơ chế tự chú ý (self-attention), xử lý song song chuỗi dữ liệu và nắm bắt ngữ cảnh rất hiệu quả.",
+    "major": "ai",
+    "example": "Hầu hết các mô hình ngôn ngữ lớn hiện đại như Gemini hay GPT đều dựa trên Transformer.",
+    "source_url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+    "aliases": ["kiến trúc Transformer"],
+    "related": ["ai_llm", "ai_deep_learning", "ai_tokenization", "ai_embedding"]
+  },
+  {
+    "id": "ai_llm",
+    "term": "Large Language Model",
+    "definition": "Mô hình ngôn ngữ có rất nhiều tham số, được huấn luyện trên kho văn bản khổng lồ để hiểu, tóm tắt, dịch và sinh văn bản tự nhiên.",
+    "major": "ai",
+    "example": "Trợ lý lập trình dùng LLM để giải thích lỗi biên dịch và gợi ý đoạn mã.",
+    "source_url": "https://developers.google.com/machine-learning/crash-course/llm",
+    "aliases": ["LLM", "mô hình ngôn ngữ lớn"],
+    "related": ["ai_transformer", "ai_rag", "ai_hallucination", "ai_prompt_engineering", "ai_fine_tuning"]
+  },
+  {
+    "id": "ai_tokenization",
+    "term": "Tokenization",
+    "definition": "Quá trình tách văn bản thành các đơn vị nhỏ gọi là token (từ, từ con hoặc ký tự) rồi ánh xạ sang mã số để mô hình xử lý.",
+    "major": "ai",
+    "example": "Từ phức tạp như 'preprocessing' có thể bị tách thành vài token con trước khi đưa vào LLM.",
+    "source_url": "https://huggingface.co/docs/transformers/tokenizer_summary",
+    "aliases": ["tách token", "token hóa"],
+    "related": ["ai_llm", "ai_embedding", "ai_transformer"]
+  },
+  {
+    "id": "ai_embedding",
+    "term": "Embedding",
+    "definition": "Cách biểu diễn từ, câu hoặc dữ liệu thành vector số liên tục sao cho những đối tượng gần nghĩa nằm gần nhau trong không gian vector.",
+    "major": "ai",
+    "example": "Embedding của 'bảo mật' và 'an ninh mạng' có độ tương đồng cao hơn so với 'bàn phím'.",
+    "source_url": "https://developers.google.com/machine-learning/crash-course/embeddings",
+    "aliases": ["vector nhúng", "nhúng dữ liệu"],
+    "related": ["ai_tokenization", "ai_rag", "ai_transformer"]
+  },
+  {
+    "id": "ai_rag",
+    "term": "RAG",
+    "definition": "Kỹ thuật tăng cường khả năng sinh nội dung bằng cách truy xuất tài liệu đáng tin cậy từ bên ngoài rồi đưa vào ngữ cảnh cho LLM trả lời.",
+    "major": "ai",
+    "example": "Chatbot nội bộ tra cứu sổ tay công ty bằng vector search trước khi soạn câu trả lời.",
+    "source_url": "https://cloud.google.com/use-cases/retrieval-augmented-generation",
+    "aliases": ["Retrieval-Augmented Generation", "sinh tăng cường truy xuất"],
+    "related": ["ai_llm", "ai_embedding", "ai_hallucination"]
+  },
+  {
+    "id": "ai_prompt_engineering",
+    "term": "Prompt Engineering",
+    "definition": "Kỹ thuật thiết kế và tinh chỉnh câu lệnh đầu vào rõ ràng, có ngữ cảnh hoặc ví dụ mẫu để hướng mô hình AI trả lời đúng ý.",
+    "major": "ai",
+    "example": "Yêu cầu LLM đóng vai giảng viên và liệt kê kết quả theo bảng 3 cột.",
+    "source_url": "https://cloud.google.com/discover/what-is-prompt-engineering",
+    "aliases": ["kỹ thuật thiết kế prompt", "thiết kế câu lệnh"],
+    "related": ["ai_llm", "ai_rag", "ai_hallucination"]
+  },
+  {
+    "id": "ai_fine_tuning",
+    "term": "Fine-Tuning",
+    "definition": "Quá trình huấn luyện bổ sung một mô hình đã tiền huấn luyện trên bộ dữ liệu nhỏ, chuyên biệt để thích nghi tốt hơn với tác vụ cụ thể.",
+    "major": "ai",
+    "example": "Tinh chỉnh mô hình ngôn ngữ bằng dữ liệu hỏi đáp y khoa để trả lời chuyên sâu hơn.",
+    "source_url": "https://cloud.google.com/discover/what-is-fine-tuning",
+    "aliases": ["tinh chỉnh mô hình"],
+    "related": ["ai_llm", "ai_rag", "ai_overfitting"]
+  },
+  {
+    "id": "ai_hallucination",
+    "term": "Hallucination",
+    "definition": "Hiện tượng mô hình AI tạo sinh đưa ra câu trả lời nghe rất hợp lý nhưng thực tế sai lệch hoặc hoàn toàn bịa đặt.",
+    "major": "ai",
+    "example": "LLM tự bịa ra một đường dẫn tài liệu RFC không tồn tại khi người dùng hỏi nguồn tham khảo.",
+    "source_url": "https://cloud.google.com/discover/what-are-ai-hallucinations",
+    "aliases": ["ảo giác AI"],
+    "related": ["ai_llm", "ai_rag", "ai_prompt_engineering"]
   }
 ]
