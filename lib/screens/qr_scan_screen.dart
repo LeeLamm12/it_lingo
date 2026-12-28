@@ -29,6 +29,12 @@ class _QrScanScreenState extends State<QrScanScreen>
 
   bool _hasScanned = false;
   bool _isViewingDetail = false;
+  bool _permissionDenied = false;
+  bool _starting = false;
+  bool _wasPaused = false;
+  bool _resumeAllowed = false;
+  bool _disposed = false;
+  Future<void> _cameraOperations = Future<void>.value();
   QrDecodeResult? _result;
   String? _errorMessage;
 
@@ -44,42 +50,88 @@ class _QrScanScreenState extends State<QrScanScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused && !_wasPaused) {
+      _wasPaused = true;
+      // Hộp thoại quyền có thể đổi lifecycle trong lúc start đang chạy.
+      _resumeAllowed = !_starting;
+      unawaited(_stopScannerSafely(onlyIfPaused: true));
+    }
     if (state == AppLifecycleState.resumed) {
-      // Khi người dùng cấp quyền camera trong Cài đặt rồi quay lại app,
-      // tự khởi động lại scanner nếu vẫn đang ở chế độ quét.
-      if (!_hasScanned && !_isViewingDetail) {
-        _startScannerSafely();
+      final shouldResume =
+          _wasPaused &&
+          (_resumeAllowed ||
+              (!_starting &&
+                  !_permissionDenied &&
+                  _controller.value.isInitialized));
+      _wasPaused = false;
+      _resumeAllowed = false;
+      if (shouldResume && !_hasScanned && !_isViewingDetail) {
+        unawaited(_startScannerSafely(retry: true));
       }
-    } else if (state == AppLifecycleState.inactive ||
-        state == AppLifecycleState.paused) {
-      unawaited(_stopScannerSafely());
     }
   }
 
   @override
   void dispose() {
+    _disposed = true;
     WidgetsBinding.instance.removeObserver(this);
-    unawaited(_controller.dispose());
+    unawaited(_queueCameraOperation(_controller.dispose));
     super.dispose();
   }
 
-  Future<void> _startScannerSafely() async {
-    if (!mounted || _hasScanned || _isViewingDetail) return;
-    if (_controller.value.isStarting || _controller.value.isRunning) return;
-    try {
-      await _controller.start();
-    } catch (_) {
-      // MobileScanner.errorBuilder sẽ hiển thị thông báo phù hợp nếu thiếu quyền.
-    }
+  Future<void> _queueCameraOperation(Future<void> Function() operation) {
+    final next = _cameraOperations.then((_) => operation());
+    _cameraOperations = next.catchError((Object _) {});
+    return _cameraOperations;
   }
 
-  Future<void> _stopScannerSafely() async {
-    if (!_controller.value.isRunning && !_controller.value.isStarting) return;
-    try {
-      await _controller.stop();
-    } catch (_) {
-      // Bỏ qua nếu controller đã dừng hoặc đang giải phóng.
+  Future<void> _startScannerSafely({bool retry = false}) async {
+    if (_disposed ||
+        !mounted ||
+        _starting ||
+        _hasScanned ||
+        _isViewingDetail ||
+        _wasPaused ||
+        (_permissionDenied && !retry)) {
+      return;
     }
+    _starting = true;
+    await _queueCameraOperation(() async {
+      try {
+        if (_disposed ||
+            _wasPaused ||
+            _hasScanned ||
+            _isViewingDetail ||
+            _controller.value.isRunning) {
+          return;
+        }
+        await _controller.start();
+        if (_disposed || !mounted) return;
+        setState(() {
+          _permissionDenied =
+              _controller.value.error?.errorCode ==
+              MobileScannerErrorCode.permissionDenied;
+        });
+      } on MobileScannerException catch (error) {
+        if (!_disposed && mounted) {
+          setState(() {
+            _permissionDenied =
+                error.errorCode == MobileScannerErrorCode.permissionDenied;
+          });
+        }
+      } finally {
+        _starting = false;
+      }
+    });
+  }
+
+  Future<void> _stopScannerSafely({bool onlyIfPaused = false}) {
+    return _queueCameraOperation(() async {
+      if (_disposed || (onlyIfPaused && !_wasPaused)) return;
+      if (_controller.value.isRunning || _controller.value.isStarting) {
+        await _controller.stop();
+      }
+    });
   }
 
   Future<void> _onDetect(BarcodeCapture capture) async {
@@ -141,9 +193,7 @@ class _QrScanScreenState extends State<QrScanScreen>
 
     await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => TermDetailScreen(term: term),
-      ),
+      MaterialPageRoute(builder: (_) => TermDetailScreen(term: term)),
     );
     _isViewingDetail = false;
   }
@@ -167,6 +217,7 @@ class _QrScanScreenState extends State<QrScanScreen>
         Expanded(
           child: MobileScanner(
             controller: _controller,
+            useAppLifecycleState: false,
             onDetect: _onDetect,
             errorBuilder: (context, error) {
               final isPermissionDenied =
@@ -175,10 +226,10 @@ class _QrScanScreenState extends State<QrScanScreen>
                   ? 'Chưa có quyền truy cập camera'
                   : 'Không mở được camera';
               final detail = isPermissionDenied
-                  ? 'Hãy cấp quyền camera cho ITLingo trong Cài đặt của máy, '
-                      'sau đó quay lại để quét mã QR.'
+                  ? 'Bật quyền tại Cài đặt > Ứng dụng > ITLingo > Quyền > '
+                        'Máy ảnh, rồi quay lại ứng dụng.'
                   : 'Mã lỗi: ${error.errorCode.name}. '
-                      'Vui lòng thử lại hoặc kiểm tra thiết bị.';
+                        'Vui lòng thử lại hoặc kiểm tra thiết bị.';
 
               return Center(
                 child: SingleChildScrollView(
@@ -209,15 +260,16 @@ class _QrScanScreenState extends State<QrScanScreen>
                             detail,
                             textAlign: TextAlign.center,
                             style: theme.textTheme.bodyMedium?.copyWith(
-                              color:
-                                  colorScheme.onSurface.withValues(alpha: 0.78),
+                              color: colorScheme.onSurface.withValues(
+                                alpha: 0.78,
+                              ),
                             ),
                           ),
                           const SizedBox(height: AppSpacing.md),
                           OutlinedButton.icon(
-                            onPressed: _startScannerSafely,
+                            onPressed: () => _startScannerSafely(retry: true),
                             icon: const Icon(Icons.refresh_rounded),
-                            label: const Text('Thử mở lại camera'),
+                            label: const Text('Thử lại'),
                           ),
                         ],
                       ),
@@ -256,8 +308,10 @@ class _QrScanScreenState extends State<QrScanScreen>
           padding: const EdgeInsets.all(AppSpacing.lg),
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              minHeight: (constraints.maxHeight - AppSpacing.lg * 2)
-                  .clamp(0.0, double.infinity),
+              minHeight: (constraints.maxHeight - AppSpacing.lg * 2).clamp(
+                0.0,
+                double.infinity,
+              ),
             ),
             child: Center(
               child: Card(
@@ -381,10 +435,7 @@ class _QrScanScreenState extends State<QrScanScreen>
                   itemCount: found.length,
                   itemBuilder: (context, index) {
                     final term = found[index];
-                    return TermTile(
-                      term: term,
-                      onTap: () => _openDetail(term),
-                    );
+                    return TermTile(term: term, onTap: () => _openDetail(term));
                   },
                 ),
         ),
