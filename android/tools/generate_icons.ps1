@@ -75,8 +75,8 @@ try {
         $mipmap = Join-Path $res ("mipmap-" + $density.Name)
         $drawable = Join-Path $res ("drawable-" + $density.Name)
         Save-ResizedImage $icon ([int](48 * $density.Factor)) 1 (Join-Path $mipmap 'ic_launcher.png') 0.5 0.5 $iconCrop $blue
-        # Căn theo mắt và mỏ, cho phép phần thân nằm ngoài vùng an toàn.
-        Save-ResizedImage $foreground ([int](108 * $density.Factor)) 0.82 (Join-Path $mipmap 'ic_launcher_foreground.png') 0.52 0.67
+        # Căn mũ, tua mũ, mắt và mỏ trong vòng tròn an toàn 66 dp.
+        Save-ResizedImage $foreground ([int](108 * $density.Factor)) 0.66 (Join-Path $mipmap 'ic_launcher_foreground.png') 0.58 0.47
         # Splash giữ toàn bộ hình trong vòng tròn 192/288 dp.
         Save-ResizedImage $foreground ([int](288 * $density.Factor)) 0.51 (Join-Path $drawable 'splash_owl.png')
     }
