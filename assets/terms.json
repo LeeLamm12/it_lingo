@@ -962,5 +962,318 @@
       "db_index",
       "db_multicolumn_index"
     ]
+  },
+  {
+    "id": "cloud_virtual_machine",
+    "term": "Virtual Machine",
+    "definition": "Máy tính được mô phỏng bằng phần mềm, có hệ điều hành và tài nguyên được cấp riêng trên máy chủ vật lý.",
+    "major": "cloud",
+    "example": "Tạo một máy ảo Linux để chạy ứng dụng web.",
+    "source_url": "https://aws.amazon.com/what-is/virtual-machine/",
+    "aliases": [
+      "VM",
+      "máy ảo"
+    ],
+    "related": [
+      "cloud_container",
+      "cloud_iaas"
+    ]
+  },
+  {
+    "id": "cloud_container",
+    "term": "Container",
+    "definition": "Môi trường chạy ứng dụng được cô lập ở mức tiến trình và dùng chung nhân hệ điều hành với máy chủ.",
+    "major": "cloud",
+    "example": "Chạy ứng dụng và thư viện cần thiết trong một container.",
+    "source_url": "https://docs.docker.com/learn/content/what-is-a-container/",
+    "aliases": [
+      "vùng chứa"
+    ],
+    "related": [
+      "cloud_docker",
+      "cloud_container_image"
+    ]
+  },
+  {
+    "id": "cloud_docker",
+    "term": "Docker",
+    "definition": "Nền tảng dùng để đóng gói, phân phối và chạy ứng dụng bằng container.",
+    "major": "cloud",
+    "example": "Dùng Docker để chạy cùng một ứng dụng trên máy của các thành viên.",
+    "source_url": "https://aws.amazon.com/docker/",
+    "aliases": [
+      "Docker Engine"
+    ],
+    "related": [
+      "cloud_container",
+      "cloud_container_image"
+    ]
+  },
+  {
+    "id": "cloud_kubernetes",
+    "term": "Kubernetes",
+    "definition": "Nền tảng điều phối container, giúp triển khai, quản lý và mở rộng ứng dụng chạy trong các cụm máy.",
+    "major": "cloud",
+    "example": "Kubernetes tạo thêm bản sao ứng dụng khi cấu hình mở rộng yêu cầu.",
+    "source_url": "https://kubernetes.io/docs/concepts/overview/",
+    "aliases": [
+      "K8s"
+    ],
+    "related": [
+      "cloud_container",
+      "cloud_autoscaling"
+    ]
+  },
+  {
+    "id": "cloud_cicd",
+    "term": "CI/CD",
+    "definition": "Tập hợp thực hành tự động tích hợp, kiểm thử và chuẩn bị hoặc triển khai phần mềm. CD có thể chỉ chuyển giao hoặc triển khai liên tục.",
+    "major": "cloud",
+    "example": "Pipeline chạy kiểm thử rồi chuẩn bị bản phát hành mới.",
+    "source_url": "https://github.com/resources/articles/ci-cd",
+    "aliases": [
+      "Continuous Integration and Delivery",
+      "Continuous Deployment"
+    ],
+    "related": [
+      "cloud_ci",
+      "cloud_cd",
+      "cloud_iac"
+    ]
+  },
+  {
+    "id": "cloud_ci",
+    "term": "Continuous Integration",
+    "definition": "Thực hành thường xuyên tích hợp thay đổi mã vào kho chung, thường kèm bước dựng và kiểm thử tự động.",
+    "major": "cloud",
+    "example": "Mỗi lần gửi thay đổi, hệ thống tự chạy bộ kiểm thử.",
+    "source_url": "https://github.com/resources/articles/continuous-integration",
+    "aliases": [
+      "CI",
+      "tích hợp liên tục"
+    ],
+    "related": [
+      "cloud_cicd",
+      "cloud_cd"
+    ]
+  },
+  {
+    "id": "cloud_cd",
+    "term": "Continuous Delivery",
+    "definition": "Thực hành giữ phần mềm luôn sẵn sàng phát hành bằng quy trình tự động dựng, kiểm thử và chuẩn bị bản triển khai.",
+    "major": "cloud",
+    "example": "Bản ứng dụng đã kiểm thử được chuẩn bị để người phụ trách phát hành.",
+    "source_url": "https://github.com/resources/articles/ci-cd#continuous-delivery-cd",
+    "aliases": [
+      "CD",
+      "chuyển giao liên tục"
+    ],
+    "related": [
+      "cloud_ci",
+      "cloud_cicd"
+    ]
+  },
+  {
+    "id": "cloud_cloud_computing",
+    "term": "Cloud Computing",
+    "definition": "Cung cấp tài nguyên như máy tính, lưu trữ và ứng dụng qua mạng theo nhu cầu sử dụng.",
+    "major": "cloud",
+    "example": "Thuê máy chủ trên đám mây để chạy trang web.",
+    "source_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html",
+    "aliases": [
+      "điện toán đám mây"
+    ],
+    "related": [
+      "cloud_iaas",
+      "cloud_paas",
+      "cloud_saas"
+    ]
+  },
+  {
+    "id": "cloud_iaas",
+    "term": "Infrastructure as a Service",
+    "definition": "Mô hình cung cấp tài nguyên hạ tầng như máy ảo, mạng và lưu trữ theo nhu cầu.",
+    "major": "cloud",
+    "example": "Thuê máy ảo và ổ đĩa để cài hệ điều hành cùng ứng dụng.",
+    "source_url": "https://cloud.google.com/learn/what-is-iaas",
+    "aliases": [
+      "IaaS",
+      "hạ tầng dưới dạng dịch vụ"
+    ],
+    "related": [
+      "cloud_virtual_machine",
+      "cloud_cloud_computing"
+    ]
+  },
+  {
+    "id": "cloud_paas",
+    "term": "Platform as a Service",
+    "definition": "Mô hình cung cấp nền tảng để phát triển và chạy ứng dụng, trong khi nhà cung cấp quản lý hạ tầng bên dưới.",
+    "major": "cloud",
+    "example": "Đưa ứng dụng lên nền tảng mà không cần tự quản lý máy chủ.",
+    "source_url": "https://cloud.google.com/learn/what-is-paas",
+    "aliases": [
+      "PaaS",
+      "nền tảng dưới dạng dịch vụ"
+    ],
+    "related": [
+      "cloud_cloud_computing",
+      "cloud_saas"
+    ]
+  },
+  {
+    "id": "cloud_saas",
+    "term": "Software as a Service",
+    "definition": "Mô hình cung cấp phần mềm qua mạng để người dùng sử dụng như một dịch vụ.",
+    "major": "cloud",
+    "example": "Dùng ứng dụng soạn thảo trực tuyến qua trình duyệt.",
+    "source_url": "https://aws.amazon.com/what-is/saas/",
+    "aliases": [
+      "SaaS",
+      "phần mềm dưới dạng dịch vụ"
+    ],
+    "related": [
+      "cloud_cloud_computing",
+      "cloud_paas"
+    ]
+  },
+  {
+    "id": "cloud_serverless",
+    "term": "Serverless Computing",
+    "definition": "Mô hình chạy ứng dụng khi nhà cung cấp quản lý máy chủ và tự cấp tài nguyên theo nhu cầu.",
+    "major": "cloud",
+    "example": "Một hàm chạy khi có ảnh mới được tải lên kho lưu trữ.",
+    "source_url": "https://cloud.google.com/discover/what-is-serverless-computing",
+    "aliases": [
+      "điện toán phi máy chủ",
+      "serverless"
+    ],
+    "related": [
+      "cloud_cloud_computing",
+      "cloud_autoscaling"
+    ]
+  },
+  {
+    "id": "cloud_autoscaling",
+    "term": "Auto Scaling",
+    "definition": "Cơ chế tự tăng hoặc giảm tài nguyên theo chính sách và nhu cầu tải.",
+    "major": "cloud",
+    "example": "Hệ thống tăng số máy chạy ứng dụng khi lượng truy cập tăng.",
+    "source_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+    "aliases": [
+      "tự động mở rộng"
+    ],
+    "related": [
+      "cloud_load_balancing",
+      "cloud_virtual_machine"
+    ]
+  },
+  {
+    "id": "cloud_load_balancing",
+    "term": "Load Balancing",
+    "definition": "Phân phối lưu lượng hoặc công việc đến nhiều máy để tránh dồn tải vào một máy.",
+    "major": "cloud",
+    "example": "Bộ cân bằng tải gửi yêu cầu web đến các máy ứng dụng.",
+    "source_url": "https://aws.amazon.com/what-is/load-balancing/",
+    "aliases": [
+      "cân bằng tải"
+    ],
+    "related": [
+      "cloud_autoscaling",
+      "cloud_virtual_machine"
+    ]
+  },
+  {
+    "id": "cloud_object_storage",
+    "term": "Object Storage",
+    "definition": "Cách lưu dữ liệu thành các đối tượng gồm nội dung, siêu dữ liệu và mã định danh.",
+    "major": "cloud",
+    "example": "Lưu ảnh sản phẩm trong một kho đối tượng.",
+    "source_url": "https://aws.amazon.com/what-is/object-storage/",
+    "aliases": [
+      "lưu trữ đối tượng"
+    ],
+    "related": [
+      "cloud_cdn",
+      "cloud_cloud_computing"
+    ]
+  },
+  {
+    "id": "cloud_cdn",
+    "term": "Content Delivery Network",
+    "definition": "Mạng máy chủ phân phối nội dung từ vị trí gần người dùng để giảm độ trễ tải xuống.",
+    "major": "cloud",
+    "example": "CDN lưu bản sao ảnh ở nhiều điểm phân phối.",
+    "source_url": "https://aws.amazon.com/what-is/cdn/",
+    "aliases": [
+      "CDN",
+      "mạng phân phối nội dung"
+    ],
+    "related": [
+      "cloud_object_storage",
+      "cloud_load_balancing"
+    ]
+  },
+  {
+    "id": "cloud_iac",
+    "term": "Infrastructure as Code",
+    "definition": "Cách khai báo và quản lý hạ tầng bằng tệp mã hoặc cấu hình có thể chạy lặp lại.",
+    "major": "cloud",
+    "example": "Dùng tệp cấu hình để tạo máy ảo và mạng cho môi trường thử nghiệm.",
+    "source_url": "https://www.ibm.com/think/topics/infrastructure-as-code",
+    "aliases": [
+      "IaC",
+      "hạ tầng dưới dạng mã"
+    ],
+    "related": [
+      "cloud_cicd",
+      "cloud_iaas"
+    ]
+  },
+  {
+    "id": "cloud_region",
+    "term": "Cloud Region",
+    "definition": "Khu vực địa lý nơi nhà cung cấp đặt hạ tầng đám mây, thường gồm nhiều vùng sẵn sàng.",
+    "major": "cloud",
+    "example": "Chọn khu vực gần người dùng để đặt ứng dụng.",
+    "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+    "aliases": [
+      "khu vực đám mây"
+    ],
+    "related": [
+      "cloud_availability_zone",
+      "cloud_cloud_computing"
+    ]
+  },
+  {
+    "id": "cloud_availability_zone",
+    "term": "Availability Zone",
+    "definition": "Khu vực hạ tầng tách biệt trong một region, được thiết kế để giảm ảnh hưởng khi vùng khác gặp sự cố.",
+    "major": "cloud",
+    "example": "Đặt các bản sao ứng dụng ở hai vùng sẵn sàng.",
+    "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+    "aliases": [
+      "AZ",
+      "vùng sẵn sàng"
+    ],
+    "related": [
+      "cloud_region",
+      "cloud_load_balancing"
+    ]
+  },
+  {
+    "id": "cloud_container_image",
+    "term": "Container Image",
+    "definition": "Gói chỉ đọc chứa ứng dụng, thư viện và cấu hình cần để tạo container.",
+    "major": "cloud",
+    "example": "Tạo image chứa mã và thư viện rồi dùng nó chạy nhiều container.",
+    "source_url": "https://aws.amazon.com/compare/the-difference-between-docker-images-and-containers/",
+    "aliases": [
+      "ảnh container"
+    ],
+    "related": [
+      "cloud_container",
+      "cloud_docker"
+    ]
   }
 ]
