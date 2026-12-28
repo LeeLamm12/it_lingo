@@ -37,16 +37,13 @@ class _HomeScreenState extends State<HomeScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => TermDetailScreen(term: term),
+        builder: (_) => TermDetailScreen(term: term, animateIcon: true),
       ),
     );
   }
 
   void _openSearch() {
-    showSearch<Term?>(
-      context: context,
-      delegate: TermSearchDelegate(),
-    );
+    showSearch<Term?>(context: context, delegate: TermSearchDelegate());
   }
 
   @override
@@ -90,9 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (_) => const FavoritesScreen(),
-                ),
+                MaterialPageRoute(builder: (_) => const FavoritesScreen()),
               );
             },
           ),
@@ -103,9 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (_) => const TermFormScreen(),
-            ),
+            MaterialPageRoute(builder: (_) => const TermFormScreen()),
           );
         },
         child: const Icon(Icons.add_rounded, size: 28),
@@ -161,18 +154,22 @@ class _HomeScreenState extends State<HomeScreen> {
                 ...AppConst.majors.map((major) {
                   final label = AppConst.majorLabels[major] ?? major;
                   final selected = _filterMajor == major;
-                  final containerColor =
-                      AppColors.majorContainer(major, brightness);
-                  final foregroundColor =
-                      AppColors.onMajorContainer(major, brightness);
+                  final containerColor = AppColors.majorContainer(
+                    major,
+                    brightness,
+                  );
+                  final foregroundColor = AppColors.onMajorContainer(
+                    major,
+                    brightness,
+                  );
                   final baseColor = AppColors.forMajor(major);
 
                   // Chế độ sáng khi chọn dùng nền màu ngành đậm (WCAG > 6:1 với chữ trắng).
                   // Chế độ tối khi chọn tăng độ đậm nền và viền sáng nổi bật.
                   final chipBg = selected
                       ? (isLight
-                          ? foregroundColor
-                          : baseColor.withValues(alpha: 0.34))
+                            ? foregroundColor
+                            : baseColor.withValues(alpha: 0.34))
                       : containerColor;
                   final chipFg = selected
                       ? (isLight ? Colors.white : foregroundColor)
@@ -196,8 +193,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         label,
                         style: TextStyle(
                           color: chipFg,
-                          fontWeight:
-                              selected ? FontWeight.w800 : FontWeight.w600,
+                          fontWeight: selected
+                              ? FontWeight.w800
+                              : FontWeight.w600,
                         ),
                       ),
                       selected: selected,
@@ -223,9 +221,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       padding: const EdgeInsets.all(AppSpacing.lg),
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
-                          minHeight:
-                              (constraints.maxHeight - AppSpacing.lg * 2)
-                                  .clamp(0.0, double.infinity),
+                          minHeight: (constraints.maxHeight - AppSpacing.lg * 2)
+                              .clamp(0.0, double.infinity),
                         ),
                         child: Center(
                           child: Column(
@@ -262,6 +259,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       final term = filteredTerms[index];
                       return TermTile(
                         term: term,
+                        enableHero: true,
                         onTap: () => _openDetail(term),
                       );
                     },

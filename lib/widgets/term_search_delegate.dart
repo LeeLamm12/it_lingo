@@ -105,9 +105,8 @@ class TermSearchDelegate extends SearchDelegate<Term?> {
                 Expanded(
                   child: Text(
                     'Tìm kiếm nhanh',
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
+                    style: Theme.of(context).textTheme.titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                 ),
               ],
@@ -135,26 +134,32 @@ class TermSearchDelegate extends SearchDelegate<Term?> {
   Widget _buildTermTile(BuildContext context, Term term) {
     return TermTile(
       term: term,
+      enableHero: true,
       onTap: () {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => TermDetailScreen(term: term),
+            builder: (_) => TermDetailScreen(term: term, animateIcon: true),
           ),
         );
       },
     );
   }
 
-  Widget _buildScrollableEmpty(BuildContext context, {required String message}) {
+  Widget _buildScrollableEmpty(
+    BuildContext context, {
+    required String message,
+  }) {
     final colorScheme = Theme.of(context).colorScheme;
     return LayoutBuilder(
       builder: (context, constraints) => SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            minHeight: (constraints.maxHeight - AppSpacing.lg * 2)
-                .clamp(0.0, double.infinity),
+            minHeight: (constraints.maxHeight - AppSpacing.lg * 2).clamp(
+              0.0,
+              double.infinity,
+            ),
           ),
           child: Center(
             child: Column(
@@ -171,9 +176,9 @@ class TermSearchDelegate extends SearchDelegate<Term?> {
                   message,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: colorScheme.onSurface,
-                      ),
+                    fontWeight: FontWeight.w700,
+                    color: colorScheme.onSurface,
+                  ),
                 ),
               ],
             ),
