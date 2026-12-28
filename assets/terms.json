@@ -348,5 +348,310 @@
     "source_url": "https://cloud.google.com/discover/what-are-ai-hallucinations",
     "aliases": ["ảo giác AI"],
     "related": ["ai_llm", "ai_rag", "ai_prompt_engineering"]
+  },
+  {
+    "id": "iot_internet_of_things",
+    "term": "Internet of Things",
+    "definition": "Mạng các vật thể có cảm biến, phần mềm và kết nối để thu thập, trao đổi dữ liệu.",
+    "major": "iot",
+    "example": "Cảm biến trong chậu cây gửi độ ẩm đến ứng dụng trên điện thoại.",
+    "source_url": "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-iot/",
+    "aliases": [
+      "IoT",
+      "Internet vạn vật"
+    ],
+    "related": [
+      "iot_sensor",
+      "iot_gateway"
+    ]
+  },
+  {
+    "id": "iot_sensor",
+    "term": "Sensor",
+    "definition": "Bộ phận đo một đại lượng vật lý như nhiệt độ hoặc độ ẩm và chuyển kết quả thành tín hiệu.",
+    "major": "iot",
+    "example": "Cảm biến đo nhiệt độ phòng mỗi phút.",
+    "source_url": "https://www.ibm.com/think/topics/operational-technology",
+    "aliases": [
+      "cảm biến"
+    ],
+    "related": [
+      "iot_actuator",
+      "iot_telemetry"
+    ]
+  },
+  {
+    "id": "iot_actuator",
+    "term": "Actuator",
+    "definition": "Bộ phận biến tín hiệu điều khiển thành chuyển động hoặc tác động vật lý.",
+    "major": "iot",
+    "example": "Bộ chấp hành mở van nước khi nhận lệnh.",
+    "source_url": "https://www.ibm.com/think/topics/operational-technology",
+    "aliases": [
+      "bộ chấp hành"
+    ],
+    "related": [
+      "iot_sensor",
+      "iot_microcontroller"
+    ]
+  },
+  {
+    "id": "iot_gateway",
+    "term": "IoT Gateway",
+    "definition": "Thiết bị trung gian kết nối các thiết bị IoT với hệ thống khác và có thể chuyển đổi giao thức.",
+    "major": "iot",
+    "example": "Một cổng thu dữ liệu từ cảm biến rồi gửi lên nền tảng đám mây.",
+    "source_url": "https://www.ibm.com/think/topics/iot-edge-computing",
+    "aliases": [
+      "cổng IoT"
+    ],
+    "related": [
+      "iot_edge_computing",
+      "iot_internet_of_things"
+    ]
+  },
+  {
+    "id": "iot_edge_computing",
+    "term": "Edge Computing",
+    "definition": "Cách xử lý dữ liệu gần nơi thu thập để giảm thời gian phản hồi và lượng dữ liệu gửi đi.",
+    "major": "iot",
+    "example": "Máy tại nhà máy phân tích số đo trước khi gửi kết quả lên đám mây.",
+    "source_url": "https://www.ibm.com/think/topics/iot-edge-computing",
+    "aliases": [
+      "điện toán biên"
+    ],
+    "related": [
+      "iot_gateway",
+      "iot_sensor"
+    ]
+  },
+  {
+    "id": "iot_industrial_iot",
+    "term": "Industrial IoT",
+    "definition": "Ứng dụng IoT trong sản xuất và vận hành công nghiệp để theo dõi thiết bị và quy trình.",
+    "major": "iot",
+    "example": "Nhà máy theo dõi độ rung của động cơ bằng cảm biến kết nối.",
+    "source_url": "https://www.ibm.com/think/topics/industrial-internet-of-things",
+    "aliases": [
+      "IIoT",
+      "IoT công nghiệp"
+    ],
+    "related": [
+      "iot_internet_of_things",
+      "iot_telemetry"
+    ]
+  },
+  {
+    "id": "iot_digital_twin",
+    "term": "Digital Twin",
+    "definition": "Mô hình số đại diện cho một đối tượng hoặc môi trường thực, được cập nhật bằng dữ liệu liên quan.",
+    "major": "iot",
+    "example": "Mô hình số của tòa nhà hiển thị nhiệt độ các phòng theo dữ liệu cảm biến.",
+    "source_url": "https://learn.microsoft.com/en-us/azure/digital-twins/overview",
+    "aliases": [
+      "bản sao số"
+    ],
+    "related": [
+      "iot_device_twin",
+      "iot_sensor"
+    ]
+  },
+  {
+    "id": "iot_mqtt",
+    "term": "MQTT",
+    "definition": "Giao thức nhắn tin nhẹ dùng cơ chế xuất bản và đăng ký theo chủ đề. Giao thức thường được dùng cho thiết bị IoT.",
+    "major": "iot",
+    "example": "Cảm biến gửi nhiệt độ lên một chủ đề MQTT để ứng dụng nhận dữ liệu.",
+    "source_url": "https://aws.amazon.com/what-is/mqtt/",
+    "aliases": [
+      "Message Queuing Telemetry Transport"
+    ],
+    "related": [
+      "iot_pub_sub",
+      "iot_message_broker"
+    ]
+  },
+  {
+    "id": "iot_pub_sub",
+    "term": "Publish/Subscribe",
+    "definition": "Mô hình truyền tin trong đó bên gửi xuất bản thông điệp và bên nhận đăng ký các chủ đề quan tâm.",
+    "major": "iot",
+    "example": "Ứng dụng đăng ký chủ đề độ ẩm để nhận số đo mới.",
+    "source_url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/publish-subscribe.html",
+    "aliases": [
+      "pub/sub",
+      "xuất bản và đăng ký"
+    ],
+    "related": [
+      "iot_mqtt",
+      "iot_message_broker"
+    ]
+  },
+  {
+    "id": "iot_message_broker",
+    "term": "Message Broker",
+    "definition": "Thành phần trung gian nhận thông điệp và chuyển đến các bên nhận phù hợp theo quy tắc nhắn tin.",
+    "major": "iot",
+    "example": "Broker chuyển số đo từ cảm biến đến ứng dụng đã đăng ký chủ đề.",
+    "source_url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/publish-subscribe.html",
+    "aliases": [
+      "trung gian thông điệp"
+    ],
+    "related": [
+      "iot_mqtt",
+      "iot_pub_sub"
+    ]
+  },
+  {
+    "id": "iot_lorawan",
+    "term": "LoRaWAN",
+    "definition": "Giao thức mạng không dây tầm xa, công suất thấp dành cho các thiết bị truyền lượng dữ liệu nhỏ.",
+    "major": "iot",
+    "example": "Cảm biến chạy pin ở cánh đồng gửi số đo qua mạng LoRaWAN.",
+    "source_url": "https://docs.aws.amazon.com/iot-wireless/latest/developerguide/what-is-iot-lorawan.html",
+    "aliases": [
+      "LoRa Wide Area Network"
+    ],
+    "related": [
+      "iot_gateway",
+      "iot_sensor"
+    ]
+  },
+  {
+    "id": "iot_device_twin",
+    "term": "Device Twin",
+    "definition": "Bản biểu diễn trạng thái và cấu hình thiết bị trong hệ thống phần mềm. Nó có thể lưu trạng thái mong muốn và trạng thái thiết bị báo về.",
+    "major": "iot",
+    "example": "Ứng dụng ghi nhiệt độ mong muốn vào bản sao thiết bị để bộ điều nhiệt cập nhật.",
+    "source_url": "https://learn.microsoft.com/en-us/azure/iot-hub/iot-hub-devguide-device-twins",
+    "aliases": [
+      "bản sao thiết bị"
+    ],
+    "related": [
+      "iot_digital_twin",
+      "iot_device_management"
+    ]
+  },
+  {
+    "id": "iot_device_management",
+    "term": "IoT Device Management",
+    "definition": "Hoạt động theo dõi, cấu hình và quản lý vòng đời của các thiết bị IoT.",
+    "major": "iot",
+    "example": "Người vận hành xem trạng thái của nhiều cảm biến từ một bảng điều khiển.",
+    "source_url": "https://aws.amazon.com/iot-device-management/faqs/",
+    "aliases": [
+      "quản lý thiết bị IoT"
+    ],
+    "related": [
+      "iot_device_twin",
+      "iot_ota"
+    ]
+  },
+  {
+    "id": "iot_ota",
+    "term": "OTA Update",
+    "definition": "Cách cập nhật phần mềm hoặc cấu hình thiết bị qua kết nối từ xa mà không cần tiếp cận trực tiếp thiết bị.",
+    "major": "iot",
+    "example": "Một bộ điều khiển nhận bản cập nhật phần mềm qua mạng.",
+    "source_url": "https://docs.aws.amazon.com/wellarchitected/latest/iot-lens/over-the-air-ota-updates.html",
+    "aliases": [
+      "Over-the-Air Update",
+      "cập nhật qua mạng"
+    ],
+    "related": [
+      "iot_firmware",
+      "iot_device_management"
+    ]
+  },
+  {
+    "id": "iot_microcontroller",
+    "term": "Microcontroller",
+    "definition": "Vi mạch tích hợp bộ xử lý, bộ nhớ và các chân vào ra để điều khiển những tác vụ chuyên biệt.",
+    "major": "iot",
+    "example": "Vi điều khiển đọc cảm biến rồi bật quạt khi phòng nóng.",
+    "source_url": "https://www.ibm.com/think/topics/microcontroller",
+    "aliases": [
+      "vi điều khiển",
+      "MCU"
+    ],
+    "related": [
+      "iot_sensor",
+      "iot_firmware"
+    ]
+  },
+  {
+    "id": "iot_firmware",
+    "term": "Firmware",
+    "definition": "Phần mềm được lưu trong phần cứng để điều khiển chức năng cơ bản của thiết bị.",
+    "major": "iot",
+    "example": "Firmware trong bộ điều khiển đọc số đo và điều khiển đầu ra.",
+    "source_url": "https://www.ibm.com/think/topics/firmware",
+    "aliases": [
+      "phần sụn"
+    ],
+    "related": [
+      "iot_microcontroller",
+      "iot_ota"
+    ]
+  },
+  {
+    "id": "iot_telemetry",
+    "term": "Telemetry",
+    "definition": "Việc thu thập và truyền số đo hoặc trạng thái từ thiết bị đến hệ thống theo dõi từ xa.",
+    "major": "iot",
+    "example": "Trạm đo gửi nhiệt độ và mức pin về bảng theo dõi.",
+    "source_url": "https://aws.amazon.com/blogs/database/understanding-time-series-data-and-why-it-matters/",
+    "aliases": [
+      "đo từ xa"
+    ],
+    "related": [
+      "iot_sensor",
+      "iot_time_series"
+    ]
+  },
+  {
+    "id": "iot_time_series",
+    "term": "Time Series",
+    "definition": "Dãy dữ liệu có các mốc thời gian, thường dùng để theo dõi sự thay đổi của một đại lượng.",
+    "major": "iot",
+    "example": "Các số đo nhiệt độ mỗi phút tạo thành một chuỗi thời gian.",
+    "source_url": "https://aws.amazon.com/blogs/database/understanding-time-series-data-and-why-it-matters/",
+    "aliases": [
+      "chuỗi thời gian"
+    ],
+    "related": [
+      "iot_telemetry",
+      "iot_sensor"
+    ]
+  },
+  {
+    "id": "iot_embedded_os",
+    "term": "Embedded Operating System",
+    "definition": "Hệ điều hành dành cho thiết bị chuyên dụng, quản lý tài nguyên phần cứng trong giới hạn của thiết bị.",
+    "major": "iot",
+    "example": "Hệ điều hành nhúng điều phối việc đọc cảm biến và gửi dữ liệu.",
+    "source_url": "https://www.ibm.com/think/topics/operating-systems",
+    "aliases": [
+      "hệ điều hành nhúng"
+    ],
+    "related": [
+      "iot_microcontroller",
+      "iot_firmware"
+    ]
+  },
+  {
+    "id": "iot_rules_engine",
+    "term": "IoT Rules Engine",
+    "definition": "Thành phần xử lý dữ liệu IoT theo các điều kiện và hành động đã định nghĩa.",
+    "major": "iot",
+    "example": "Bộ xử lý quy tắc gửi thông báo khi số đo vượt ngưỡng.",
+    "source_url": "https://aws.amazon.com/iot-core/faqs/",
+    "aliases": [
+      "bộ xử lý quy tắc IoT"
+    ],
+    "related": [
+      "iot_telemetry",
+      "iot_mqtt"
+    ]
   }
 ]
