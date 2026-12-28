@@ -11,6 +11,8 @@ class FavoritesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     final favorites = context
         .watch<TermProvider>()
         .terms
@@ -20,19 +22,46 @@ class FavoritesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Yêu thích')),
       body: favorites.isEmpty
-          ? const Center(
-              child: Padding(
-                padding: EdgeInsets.all(AppSpacing.lg),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.favorite_border, size: 48),
-                    SizedBox(height: AppSpacing.sm),
-                    Text(
-                      'Chưa có thuật ngữ yêu thích',
-                      textAlign: TextAlign.center,
+          ? LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: (constraints.maxHeight - AppSpacing.lg * 2)
+                        .clamp(0.0, double.infinity),
+                  ),
+                  child: Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Image.asset(
+                          AppAssets.owlHappy,
+                          height: 152,
+                          fit: BoxFit.contain,
+                          excludeFromSemantics: true,
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        Text(
+                          'Chưa có thuật ngữ yêu thích',
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w800,
+                            color: colorScheme.primary,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        Text(
+                          'Chạm vào biểu tượng trái tim ở trang chi tiết '
+                          'để lưu thuật ngữ nhé!',
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color:
+                                colorScheme.onSurface.withValues(alpha: 0.76),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             )
@@ -45,11 +74,18 @@ class FavoritesScreen extends StatelessWidget {
                   key: ValueKey(term.id),
                   direction: DismissDirection.endToStart,
                   background: Container(
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                      vertical: 5,
+                    ),
                     alignment: Alignment.centerRight,
                     padding: const EdgeInsets.symmetric(
                       horizontal: AppSpacing.lg,
                     ),
-                    color: AppColors.error,
+                    decoration: BoxDecoration(
+                      color: AppColors.error,
+                      borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
+                    ),
                     child: const Icon(
                       Icons.heart_broken_outlined,
                       color: Colors.white,

@@ -15,12 +15,39 @@ class TermSearchDelegate extends SearchDelegate<Term?> {
   TermSearchDelegate() : super(searchFieldLabel: 'Tìm thuật ngữ...');
 
   @override
+  ThemeData appBarTheme(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    return theme.copyWith(
+      appBarTheme: theme.appBarTheme.copyWith(
+        backgroundColor: colorScheme.surface,
+        foregroundColor: colorScheme.onSurface,
+        elevation: 0,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        border: InputBorder.none,
+        enabledBorder: InputBorder.none,
+        focusedBorder: InputBorder.none,
+        filled: false,
+        hintStyle: theme.textTheme.bodyLarge?.copyWith(
+          color: colorScheme.onSurface.withValues(alpha: 0.55),
+        ),
+      ),
+      textTheme: theme.textTheme.copyWith(
+        titleLarge: theme.textTheme.titleMedium?.copyWith(
+          color: colorScheme.onSurface,
+        ),
+      ),
+    );
+  }
+
+  @override
   List<Widget>? buildActions(BuildContext context) {
     if (query.isEmpty) return null;
     return [
       IconButton(
         tooltip: 'Xóa từ khóa',
-        icon: const Icon(Icons.clear),
+        icon: const Icon(Icons.clear_rounded),
         onPressed: () {
           query = '';
           showSuggestions(context);
@@ -33,7 +60,7 @@ class TermSearchDelegate extends SearchDelegate<Term?> {
   Widget? buildLeading(BuildContext context) {
     return IconButton(
       tooltip: 'Quay lại',
-      icon: const Icon(Icons.arrow_back),
+      icon: const Icon(Icons.arrow_back_rounded),
       onPressed: () => close(context, null),
     );
   }
@@ -49,34 +76,110 @@ class TermSearchDelegate extends SearchDelegate<Term?> {
     final matches = filterTermsByQuery(allTerms, query);
 
     if (matches.isEmpty) {
-      return const Center(
-        child: Padding(
-          padding: EdgeInsets.all(AppSpacing.md),
-          child: Text(
-            'Không tìm thấy thuật ngữ phù hợp',
-            textAlign: TextAlign.center,
+      return _buildScrollableEmpty(
+        context,
+        message: 'Không tìm thấy thuật ngữ phù hợp',
+      );
+    }
+
+    if (query.trim().isEmpty) {
+      return Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              AppSpacing.sm,
+              AppSpacing.md,
+              AppSpacing.xs,
+            ),
+            child: Row(
+              children: [
+                Image.asset(
+                  AppAssets.owlSearch,
+                  height: 44,
+                  width: 44,
+                  fit: BoxFit.contain,
+                  excludeFromSemantics: true,
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Text(
+                    'Tìm kiếm nhanh',
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+              itemCount: matches.length,
+              itemBuilder: (context, index) =>
+                  _buildTermTile(context, matches[index]),
+            ),
+          ),
+        ],
       );
     }
 
     return ListView.builder(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm / 2),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
       itemCount: matches.length,
-      itemBuilder: (context, index) {
-        final term = matches[index];
-        return TermTile(
-          term: term,
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => TermDetailScreen(term: term),
-              ),
-            );
-          },
+      itemBuilder: (context, index) => _buildTermTile(context, matches[index]),
+    );
+  }
+
+  Widget _buildTermTile(BuildContext context, Term term) {
+    return TermTile(
+      term: term,
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => TermDetailScreen(term: term),
+          ),
         );
       },
+    );
+  }
+
+  Widget _buildScrollableEmpty(BuildContext context, {required String message}) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: (constraints.maxHeight - AppSpacing.lg * 2)
+                .clamp(0.0, double.infinity),
+          ),
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Image.asset(
+                  AppAssets.owlSearch,
+                  height: 136,
+                  fit: BoxFit.contain,
+                  excludeFromSemantics: true,
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Text(
+                  message,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: colorScheme.onSurface,
+                      ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

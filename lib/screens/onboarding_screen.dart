@@ -22,19 +22,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     AppConst.majorNetwork: 'Giao thức mạng, định tuyến và truyền thông',
   };
 
-  IconData _iconForMajor(String major) {
-    switch (major) {
-      case AppConst.majorSecurity:
-        return Icons.security;
-      case AppConst.majorProgramming:
-        return Icons.code;
-      case AppConst.majorNetwork:
-        return Icons.hub;
-      default:
-        return Icons.school;
-    }
-  }
-
   Future<void> _confirmSelection() async {
     final major = _selectedMajor;
     if (major == null || _isSaving) return;
@@ -58,68 +45,83 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final brightness = theme.brightness;
+    final isLight = brightness == Brightness.light;
+    final colorScheme = theme.colorScheme;
+
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                'Chào mừng đến với ${AppConst.appName}',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg,
+                  AppSpacing.md,
+                  AppSpacing.lg,
+                  AppSpacing.md,
+                ),
+                children: [
+                  Center(
+                    child: Image.asset(
+                      AppAssets.owlHello,
+                      height: 148,
+                      fit: BoxFit.contain,
+                      excludeFromSemantics: true,
                     ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                'Chọn chuyên ngành bạn muốn ưu tiên học trước. '
-                'Bạn vẫn có thể xem thuật ngữ của các ngành khác.',
-                style: Theme.of(context).textTheme.bodyMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              Expanded(
-                child: ListView(
-                  children: AppConst.majors.map((major) {
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    AppConst.appName,
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: colorScheme.primary,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    'Chọn chuyên ngành bạn muốn ưu tiên học trước. '
+                    'Bạn vẫn có thể xem thuật ngữ của các ngành khác.',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: colorScheme.onSurface.withValues(alpha: 0.78),
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+                  ...AppConst.majors.map((major) {
                     final isSelected = _selectedMajor == major;
-                    final color = AppColors.forMajor(major);
+                    final baseColor = AppColors.forMajor(major);
+                    final cardBg = baseColor.withValues(
+                      alpha: isSelected
+                          ? (isLight ? 0.22 : 0.30)
+                          : (isLight ? 0.12 : 0.18),
+                    );
+                    final iconBg = baseColor.withValues(
+                      alpha: isLight ? 0.22 : 0.30,
+                    );
+                    final foregroundColor =
+                        AppColors.onMajorContainer(major, brightness);
                     final label = AppConst.majorLabels[major] ?? major;
                     final description = _majorDescriptions[major] ?? '';
 
                     return Card(
                       margin: const EdgeInsets.only(bottom: AppSpacing.md),
+                      color: cardBg,
+                      elevation: isLight ? (isSelected ? 2 : 1) : 0,
                       shape: RoundedRectangleBorder(
                         borderRadius:
                             BorderRadius.circular(AppSpacing.cardRadius),
                         side: BorderSide(
-                          color: isSelected ? color : Colors.transparent,
-                          width: 2,
+                          color: isSelected
+                              ? foregroundColor
+                              : baseColor.withValues(alpha: 0.28),
+                          width: isSelected ? 2 : 1,
                         ),
                       ),
-                      child: ListTile(
-                        contentPadding: const EdgeInsets.all(AppSpacing.md),
-                        leading: CircleAvatar(
-                          backgroundColor: color.withValues(alpha: 0.15),
-                          foregroundColor: color,
-                          child: Icon(_iconForMajor(major)),
-                        ),
-                        title: Text(
-                          label,
-                          style: const TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                        subtitle: Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Text(description),
-                        ),
-                        trailing: Icon(
-                          isSelected
-                              ? Icons.check_circle
-                              : Icons.radio_button_unchecked,
-                          color: isSelected ? color : null,
-                        ),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
                         onTap: _isSaving
                             ? null
                             : () {
@@ -127,29 +129,100 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   _selectedMajor = major;
                                 });
                               },
+                        child: Padding(
+                          padding: const EdgeInsets.all(AppSpacing.md),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 48,
+                                height: 48,
+                                decoration: BoxDecoration(
+                                  color: iconBg,
+                                  borderRadius: BorderRadius.circular(
+                                    AppSpacing.iconBoxRadius,
+                                  ),
+                                ),
+                                child: Icon(
+                                  AppConst.iconForMajor(major),
+                                  color: foregroundColor,
+                                  size: 24,
+                                ),
+                              ),
+                              const SizedBox(width: AppSpacing.md),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      label,
+                                      style: theme.textTheme.titleMedium
+                                          ?.copyWith(
+                                        fontWeight: FontWeight.w800,
+                                        color: foregroundColor,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      description,
+                                      style:
+                                          theme.textTheme.bodySmall?.copyWith(
+                                        color: colorScheme.onSurface
+                                            .withValues(alpha: 0.80),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: AppSpacing.sm),
+                              Icon(
+                                isSelected
+                                    ? Icons.check_circle_rounded
+                                    : Icons.chevron_right_rounded,
+                                color: foregroundColor,
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     );
-                  }).toList(),
+                  }),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.sm,
+                AppSpacing.lg,
+                AppSpacing.lg,
+              ),
+              child: SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor:
+                        isLight ? AppColors.primary : colorScheme.primary,
+                    foregroundColor:
+                        isLight ? Colors.white : colorScheme.onPrimary,
+                  ),
+                  onPressed: (_selectedMajor == null || _isSaving)
+                      ? null
+                      : _confirmSelection,
+                  child: _isSaving
+                      ? SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color:
+                                isLight ? Colors.white : colorScheme.onPrimary,
+                          ),
+                        )
+                      : const Text('Bắt đầu'),
                 ),
               ),
-              const SizedBox(height: AppSpacing.md),
-              ElevatedButton(
-                onPressed: (_selectedMajor == null || _isSaving)
-                    ? null
-                    : _confirmSelection,
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-                child: _isSaving
-                    ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Text('Bắt đầu'),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

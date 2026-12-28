@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../config/const.dart';
 import '../models/term.dart';
 
-/// Mục hiển thị một thuật ngữ trong danh sách, nhận dữ liệu và callback qua constructor.
+/// Mục hiển thị một thuật ngữ dạng thẻ gọn, khoảng 5 thẻ mỗi màn hình ở cỡ chữ Vừa.
 class TermTile extends StatelessWidget {
   final Term term;
   final VoidCallback onTap;
@@ -16,51 +16,90 @@ class TermTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final majorColor = AppColors.forMajor(term.major);
-    final majorLabel = AppConst.majorLabels[term.major] ?? term.major;
-    final initial = term.term.isNotEmpty ? term.term[0].toUpperCase() : '?';
+    final theme = Theme.of(context);
+    final brightness = theme.brightness;
+    final colorScheme = theme.colorScheme;
+    final containerColor = AppColors.majorContainer(term.major, brightness);
+    final foregroundColor = AppColors.onMajorContainer(term.major, brightness);
+    final majorIcon = AppConst.iconForMajor(term.major);
 
     return Card(
       margin: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
-        vertical: AppSpacing.sm / 2,
+        vertical: 5,
       ),
-      child: ListTile(
-        leading: CircleAvatar(
-          backgroundColor: majorColor.withValues(alpha: 0.15),
-          foregroundColor: majorColor,
-          child: Text(
-            initial,
-            style: const TextStyle(fontWeight: FontWeight.bold),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 14,
+            vertical: 10,
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: containerColor,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(
+                  majorIcon,
+                  color: foregroundColor,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            term.term,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              color: colorScheme.primary,
+                            ),
+                          ),
+                        ),
+                        if (term.isFavorite) ...[
+                          const SizedBox(width: AppSpacing.xs),
+                          const Icon(
+                            Icons.favorite_rounded,
+                            size: 18,
+                            color: AppColors.favorite,
+                            semanticLabel: 'Yêu thích',
+                          ),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      term.definition,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontSize: 13,
+                        height: 1.3,
+                        color: colorScheme.onSurface.withValues(alpha: 0.78),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
-        title: Text(
-          term.term,
-          style: const TextStyle(fontWeight: FontWeight.w600),
-        ),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const SizedBox(height: 2),
-            Text(
-              term.definition,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              majorLabel,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: majorColor,
-                    fontWeight: FontWeight.w600,
-                  ),
-            ),
-          ],
-        ),
-        trailing: const Icon(Icons.chevron_right),
-        isThreeLine: true,
-        onTap: onTap,
       ),
     );
   }
