@@ -6,6 +6,7 @@ import '../models/term.dart';
 import '../providers/term_provider.dart';
 import '../screens/term_detail_screen.dart';
 import '../services/search_service.dart';
+import 'entrance_motion.dart';
 import 'term_tile.dart';
 
 /// Giao diện tìm kiếm tức thì bằng [SearchDelegate] (F5).
@@ -113,11 +114,17 @@ class TermSearchDelegate extends SearchDelegate<Term?> {
             ),
           ),
           Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-              itemCount: matches.length,
-              itemBuilder: (context, index) =>
-                  _buildTermTile(context, matches[index]),
+            child: EntranceMotion(
+              builder: (context, animation) => ListView.builder(
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+                itemCount: matches.length,
+                itemBuilder: (context, index) => EntranceItem(
+                  key: ValueKey(matches[index].id),
+                  animation: animation,
+                  index: index,
+                  child: _buildTermTile(context, matches[index]),
+                ),
+              ),
             ),
           ),
         ],

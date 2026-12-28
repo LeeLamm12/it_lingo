@@ -69,17 +69,12 @@ class HomeStudyHeader extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  TweenAnimationBuilder<double>(
-                    tween: Tween(begin: 0, end: progress),
-                    duration: const Duration(milliseconds: 800),
-                    curve: Curves.easeOut,
-                    builder: (context, value, _) => ProgressRing(
-                      progress: value,
-                      color: Colors.white,
-                      trackColor: const Color(0xFF7297BE),
-                      size: 48,
-                      strokeWidth: 5,
-                    ),
+                  AnimatedProgressRing(
+                    progress: progress,
+                    color: Colors.white,
+                    trackColor: const Color(0xFF7297BE),
+                    size: 48,
+                    strokeWidth: 5,
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   Flexible(
