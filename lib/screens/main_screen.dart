@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'device_test_screen.dart';
 import 'home_screen.dart';
 import 'quiz_screen.dart';
 import 'settings_screen.dart';
+import 'tools_screen.dart';
 
 /// Khung chính của ứng dụng với 4 tab ở BottomNavigationBar.
 class MainScreen extends StatefulWidget {
@@ -16,11 +16,10 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
 
-  // Tab "Công cụ" tạm gắn DeviceTestScreen để thử OCR + QR trên máy thật (mốc 29/12).
   static const List<Widget> _pages = [
     HomeScreen(),
     QuizScreen(),
-    DeviceTestScreen(),
+    ToolsScreen(),
     SettingsScreen(),
   ];
 
