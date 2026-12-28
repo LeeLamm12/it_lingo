@@ -184,6 +184,10 @@ void main() {
         generateQuiz(allTerms, preferredMajor: 'security'),
         isEmpty,
       );
+      expect(
+        generateQuiz(allTerms, preferredMajor: 'ai'),
+        isEmpty,
+      );
     });
   });
 

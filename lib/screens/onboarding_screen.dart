@@ -16,12 +16,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   String? _selectedMajor;
   bool _isSaving = false;
 
-  static const Map<String, String> _majorDescriptions = {
-    AppConst.majorSecurity: 'Tấn công, phòng thủ, mật mã và lỗ hổng bảo mật',
-    AppConst.majorProgramming: 'Thuật toán, cấu trúc dữ liệu và kỹ thuật lập trình',
-    AppConst.majorNetwork: 'Giao thức mạng, định tuyến và truyền thông',
-  };
-
   Future<void> _confirmSelection() async {
     final major = _selectedMajor;
     if (major == null || _isSaving) return;
@@ -90,9 +84,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: AppSpacing.lg),
-                  ...AppConst.majors.map((major) {
+                  ...AppConst.majorDefs.map((info) {
+                    final major = info.code;
                     final isSelected = _selectedMajor == major;
-                    final baseColor = AppColors.forMajor(major);
+                    final baseColor = info.color;
                     final cardBg = baseColor.withValues(
                       alpha: isSelected
                           ? (isLight ? 0.22 : 0.30)
@@ -103,8 +98,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     );
                     final foregroundColor =
                         AppColors.onMajorContainer(major, brightness);
-                    final label = AppConst.majorLabels[major] ?? major;
-                    final description = _majorDescriptions[major] ?? '';
+                    final label = info.label;
+                    final description = info.description;
 
                     return Card(
                       margin: const EdgeInsets.only(bottom: AppSpacing.md),
@@ -143,7 +138,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   ),
                                 ),
                                 child: Icon(
-                                  AppConst.iconForMajor(major),
+                                  info.icon,
                                   color: foregroundColor,
                                   size: 24,
                                 ),

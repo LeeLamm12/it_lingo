@@ -2,8 +2,14 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:it_lingo/config/const.dart';
 import 'package:it_lingo/models/term.dart';
+import 'package:it_lingo/providers/settings_provider.dart';
+import 'package:it_lingo/screens/settings_screen.dart';
 import 'package:it_lingo/screens/term_form_screen.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Map<String, Object?> _validJsonItem({
   String id = 'sec_phishing',
@@ -148,7 +154,7 @@ void main() {
 
     test('ném FormatException khi major không hợp lệ', () {
       expect(
-        () => decodeTerms(jsonEncode([_validJsonItem(major: 'ai')])),
+        () => decodeTerms(jsonEncode([_validJsonItem(major: 'unknown_major')])),
         throwsFormatException,
       );
     });
@@ -211,13 +217,107 @@ void main() {
         }
       }
 
-      for (final major in validMajors) {
+      for (final major in const [
+        AppConst.majorSecurity,
+        AppConst.majorProgramming,
+        AppConst.majorNetwork,
+      ]) {
         expect(
           countByMajor[major],
           greaterThanOrEqualTo(5),
           reason: 'Ngành $major cần ít nhất 5 thuật ngữ',
         );
       }
+    });
+  });
+
+  group('7 chuyên ngành (AppConst.majorDefs)', () {
+    test('đủ 7 ngành, không trùng mã hay tiền tố ID, đủ nhãn và mô tả', () {
+      expect(AppConst.majorDefs, hasLength(7));
+
+      final codes = AppConst.majorDefs.map((m) => m.code).toSet();
+      final prefixes = AppConst.majorDefs.map((m) => m.idPrefix).toSet();
+      expect(codes, hasLength(7));
+      expect(prefixes, hasLength(7));
+      expect(validMajors, codes);
+
+      expect(
+        codes,
+        containsAll([
+          'security',
+          'programming',
+          'network',
+          'ai',
+          'iot',
+          'database',
+          'cloud',
+        ]),
+      );
+
+      for (final info in AppConst.majorDefs) {
+        expect(info.label.trim(), isNotEmpty);
+        expect(info.shortLabel.trim(), isNotEmpty);
+        expect(info.description.trim(), isNotEmpty);
+        expect(info.idPrefix.endsWith('_'), isTrue);
+      }
+    });
+
+    test('decodeTerms chấp nhận toàn bộ 7 ngành hợp lệ', () {
+      final items = [
+        for (final info in AppConst.majorDefs)
+          _validJsonItem(
+            id: '${info.idPrefix}sample',
+            term: 'Term ${info.code}',
+            major: info.code,
+          ),
+      ];
+
+      final decoded = decodeTerms(jsonEncode(items));
+      expect(decoded, hasLength(7));
+      expect(decoded.map((t) => t.major).toSet(), validMajors);
+    });
+  });
+
+  group('Ngành không hợp lệ quay về mặc định an toàn', () {
+    testWidgets('SettingsScreen không lỗi khi selected_major cũ không hợp lệ',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'selected_major': 'deprecated_major',
+      });
+      final settings = SettingsProvider();
+      await settings.load();
+
+      expect(settings.selectedMajor, isNull);
+      expect(settings.hasSelectedMajor, isFalse);
+
+      await tester.pumpWidget(
+        ChangeNotifierProvider<SettingsProvider>.value(
+          value: settings,
+          child: const MaterialApp(home: SettingsScreen()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Chuyên ngành ưu tiên'), findsOneWidget);
+    });
+
+    testWidgets('TermFormScreen không lỗi khi sửa Term có major không hợp lệ',
+        (tester) async {
+      const legacyTerm = Term(
+        id: 'legacy_1',
+        term: 'Legacy Term',
+        definition: 'Thuật ngữ có ngành cũ không còn trong danh sách.',
+        major: 'deprecated_major',
+      );
+
+      await tester.pumpWidget(
+        const MaterialApp(home: TermFormScreen(term: legacyTerm)),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Sửa thuật ngữ'), findsOneWidget);
     });
   });
 

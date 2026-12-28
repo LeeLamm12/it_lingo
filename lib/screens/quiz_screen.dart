@@ -524,10 +524,7 @@ class _QuizScreenState extends State<QuizScreen> {
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                               color: isHighScore
-                                  ? AppColors.onMajorContainer(
-                                      AppConst.majorSecurity,
-                                      theme.brightness,
-                                    )
+                                  ? AppColors.successText(theme.brightness)
                                   : colorScheme.primary,
                             ),
                           ),

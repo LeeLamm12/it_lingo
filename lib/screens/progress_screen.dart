@@ -200,19 +200,31 @@ class _ProgressScreenState extends State<ProgressScreen> {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (var i = 0; i < majorProgressList.length; i++) ...[
-                        if (i > 0) const SizedBox(width: AppSpacing.sm),
-                        Expanded(
-                          child: _MajorRingItem(
-                            progress: majorProgressList[i],
-                            trackColor: trackColor,
-                          ),
-                        ),
-                      ],
-                    ],
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final maxWidth = constraints.maxWidth;
+                      // Tự xuống hàng cho 7 chuyên ngành, không ép trên 1 Row gây tràn.
+                      final textScale = MediaQuery.textScalerOf(context).scale(1);
+                      final columns = maxWidth < 260 || textScale >= 1.25 ? 2 : 3;
+                      const gap = AppSpacing.sm;
+                      final itemWidth =
+                          (maxWidth - gap * (columns - 1)) / columns;
+
+                      return Wrap(
+                        spacing: gap,
+                        runSpacing: AppSpacing.md,
+                        children: [
+                          for (final progress in majorProgressList)
+                            SizedBox(
+                              width: itemWidth,
+                              child: _MajorRingItem(
+                                progress: progress,
+                                trackColor: trackColor,
+                              ),
+                            ),
+                        ],
+                      );
+                    },
                   ),
                 ],
               ),
@@ -337,7 +349,7 @@ class _MajorRingItem extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final ringColor = AppColors.forMajor(progress.major);
     final textColor = AppColors.onMajorContainer(progress.major, brightness);
-    final label = AppConst.majorLabels[progress.major] ?? progress.major;
+    final label = AppConst.majorShortLabels[progress.major] ?? progress.major;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
