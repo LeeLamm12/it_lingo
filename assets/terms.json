@@ -6,8 +6,14 @@
     "major": "security",
     "example": "Email giả danh ngân hàng yêu cầu bấm vào liên kết để xác minh tài khoản.",
     "source_url": "https://attack.mitre.org/techniques/T1566/",
-    "aliases": ["lừa đảo trực tuyến", "tấn công giả mạo"],
-    "related": ["sec_ransomware", "net_dns"]
+    "aliases": [
+      "lừa đảo trực tuyến",
+      "tấn công giả mạo"
+    ],
+    "related": [
+      "sec_ransomware",
+      "net_dns"
+    ]
   },
   {
     "id": "sec_sql_injection",
@@ -16,8 +22,13 @@
     "major": "security",
     "example": "Nhập ' OR '1'='1 vào ô đăng nhập khi ứng dụng không dùng truy vấn có tham số.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/SQL_injection",
-    "aliases": ["SQLi"],
-    "related": ["sec_xss", "pro_api"]
+    "aliases": [
+      "SQLi"
+    ],
+    "related": [
+      "sec_xss",
+      "pro_api"
+    ]
   },
   {
     "id": "sec_xss",
@@ -26,8 +37,13 @@
     "major": "security",
     "example": "Bình luận chứa thẻ <script> bị hiển thị trực tiếp mà không mã hóa ký tự đặc biệt.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Cross-site_scripting",
-    "aliases": ["XSS"],
-    "related": ["sec_sql_injection", "net_http"]
+    "aliases": [
+      "XSS"
+    ],
+    "related": [
+      "sec_sql_injection",
+      "net_http"
+    ]
   },
   {
     "id": "sec_ransomware",
@@ -36,8 +52,13 @@
     "major": "security",
     "example": "Người dùng mở tệp đính kèm lạ khiến toàn bộ tài liệu trong máy bị khóa.",
     "source_url": "https://attack.mitre.org/techniques/T1486/",
-    "aliases": ["mã độc tống tiền"],
-    "related": ["sec_phishing", "sec_encryption"]
+    "aliases": [
+      "mã độc tống tiền"
+    ],
+    "related": [
+      "sec_phishing",
+      "sec_encryption"
+    ]
   },
   {
     "id": "sec_encryption",
@@ -46,8 +67,13 @@
     "major": "security",
     "example": "Dữ liệu lưu trong máy được mã hóa bằng thuật toán AES để người lạ không đọc được.",
     "source_url": "https://csrc.nist.gov/glossary/term/encryption",
-    "aliases": ["mã hóa"],
-    "related": ["net_tls", "sec_ransomware"]
+    "aliases": [
+      "mã hóa"
+    ],
+    "related": [
+      "net_tls",
+      "sec_ransomware"
+    ]
   },
   {
     "id": "pro_recursion",
@@ -56,8 +82,12 @@
     "major": "programming",
     "example": "Hàm tính giai thừa n! gọi lại chính nó với n - 1 và dừng khi n <= 1.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Recursion",
-    "aliases": ["đệ quy"],
-    "related": ["pro_closure"]
+    "aliases": [
+      "đệ quy"
+    ],
+    "related": [
+      "pro_closure"
+    ]
   },
   {
     "id": "pro_api",
@@ -66,8 +96,14 @@
     "major": "programming",
     "example": "Ứng dụng di động gửi yêu cầu qua API để lấy danh sách sản phẩm từ máy chủ.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/API",
-    "aliases": ["Application Programming Interface", "giao diện lập trình ứng dụng"],
-    "related": ["net_http", "pro_json"]
+    "aliases": [
+      "Application Programming Interface",
+      "giao diện lập trình ứng dụng"
+    ],
+    "related": [
+      "net_http",
+      "pro_json"
+    ]
   },
   {
     "id": "pro_asynchronous",
@@ -76,8 +112,14 @@
     "major": "programming",
     "example": "Trong Dart, dùng async/await với Future để đọc cơ sở dữ liệu mà không treo giao diện.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Asynchronous",
-    "aliases": ["bất đồng bộ", "async"],
-    "related": ["pro_api", "pro_closure"]
+    "aliases": [
+      "bất đồng bộ",
+      "async"
+    ],
+    "related": [
+      "pro_api",
+      "pro_closure"
+    ]
   },
   {
     "id": "pro_closure",
@@ -86,8 +128,13 @@
     "major": "programming",
     "example": "Hàm tạo bộ đếm trả về một hàm con vẫn giữ lại giá trị biến đếm ban đầu.",
     "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
-    "aliases": ["bao đóng"],
-    "related": ["pro_recursion", "pro_asynchronous"]
+    "aliases": [
+      "bao đóng"
+    ],
+    "related": [
+      "pro_recursion",
+      "pro_asynchronous"
+    ]
   },
   {
     "id": "pro_json",
@@ -96,8 +143,13 @@
     "major": "programming",
     "example": "{\"id\": \"net_dns\", \"term\": \"DNS\"} là một đối tượng JSON hợp lệ.",
     "source_url": "https://datatracker.ietf.org/doc/html/rfc8259",
-    "aliases": ["JavaScript Object Notation"],
-    "related": ["pro_api", "net_http"]
+    "aliases": [
+      "JavaScript Object Notation"
+    ],
+    "related": [
+      "pro_api",
+      "net_http"
+    ]
   },
   {
     "id": "net_dns",
@@ -106,8 +158,14 @@
     "major": "network",
     "example": "DNS chuyển tên miền example.com thành địa chỉ IP tương ứng trước khi tải trang web.",
     "source_url": "https://datatracker.ietf.org/doc/html/rfc1035",
-    "aliases": ["Domain Name System", "hệ thống tên miền"],
-    "related": ["net_tcp", "sec_phishing"]
+    "aliases": [
+      "Domain Name System",
+      "hệ thống tên miền"
+    ],
+    "related": [
+      "net_tcp",
+      "sec_phishing"
+    ]
   },
   {
     "id": "net_tcp",
@@ -116,8 +174,13 @@
     "major": "network",
     "example": "TCP thực hiện bắt tay ba bước SYN, SYN-ACK, ACK trước khi gửi dữ liệu.",
     "source_url": "https://datatracker.ietf.org/doc/html/rfc9293",
-    "aliases": ["Transmission Control Protocol"],
-    "related": ["net_http", "net_tls"]
+    "aliases": [
+      "Transmission Control Protocol"
+    ],
+    "related": [
+      "net_http",
+      "net_tls"
+    ]
   },
   {
     "id": "net_http",
@@ -126,8 +189,14 @@
     "major": "network",
     "example": "Trình duyệt gửi yêu cầu GET để tải nội dung trang web và nhận mã trạng thái 200 OK.",
     "source_url": "https://datatracker.ietf.org/doc/html/rfc9110",
-    "aliases": ["Hypertext Transfer Protocol"],
-    "related": ["net_tcp", "net_tls", "pro_api"]
+    "aliases": [
+      "Hypertext Transfer Protocol"
+    ],
+    "related": [
+      "net_tcp",
+      "net_tls",
+      "pro_api"
+    ]
   },
   {
     "id": "net_tls",
@@ -136,8 +205,13 @@
     "major": "network",
     "example": "HTTPS sử dụng TLS để mã hóa dữ liệu trao đổi giữa trình duyệt và máy chủ web.",
     "source_url": "https://www.rfc-editor.org/rfc/rfc9846.html",
-    "aliases": ["Transport Layer Security"],
-    "related": ["net_http", "sec_encryption"]
+    "aliases": [
+      "Transport Layer Security"
+    ],
+    "related": [
+      "net_http",
+      "sec_encryption"
+    ]
   },
   {
     "id": "net_firewall",
@@ -146,8 +220,13 @@
     "major": "network",
     "example": "Tường lửa chặn mọi kết nối từ bên ngoài vào cổng 22 của máy chủ nội bộ.",
     "source_url": "https://csrc.nist.gov/glossary/term/firewall",
-    "aliases": ["tường lửa"],
-    "related": ["net_tcp", "sec_ransomware"]
+    "aliases": [
+      "tường lửa"
+    ],
+    "related": [
+      "net_tcp",
+      "sec_ransomware"
+    ]
   },
   {
     "id": "ai_artificial_intelligence",
@@ -156,8 +235,15 @@
     "major": "ai",
     "example": "Hệ thống dịch ngôn ngữ tự động và chẩn đoán hình ảnh y tế đều ứng dụng AI.",
     "source_url": "https://csrc.nist.gov/glossary/term/artificial_intelligence",
-    "aliases": ["AI", "trí tuệ nhân tạo"],
-    "related": ["ai_machine_learning", "ai_deep_learning", "ai_llm"]
+    "aliases": [
+      "AI",
+      "trí tuệ nhân tạo"
+    ],
+    "related": [
+      "ai_machine_learning",
+      "ai_deep_learning",
+      "ai_llm"
+    ]
   },
   {
     "id": "ai_machine_learning",
@@ -166,8 +252,17 @@
     "major": "ai",
     "example": "Bộ lọc thư rác tự học phân biệt email lừa đảo từ hàng triệu email mẫu.",
     "source_url": "https://csrc.nist.gov/glossary/term/machine_learning",
-    "aliases": ["ML", "học máy"],
-    "related": ["ai_artificial_intelligence", "ai_supervised_learning", "ai_unsupervised_learning", "ai_reinforcement_learning", "sec_phishing"]
+    "aliases": [
+      "ML",
+      "học máy"
+    ],
+    "related": [
+      "ai_artificial_intelligence",
+      "ai_supervised_learning",
+      "ai_unsupervised_learning",
+      "ai_reinforcement_learning",
+      "sec_phishing"
+    ]
   },
   {
     "id": "ai_deep_learning",
@@ -176,8 +271,15 @@
     "major": "ai",
     "example": "Nhận diện khuôn mặt trên điện thoại thường dùng mô hình học sâu.",
     "source_url": "https://cloud.google.com/discover/what-is-deep-learning",
-    "aliases": ["DL", "học sâu"],
-    "related": ["ai_machine_learning", "ai_neural_network", "ai_transformer"]
+    "aliases": [
+      "DL",
+      "học sâu"
+    ],
+    "related": [
+      "ai_machine_learning",
+      "ai_neural_network",
+      "ai_transformer"
+    ]
   },
   {
     "id": "ai_neural_network",
@@ -186,8 +288,16 @@
     "major": "ai",
     "example": "Mạng nơ-ron nhiều lớp phân loại chữ viết tay từ ảnh 28x28 điểm ảnh.",
     "source_url": "https://cloud.google.com/discover/what-is-a-neural-network",
-    "aliases": ["ANN", "mạng nơ-ron", "mạng nơ-ron nhân tạo"],
-    "related": ["ai_deep_learning", "ai_backpropagation", "ai_gradient_descent"]
+    "aliases": [
+      "ANN",
+      "mạng nơ-ron",
+      "mạng nơ-ron nhân tạo"
+    ],
+    "related": [
+      "ai_deep_learning",
+      "ai_backpropagation",
+      "ai_gradient_descent"
+    ]
   },
   {
     "id": "ai_supervised_learning",
@@ -196,8 +306,14 @@
     "major": "ai",
     "example": "Dự đoán giá nhà dựa trên bộ dữ liệu gồm diện tích, vị trí và giá bán thực tế.",
     "source_url": "https://cloud.google.com/discover/what-is-supervised-learning",
-    "aliases": ["học có giám sát"],
-    "related": ["ai_machine_learning", "ai_unsupervised_learning", "ai_feature"]
+    "aliases": [
+      "học có giám sát"
+    ],
+    "related": [
+      "ai_machine_learning",
+      "ai_unsupervised_learning",
+      "ai_feature"
+    ]
   },
   {
     "id": "ai_unsupervised_learning",
@@ -206,8 +322,14 @@
     "major": "ai",
     "example": "Phân nhóm khách hàng có hành vi mua sắm tương đồng mà chưa có nhãn sẵn.",
     "source_url": "https://csrc.nist.gov/glossary/term/unsupervised_learning",
-    "aliases": ["học không giám sát"],
-    "related": ["ai_machine_learning", "ai_supervised_learning", "ai_embedding"]
+    "aliases": [
+      "học không giám sát"
+    ],
+    "related": [
+      "ai_machine_learning",
+      "ai_supervised_learning",
+      "ai_embedding"
+    ]
   },
   {
     "id": "ai_reinforcement_learning",
@@ -216,8 +338,14 @@
     "major": "ai",
     "example": "Bot học chơi cờ vua bằng cách nhận điểm thưởng mỗi khi thắng ván.",
     "source_url": "https://csrc.nist.gov/glossary/term/reinforcement_learning",
-    "aliases": ["RL", "học tăng cường"],
-    "related": ["ai_machine_learning", "ai_fine_tuning"]
+    "aliases": [
+      "RL",
+      "học tăng cường"
+    ],
+    "related": [
+      "ai_machine_learning",
+      "ai_fine_tuning"
+    ]
   },
   {
     "id": "ai_overfitting",
@@ -226,8 +354,14 @@
     "major": "ai",
     "example": "Mô hình đạt độ chính xác 99% trên tập huấn luyện nhưng chỉ 65% trên tập kiểm thử.",
     "source_url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
-    "aliases": ["quá khớp"],
-    "related": ["ai_underfitting", "ai_machine_learning", "ai_feature"]
+    "aliases": [
+      "quá khớp"
+    ],
+    "related": [
+      "ai_underfitting",
+      "ai_machine_learning",
+      "ai_feature"
+    ]
   },
   {
     "id": "ai_underfitting",
@@ -236,8 +370,14 @@
     "major": "ai",
     "example": "Dùng đường thẳng để khớp dữ liệu có xu hướng cong phức tạp.",
     "source_url": "",
-    "aliases": ["chưa khớp", "dưới khớp"],
-    "related": ["ai_overfitting", "ai_machine_learning"]
+    "aliases": [
+      "chưa khớp",
+      "dưới khớp"
+    ],
+    "related": [
+      "ai_overfitting",
+      "ai_machine_learning"
+    ]
   },
   {
     "id": "ai_gradient_descent",
@@ -246,8 +386,14 @@
     "major": "ai",
     "example": "Mỗi bước huấn luyện cập nhật trọng số theo tốc độ học learning rate để tiến gần đáy sai số.",
     "source_url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
-    "aliases": ["hạ độ dốc", "tối ưu gradient"],
-    "related": ["ai_backpropagation", "ai_neural_network"]
+    "aliases": [
+      "hạ độ dốc",
+      "tối ưu gradient"
+    ],
+    "related": [
+      "ai_backpropagation",
+      "ai_neural_network"
+    ]
   },
   {
     "id": "ai_backpropagation",
@@ -256,8 +402,14 @@
     "major": "ai",
     "example": "Sau khi tính hàm mất mát ở lớp cuối, mạng lan truyền ngược gradient để chỉnh từng trọng số.",
     "source_url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation",
-    "aliases": ["lan truyền ngược"],
-    "related": ["ai_gradient_descent", "ai_neural_network", "ai_deep_learning"]
+    "aliases": [
+      "lan truyền ngược"
+    ],
+    "related": [
+      "ai_gradient_descent",
+      "ai_neural_network",
+      "ai_deep_learning"
+    ]
   },
   {
     "id": "ai_feature",
@@ -266,8 +418,14 @@
     "major": "ai",
     "example": "Trong bài toán dự đoán điểm thi, số giờ tự học và điểm giữa kỳ là các đặc trưng.",
     "source_url": "",
-    "aliases": ["đặc trưng"],
-    "related": ["ai_supervised_learning", "ai_overfitting", "ai_embedding"]
+    "aliases": [
+      "đặc trưng"
+    ],
+    "related": [
+      "ai_supervised_learning",
+      "ai_overfitting",
+      "ai_embedding"
+    ]
   },
   {
     "id": "ai_transformer",
@@ -276,8 +434,15 @@
     "major": "ai",
     "example": "Hầu hết các mô hình ngôn ngữ lớn hiện đại như Gemini hay GPT đều dựa trên Transformer.",
     "source_url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
-    "aliases": ["kiến trúc Transformer"],
-    "related": ["ai_llm", "ai_deep_learning", "ai_tokenization", "ai_embedding"]
+    "aliases": [
+      "kiến trúc Transformer"
+    ],
+    "related": [
+      "ai_llm",
+      "ai_deep_learning",
+      "ai_tokenization",
+      "ai_embedding"
+    ]
   },
   {
     "id": "ai_llm",
@@ -286,8 +451,17 @@
     "major": "ai",
     "example": "Trợ lý lập trình dùng LLM để giải thích lỗi biên dịch và gợi ý đoạn mã.",
     "source_url": "https://developers.google.com/machine-learning/crash-course/llm",
-    "aliases": ["LLM", "mô hình ngôn ngữ lớn"],
-    "related": ["ai_transformer", "ai_rag", "ai_hallucination", "ai_prompt_engineering", "ai_fine_tuning"]
+    "aliases": [
+      "LLM",
+      "mô hình ngôn ngữ lớn"
+    ],
+    "related": [
+      "ai_transformer",
+      "ai_rag",
+      "ai_hallucination",
+      "ai_prompt_engineering",
+      "ai_fine_tuning"
+    ]
   },
   {
     "id": "ai_tokenization",
@@ -296,8 +470,15 @@
     "major": "ai",
     "example": "Từ phức tạp như 'preprocessing' có thể bị tách thành vài token con trước khi đưa vào LLM.",
     "source_url": "https://huggingface.co/docs/transformers/tokenizer_summary",
-    "aliases": ["tách token", "token hóa"],
-    "related": ["ai_llm", "ai_embedding", "ai_transformer"]
+    "aliases": [
+      "tách token",
+      "token hóa"
+    ],
+    "related": [
+      "ai_llm",
+      "ai_embedding",
+      "ai_transformer"
+    ]
   },
   {
     "id": "ai_embedding",
@@ -306,8 +487,15 @@
     "major": "ai",
     "example": "Embedding của 'bảo mật' và 'an ninh mạng' có độ tương đồng cao hơn so với 'bàn phím'.",
     "source_url": "https://developers.google.com/machine-learning/crash-course/embeddings",
-    "aliases": ["vector nhúng", "nhúng dữ liệu"],
-    "related": ["ai_tokenization", "ai_rag", "ai_transformer"]
+    "aliases": [
+      "vector nhúng",
+      "nhúng dữ liệu"
+    ],
+    "related": [
+      "ai_tokenization",
+      "ai_rag",
+      "ai_transformer"
+    ]
   },
   {
     "id": "ai_rag",
@@ -316,8 +504,15 @@
     "major": "ai",
     "example": "Chatbot nội bộ tra cứu sổ tay công ty bằng vector search trước khi soạn câu trả lời.",
     "source_url": "https://cloud.google.com/use-cases/retrieval-augmented-generation",
-    "aliases": ["Retrieval-Augmented Generation", "sinh tăng cường truy xuất"],
-    "related": ["ai_llm", "ai_embedding", "ai_hallucination"]
+    "aliases": [
+      "Retrieval-Augmented Generation",
+      "sinh tăng cường truy xuất"
+    ],
+    "related": [
+      "ai_llm",
+      "ai_embedding",
+      "ai_hallucination"
+    ]
   },
   {
     "id": "ai_prompt_engineering",
@@ -326,8 +521,15 @@
     "major": "ai",
     "example": "Yêu cầu LLM đóng vai giảng viên và liệt kê kết quả theo bảng 3 cột.",
     "source_url": "https://cloud.google.com/discover/what-is-prompt-engineering",
-    "aliases": ["kỹ thuật thiết kế prompt", "thiết kế câu lệnh"],
-    "related": ["ai_llm", "ai_rag", "ai_hallucination"]
+    "aliases": [
+      "kỹ thuật thiết kế prompt",
+      "thiết kế câu lệnh"
+    ],
+    "related": [
+      "ai_llm",
+      "ai_rag",
+      "ai_hallucination"
+    ]
   },
   {
     "id": "ai_fine_tuning",
@@ -336,8 +538,14 @@
     "major": "ai",
     "example": "Tinh chỉnh mô hình ngôn ngữ bằng dữ liệu hỏi đáp y khoa để trả lời chuyên sâu hơn.",
     "source_url": "https://cloud.google.com/discover/what-is-fine-tuning",
-    "aliases": ["tinh chỉnh mô hình"],
-    "related": ["ai_llm", "ai_rag", "ai_overfitting"]
+    "aliases": [
+      "tinh chỉnh mô hình"
+    ],
+    "related": [
+      "ai_llm",
+      "ai_rag",
+      "ai_overfitting"
+    ]
   },
   {
     "id": "ai_hallucination",
@@ -346,8 +554,14 @@
     "major": "ai",
     "example": "LLM tự bịa ra một đường dẫn tài liệu RFC không tồn tại khi người dùng hỏi nguồn tham khảo.",
     "source_url": "https://cloud.google.com/discover/what-are-ai-hallucinations",
-    "aliases": ["ảo giác AI"],
-    "related": ["ai_llm", "ai_rag", "ai_prompt_engineering"]
+    "aliases": [
+      "ảo giác AI"
+    ],
+    "related": [
+      "ai_llm",
+      "ai_rag",
+      "ai_prompt_engineering"
+    ]
   },
   {
     "id": "iot_internet_of_things",
@@ -1275,5 +1489,686 @@
       "cloud_container",
       "cloud_docker"
     ]
+  },
+  {
+    "id": "pro_variable",
+    "term": "Variable",
+    "definition": "Tên đại diện cho một vị trí hoặc giá trị dữ liệu mà chương trình sử dụng.",
+    "major": "programming",
+    "example": "Biến count lưu số lượng sản phẩm.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Variable",
+    "aliases": [
+      "biến"
+    ],
+    "related": [
+      "pro_array",
+      "pro_parameter"
+    ]
+  },
+  {
+    "id": "pro_function",
+    "term": "Function",
+    "definition": "Khối lệnh có thể được gọi để thực hiện một tác vụ và có thể trả về kết quả.",
+    "major": "programming",
+    "example": "Hàm tính tổng nhận hai số rồi trả về kết quả.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Function",
+    "aliases": [
+      "hàm"
+    ],
+    "related": [
+      "pro_parameter",
+      "pro_recursion"
+    ]
+  },
+  {
+    "id": "pro_array",
+    "term": "Array",
+    "definition": "Cấu trúc lưu một dãy phần tử có thể truy cập bằng chỉ số.",
+    "major": "programming",
+    "example": "Mảng điểm chứa điểm của từng sinh viên.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Array",
+    "aliases": [
+      "mảng"
+    ],
+    "related": [
+      "pro_variable",
+      "pro_loop"
+    ]
+  },
+  {
+    "id": "pro_class",
+    "term": "Class",
+    "definition": "Khuôn mẫu mô tả dữ liệu và hành vi của các đối tượng thuộc một kiểu.",
+    "major": "programming",
+    "example": "Lớp SinhVien khai báo tên và hàm hiển thị.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Class",
+    "aliases": [
+      "lớp"
+    ],
+    "related": [
+      "pro_object",
+      "pro_inheritance"
+    ]
+  },
+  {
+    "id": "pro_object",
+    "term": "Object",
+    "definition": "Thực thể chứa dữ liệu và có thể có các thao tác gắn với dữ liệu đó.",
+    "major": "programming",
+    "example": "Một đối tượng SinhVien lưu tên của một sinh viên.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Object",
+    "aliases": [
+      "đối tượng"
+    ],
+    "related": [
+      "pro_class",
+      "pro_encapsulation"
+    ]
+  },
+  {
+    "id": "pro_algorithm",
+    "term": "Algorithm",
+    "definition": "Dãy bước xác định để giải một bài toán hoặc thực hiện một nhiệm vụ.",
+    "major": "programming",
+    "example": "Thuật toán tìm kiếm nhị phân tìm phần tử trong dãy đã sắp xếp.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Algorithm",
+    "aliases": [
+      "thuật toán"
+    ],
+    "related": [
+      "pro_loop",
+      "pro_function"
+    ]
+  },
+  {
+    "id": "pro_compiler",
+    "term": "Compiler",
+    "definition": "Chương trình dịch mã từ ngôn ngữ nguồn sang mã đích, chẳng hạn mã máy.",
+    "major": "programming",
+    "example": "Trình biên dịch chuyển mã C thành mã đích để tạo chương trình chạy được.",
+    "source_url": "https://www.ibm.com/think/topics/compiler",
+    "aliases": [
+      "trình biên dịch"
+    ],
+    "related": [
+      "pro_exception",
+      "pro_algorithm"
+    ]
+  },
+  {
+    "id": "pro_exception",
+    "term": "Exception",
+    "definition": "Đối tượng hoặc tín hiệu biểu thị tình huống bất thường làm gián đoạn luồng thực thi thông thường.",
+    "major": "programming",
+    "example": "Hàm ném ngoại lệ khi không đọc được tệp.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Exception",
+    "aliases": [
+      "ngoại lệ"
+    ],
+    "related": [
+      "pro_function",
+      "pro_asynchronous"
+    ]
+  },
+  {
+    "id": "pro_loop",
+    "term": "Loop",
+    "definition": "Cấu trúc lặp lại một khối lệnh theo điều kiện hoặc theo các phần tử của một tập hợp.",
+    "major": "programming",
+    "example": "Vòng lặp duyệt từng điểm trong mảng.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Loop",
+    "aliases": [
+      "vòng lặp"
+    ],
+    "related": [
+      "pro_array",
+      "pro_conditional"
+    ]
+  },
+  {
+    "id": "pro_conditional",
+    "term": "Conditional",
+    "definition": "Cấu trúc chọn nhánh thực thi dựa trên kết quả của một điều kiện.",
+    "major": "programming",
+    "example": "Lệnh if hiển thị thông báo khi danh sách rỗng.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Conditional",
+    "aliases": [
+      "câu lệnh điều kiện"
+    ],
+    "related": [
+      "pro_loop",
+      "pro_variable"
+    ]
+  },
+  {
+    "id": "pro_inheritance",
+    "term": "Inheritance",
+    "definition": "Cơ chế để một lớp nhận và có thể mở rộng thuộc tính, hành vi của lớp khác.",
+    "major": "programming",
+    "example": "Lớp SinhVien kế thừa lớp Nguoi.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Inheritance",
+    "aliases": [
+      "kế thừa"
+    ],
+    "related": [
+      "pro_class",
+      "pro_polymorphism"
+    ]
+  },
+  {
+    "id": "pro_polymorphism",
+    "term": "Polymorphism",
+    "definition": "Khả năng dùng cùng một giao diện thao tác cho nhiều kiểu với cách thực hiện phù hợp từng kiểu.",
+    "major": "programming",
+    "example": "Các lớp HinhTron và HinhVuong có cách tính diện tích riêng.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Polymorphism",
+    "aliases": [
+      "đa hình"
+    ],
+    "related": [
+      "pro_inheritance",
+      "pro_interface"
+    ]
+  },
+  {
+    "id": "pro_interface",
+    "term": "Interface",
+    "definition": "Hợp đồng mô tả các thao tác hoặc thuộc tính mà một kiểu dữ liệu cung cấp.",
+    "major": "programming",
+    "example": "Hai lớp lưu trữ cùng thực hiện giao diện đọc dữ liệu.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Interface",
+    "aliases": [
+      "giao diện"
+    ],
+    "related": [
+      "pro_class",
+      "pro_polymorphism"
+    ]
+  },
+  {
+    "id": "pro_encapsulation",
+    "term": "Encapsulation",
+    "definition": "Cách gói dữ liệu và thao tác liên quan, kiểm soát cách mã bên ngoài truy cập trạng thái bên trong.",
+    "major": "programming",
+    "example": "Lớp TaiKhoan cập nhật số dư qua phương thức có kiểm tra giá trị.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Encapsulation",
+    "aliases": [
+      "tính đóng gói"
+    ],
+    "related": [
+      "pro_class",
+      "pro_object"
+    ]
+  },
+  {
+    "id": "pro_parameter",
+    "term": "Parameter",
+    "definition": "Tên được khai báo trong định nghĩa hàm để nhận giá trị khi hàm được gọi.",
+    "major": "programming",
+    "example": "Hàm tính tổng có hai tham số a và b.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Parameter",
+    "aliases": [
+      "tham số"
+    ],
+    "related": [
+      "pro_function",
+      "pro_variable"
+    ]
+  },
+  {
+    "id": "net_ip_address",
+    "term": "IP Address",
+    "definition": "Địa chỉ số dùng để xác định một giao diện mạng và chuyển gói dữ liệu đến đích.",
+    "major": "network",
+    "example": "Máy tính nhận địa chỉ IP khi kết nối vào mạng.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/IP_Address",
+    "aliases": [
+      "địa chỉ IP"
+    ],
+    "related": [
+      "net_subnet",
+      "net_router"
+    ]
+  },
+  {
+    "id": "net_udp",
+    "term": "UDP",
+    "definition": "Giao thức truyền các datagram mà không bảo đảm chúng đến nơi hoặc đúng thứ tự.",
+    "major": "network",
+    "example": "Ứng dụng gửi âm thanh thời gian thực bằng UDP.",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc768",
+    "aliases": [
+      "User Datagram Protocol"
+    ],
+    "related": [
+      "net_packet",
+      "net_protocol"
+    ]
+  },
+  {
+    "id": "net_dhcp",
+    "term": "DHCP",
+    "definition": "Giao thức tự cấp địa chỉ IP và các thông số mạng cho thiết bị trong một khoảng thời gian.",
+    "major": "network",
+    "example": "Máy tính nhận địa chỉ từ máy chủ DHCP khi vào mạng.",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc2131",
+    "aliases": [
+      "Dynamic Host Configuration Protocol"
+    ],
+    "related": [
+      "net_ip_address",
+      "net_subnet"
+    ]
+  },
+  {
+    "id": "net_router",
+    "term": "Router",
+    "definition": "Thiết bị chuyển gói dữ liệu giữa các mạng dựa trên thông tin định tuyến.",
+    "major": "network",
+    "example": "Router nối mạng gia đình với mạng của nhà cung cấp.",
+    "source_url": "https://www.cloudflare.com/learning/network-layer/what-is-a-router/",
+    "aliases": [
+      "bộ định tuyến"
+    ],
+    "related": [
+      "net_gateway",
+      "net_ip_address"
+    ]
+  },
+  {
+    "id": "net_switch",
+    "term": "Switch",
+    "definition": "Thiết bị chuyển dữ liệu giữa các thiết bị trong mạng cục bộ, thường dựa vào địa chỉ MAC.",
+    "major": "network",
+    "example": "Switch nối các máy tính trong phòng học.",
+    "source_url": "https://www.cloudflare.com/learning/network-layer/what-is-a-network-switch/",
+    "aliases": [
+      "bộ chuyển mạch"
+    ],
+    "related": [
+      "net_mac_address",
+      "net_router"
+    ]
+  },
+  {
+    "id": "net_subnet",
+    "term": "Subnet",
+    "definition": "Phần nhỏ của một mạng IP có phạm vi địa chỉ riêng theo tiền tố mạng.",
+    "major": "network",
+    "example": "Một mạng có thể chia thành các subnet cho từng tầng văn phòng.",
+    "source_url": "https://www.cloudflare.com/learning/network-layer/what-is-a-subnet/",
+    "aliases": [
+      "mạng con"
+    ],
+    "related": [
+      "net_ip_address",
+      "net_router"
+    ]
+  },
+  {
+    "id": "net_mac_address",
+    "term": "MAC Address",
+    "definition": "Địa chỉ dùng để nhận diện giao diện mạng ở lớp liên kết dữ liệu.",
+    "major": "network",
+    "example": "Switch dùng địa chỉ MAC để chuyển khung đến cổng phù hợp.",
+    "source_url": "https://www.cloudflare.com/learning/network-layer/what-is-a-network-switch/",
+    "aliases": [
+      "địa chỉ MAC"
+    ],
+    "related": [
+      "net_switch",
+      "net_packet"
+    ]
+  },
+  {
+    "id": "net_port",
+    "term": "Port",
+    "definition": "Số dùng ở lớp giao vận để phân biệt các điểm cuối giao tiếp của ứng dụng.",
+    "major": "network",
+    "example": "Máy chủ nhận yêu cầu HTTP trên cổng 80.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Port",
+    "aliases": [
+      "cổng mạng"
+    ],
+    "related": [
+      "net_tcp",
+      "net_udp"
+    ]
+  },
+  {
+    "id": "net_latency",
+    "term": "Latency",
+    "definition": "Độ trễ khi dữ liệu đi từ nguồn đến đích hoặc khi hệ thống phản hồi.",
+    "major": "network",
+    "example": "Cuộc gọi trực tuyến bị chậm tiếng khi độ trễ cao.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Latency",
+    "aliases": [
+      "độ trễ"
+    ],
+    "related": [
+      "net_bandwidth",
+      "net_packet"
+    ]
+  },
+  {
+    "id": "net_bandwidth",
+    "term": "Bandwidth",
+    "definition": "Khả năng truyền dữ liệu của đường truyền trong một đơn vị thời gian, thường tính bằng bit mỗi giây.",
+    "major": "network",
+    "example": "Đường truyền 100 Mbps có băng thông danh định 100 megabit mỗi giây.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Bandwidth",
+    "aliases": [
+      "băng thông"
+    ],
+    "related": [
+      "net_latency",
+      "net_packet"
+    ]
+  },
+  {
+    "id": "net_packet",
+    "term": "Packet",
+    "definition": "Đơn vị dữ liệu được truyền qua mạng, thường gồm phần đầu chứa thông tin điều khiển và phần dữ liệu.",
+    "major": "network",
+    "example": "Một tệp lớn được truyền qua nhiều gói dữ liệu.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Packet",
+    "aliases": [
+      "gói tin",
+      "gói dữ liệu"
+    ],
+    "related": [
+      "net_ip_address",
+      "net_protocol"
+    ]
+  },
+  {
+    "id": "net_protocol",
+    "term": "Protocol",
+    "definition": "Tập quy tắc quy định cách các bên trao đổi dữ liệu qua mạng.",
+    "major": "network",
+    "example": "HTTP quy định cách trình duyệt trao đổi yêu cầu với máy chủ.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Protocol",
+    "aliases": [
+      "giao thức"
+    ],
+    "related": [
+      "net_http",
+      "net_udp"
+    ]
+  },
+  {
+    "id": "net_nat",
+    "term": "NAT",
+    "definition": "Cơ chế chuyển đổi địa chỉ IP khi gói dữ liệu đi qua một thiết bị trung gian.",
+    "major": "network",
+    "example": "Router có thể đổi địa chỉ nguồn của gói khi chuyển ra mạng ngoài.",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc3022",
+    "aliases": [
+      "Network Address Translation",
+      "dịch địa chỉ mạng"
+    ],
+    "related": [
+      "net_ip_address",
+      "net_router"
+    ]
+  },
+  {
+    "id": "net_gateway",
+    "term": "Gateway",
+    "definition": "Thành phần làm điểm kết nối để dữ liệu đi từ một mạng sang mạng khác.",
+    "major": "network",
+    "example": "Một cổng mạng nối mạng nội bộ với mạng bên ngoài.",
+    "source_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-in-vpc.html",
+    "aliases": [
+      "cổng mạng"
+    ],
+    "related": [
+      "net_router",
+      "net_ip_address"
+    ]
+  },
+  {
+    "id": "sec_malware",
+    "term": "Malware",
+    "definition": "Phần mềm độc hại được tạo ra để phá hoại, đánh cắp dữ liệu hoặc chiếm quyền điều khiển thiết bị.",
+    "major": "security",
+    "example": "Cài phần mềm crack rồi máy bị cài ngầm chương trình lấy mật khẩu.",
+    "source_url": "",
+    "aliases": [
+      "Mã độc",
+      "Phần mềm độc hại"
+    ],
+    "related": [
+      "sec_trojan",
+      "sec_worm",
+      "sec_spyware"
+    ]
+  },
+  {
+    "id": "sec_trojan",
+    "term": "Trojan",
+    "definition": "Mã độc giả dạng phần mềm hợp pháp để lừa người dùng tự cài vào máy.",
+    "major": "security",
+    "example": "Một ứng dụng đèn pin giả lặng lẽ đọc tin nhắn chứa mã OTP.",
+    "source_url": "",
+    "aliases": [
+      "Trojan horse",
+      "Ngựa thành Troy"
+    ],
+    "related": [
+      "sec_malware",
+      "sec_spyware"
+    ]
+  },
+  {
+    "id": "sec_worm",
+    "term": "Worm",
+    "definition": "Mã độc tự nhân bản và lây qua mạng sang máy khác mà không cần người dùng mở tệp.",
+    "major": "security",
+    "example": "Sâu WannaCry lây giữa các máy chưa vá lỗi trong cùng mạng.",
+    "source_url": "",
+    "aliases": [
+      "Sâu máy tính"
+    ],
+    "related": [
+      "sec_malware",
+      "sec_vulnerability"
+    ]
+  },
+  {
+    "id": "sec_spyware",
+    "term": "Spyware",
+    "definition": "Phần mềm bí mật theo dõi hoạt động của người dùng và gửi thông tin cho bên khác.",
+    "major": "security",
+    "example": "Chương trình ghi lại phím bấm để lấy tài khoản ngân hàng.",
+    "source_url": "",
+    "aliases": [
+      "Phần mềm gián điệp"
+    ],
+    "related": [
+      "sec_malware",
+      "sec_trojan"
+    ]
+  },
+  {
+    "id": "sec_vulnerability",
+    "term": "Vulnerability",
+    "definition": "Điểm yếu trong phần mềm, phần cứng hoặc quy trình mà kẻ tấn công có thể khai thác.",
+    "major": "security",
+    "example": "Website không kiểm tra dữ liệu nhập nên bị chèn câu lệnh SQL.",
+    "source_url": "",
+    "aliases": [
+      "Lỗ hổng bảo mật"
+    ],
+    "related": [
+      "sec_zero_day"
+    ]
+  },
+  {
+    "id": "sec_zero_day",
+    "term": "Zero-day",
+    "definition": "Lỗ hổng chưa có bản vá vào lúc bị phát hiện hoặc bị khai thác.",
+    "major": "security",
+    "example": "Kẻ tấn công lợi dụng lỗi trình duyệt trước khi hãng kịp phát hành bản sửa.",
+    "source_url": "",
+    "aliases": [
+      "0-day",
+      "Lỗ hổng chưa vá"
+    ],
+    "related": [
+      "sec_vulnerability",
+      "sec_malware"
+    ]
+  },
+  {
+    "id": "sec_social_engineering",
+    "term": "Social Engineering",
+    "definition": "Cách tấn công đánh vào tâm lý con người để lấy thông tin hoặc khiến họ làm điều có hại.",
+    "major": "security",
+    "example": "Kẻ gian gọi điện xưng là nhân viên kỹ thuật để xin mật khẩu.",
+    "source_url": "",
+    "aliases": [
+      "Tấn công phi kỹ thuật",
+      "Kỹ thuật xã hội"
+    ],
+    "related": [
+      "sec_phishing"
+    ]
+  },
+  {
+    "id": "sec_ddos",
+    "term": "DDoS",
+    "definition": "Tấn công từ chối dịch vụ bằng cách dùng nhiều máy gửi dồn dập yêu cầu làm hệ thống quá tải.",
+    "major": "security",
+    "example": "Trang bán vé bị hàng nghìn máy truy cập giả làm sập giờ mở bán.",
+    "source_url": "",
+    "aliases": [
+      "Distributed Denial of Service",
+      "Từ chối dịch vụ phân tán"
+    ],
+    "related": [
+      "sec_malware"
+    ]
+  },
+  {
+    "id": "sec_brute_force",
+    "term": "Brute Force",
+    "definition": "Cách dò mật khẩu hoặc khóa bằng việc thử lần lượt rất nhiều khả năng.",
+    "major": "security",
+    "example": "Khóa tài khoản sau 5 lần sai giúp hạn chế việc dò mật khẩu.",
+    "source_url": "",
+    "aliases": [
+      "Tấn công vét cạn",
+      "Dò mật khẩu"
+    ],
+    "related": [
+      "sec_authentication",
+      "sec_mfa"
+    ]
+  },
+  {
+    "id": "sec_authentication",
+    "term": "Authentication",
+    "definition": "Xác thực: kiểm tra người dùng hoặc thiết bị có đúng là đối tượng họ tự nhận hay không.",
+    "major": "security",
+    "example": "Đăng nhập bằng mật khẩu hoặc vân tay.",
+    "source_url": "",
+    "aliases": [
+      "Xác thực",
+      "AuthN"
+    ],
+    "related": [
+      "sec_authorization",
+      "sec_mfa"
+    ]
+  },
+  {
+    "id": "sec_authorization",
+    "term": "Authorization",
+    "definition": "Phân quyền: xác định một người dùng đã xác thực được phép làm những gì.",
+    "major": "security",
+    "example": "Sinh viên xem được điểm của mình nhưng không sửa được.",
+    "source_url": "",
+    "aliases": [
+      "Phân quyền",
+      "AuthZ"
+    ],
+    "related": [
+      "sec_authentication",
+      "sec_least_privilege"
+    ]
+  },
+  {
+    "id": "sec_mfa",
+    "term": "MFA",
+    "definition": "Xác thực đa yếu tố: yêu cầu từ hai loại bằng chứng khác nhau trở lên khi đăng nhập.",
+    "major": "security",
+    "example": "Nhập mật khẩu rồi nhập thêm mã từ ứng dụng trên điện thoại.",
+    "source_url": "",
+    "aliases": [
+      "Multi-Factor Authentication",
+      "Xác thực đa yếu tố"
+    ],
+    "related": [
+      "sec_authentication",
+      "sec_brute_force"
+    ]
+  },
+  {
+    "id": "sec_least_privilege",
+    "term": "Least Privilege",
+    "definition": "Nguyên tắc chỉ cấp cho người dùng hoặc chương trình đúng quyền cần thiết để làm việc.",
+    "major": "security",
+    "example": "Ứng dụng đèn pin không được xin quyền đọc danh bạ.",
+    "source_url": "",
+    "aliases": [
+      "Principle of Least Privilege",
+      "Đặc quyền tối thiểu"
+    ],
+    "related": [
+      "sec_authorization"
+    ]
+  },
+  {
+    "id": "sec_hashing",
+    "term": "Hashing",
+    "definition": "Biến dữ liệu thành chuỗi có độ dài cố định bằng hàm một chiều, dùng để kiểm tra dữ liệu mà không lưu bản gốc.",
+    "major": "security",
+    "example": "Hệ thống lưu giá trị băm có muối của mật khẩu thay vì mật khẩu.",
+    "source_url": "",
+    "aliases": [
+      "Băm",
+      "Hàm băm"
+    ],
+    "related": [
+      "sec_digital_signature"
+    ]
+  },
+  {
+    "id": "sec_digital_signature",
+    "term": "Digital Signature",
+    "definition": "Chữ ký số tạo bằng khóa riêng, được kiểm tra bằng khóa công khai để xác nhận người ký và phát hiện dữ liệu bị sửa.",
+    "major": "security",
+    "example": "Tệp cập nhật phần mềm được ký số để máy kiểm tra trước khi cài.",
+    "source_url": "",
+    "aliases": [
+      "Chữ ký số"
+    ],
+    "related": [
+      "sec_hashing",
+      "sec_authentication"
+    ]
+  },
+  {
+    "id": "net_ethernet",
+    "term": "Ethernet",
+    "definition": "Công nghệ mạng có dây phổ biến trong mạng cục bộ, truyền dữ liệu theo từng khung (frame).",
+    "major": "network",
+    "example": "Cắm cáp mạng từ máy tính vào switch.",
+    "source_url": "",
+    "aliases": [
+      "IEEE 802.3"
+    ],
+    "related": []
   }
 ]
