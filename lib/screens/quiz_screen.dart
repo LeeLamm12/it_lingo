@@ -5,6 +5,7 @@ import '../config/const.dart';
 import '../providers/settings_provider.dart';
 import '../providers/term_provider.dart';
 import '../services/quiz_service.dart';
+import 'progress_screen.dart';
 
 /// Màn hình luyện tập trắc nghiệm (B1, B2).
 /// - Chỉ sinh câu hỏi trong ngành ưu tiên sau khi [TermProvider] tải xong.
@@ -54,6 +55,15 @@ class _QuizScreenState extends State<QuizScreen> {
     });
   }
 
+  void _openProgress() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const ProgressScreen(),
+      ),
+    );
+  }
+
   Future<void> _onSelectOption(int index) async {
     if (_isAnswered || _finished || _questions.isEmpty) return;
 
@@ -62,6 +72,7 @@ class _QuizScreenState extends State<QuizScreen> {
 
     final isCorrect = index == question.correctIndex;
     final provider = context.read<TermProvider>();
+    final settingsProvider = context.read<SettingsProvider>();
     final messenger = ScaffoldMessenger.of(context);
 
     setState(() {
@@ -73,7 +84,11 @@ class _QuizScreenState extends State<QuizScreen> {
     });
 
     try {
-      await provider.recordQuizAnswer(question.term, isCorrect: isCorrect);
+      await provider.recordQuizAnswer(
+        question.term,
+        isCorrect: isCorrect,
+        onRecorded: () => settingsProvider.recordStudyAnswer(),
+      );
     } catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(
@@ -109,7 +124,16 @@ class _QuizScreenState extends State<QuizScreen> {
 
     if (!termProvider.isLoaded) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Học')),
+        appBar: AppBar(
+          title: const Text('Học'),
+          actions: [
+            IconButton(
+              tooltip: 'Tiến độ',
+              icon: const Icon(Icons.bar_chart_rounded),
+              onPressed: _openProgress,
+            ),
+          ],
+        ),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -155,7 +179,16 @@ class _QuizScreenState extends State<QuizScreen> {
             'khác nhau).';
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Học')),
+      appBar: AppBar(
+        title: const Text('Học'),
+        actions: [
+          IconButton(
+            tooltip: 'Tiến độ',
+            icon: const Icon(Icons.bar_chart_rounded),
+            onPressed: _openProgress,
+          ),
+        ],
+      ),
       body: LayoutBuilder(
         builder: (context, constraints) => SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.lg),
@@ -237,17 +270,19 @@ class _QuizScreenState extends State<QuizScreen> {
       appBar: AppBar(
         title: const Text('Học'),
         actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: AppSpacing.md),
-            child: Center(
-              child: Text(
-                '${_currentIndex + 1}/$total',
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: colorScheme.primary,
-                ),
+          Center(
+            child: Text(
+              '${_currentIndex + 1}/$total',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: colorScheme.primary,
               ),
             ),
+          ),
+          IconButton(
+            tooltip: 'Tiến độ',
+            icon: const Icon(Icons.bar_chart_rounded),
+            onPressed: _openProgress,
           ),
         ],
       ),
@@ -428,7 +463,16 @@ class _QuizScreenState extends State<QuizScreen> {
             'Các câu sai sẽ được ưu tiên hỏi trước ở lượt sau.';
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Kết quả')),
+      appBar: AppBar(
+        title: const Text('Kết quả'),
+        actions: [
+          IconButton(
+            tooltip: 'Tiến độ',
+            icon: const Icon(Icons.bar_chart_rounded),
+            onPressed: _openProgress,
+          ),
+        ],
+      ),
       body: LayoutBuilder(
         builder: (context, constraints) => SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.lg),

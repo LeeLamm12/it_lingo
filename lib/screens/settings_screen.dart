@@ -59,93 +59,47 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  ...AppConst.majors.map((major) {
-                    final selected = settings.selectedMajor == major;
-                    final containerColor =
-                        AppColors.majorContainer(major, brightness);
-                    final foregroundColor =
-                        AppColors.onMajorContainer(major, brightness);
-                    final label = AppConst.majorLabels[major] ?? major;
-
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                      child: Material(
-                        color: selected
-                            ? containerColor.withValues(
-                                alpha:
-                                    brightness == Brightness.dark ? 0.30 : 0.20,
-                              )
-                            : Colors.transparent,
-                        shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(AppSpacing.iconBoxRadius),
-                          side: BorderSide(
-                            color: selected
-                                ? foregroundColor
-                                : colorScheme.outlineVariant,
-                            width: selected ? 1.8 : 1,
-                          ),
-                        ),
-                        clipBehavior: Clip.antiAlias,
-                        child: InkWell(
-                          onTap: () {
-                            if (selected) return;
-                            _updateSetting(
-                              () => context
-                                  .read<SettingsProvider>()
-                                  .setMajor(major),
-                            );
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 10,
+                  DropdownButtonFormField<String>(
+                    initialValue: AppConst.majors.contains(settings.selectedMajor)
+                        ? settings.selectedMajor
+                        : null,
+                    isExpanded: true,
+                    decoration: const InputDecoration(
+                      labelText: 'Chọn chuyên ngành',
+                    ),
+                    items: AppConst.majors.map((major) {
+                      final label = AppConst.majorLabels[major] ?? major;
+                      final iconColor =
+                          AppColors.onMajorContainer(major, brightness);
+                      return DropdownMenuItem<String>(
+                        value: major,
+                        child: Row(
+                          children: [
+                            Icon(
+                              AppConst.iconForMajor(major),
+                              size: 20,
+                              color: iconColor,
                             ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  width: 40,
-                                  height: 40,
-                                  decoration: BoxDecoration(
-                                    color: containerColor,
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: Icon(
-                                    AppConst.iconForMajor(major),
-                                    color: foregroundColor,
-                                    size: 20,
-                                  ),
-                                ),
-                                const SizedBox(width: AppSpacing.md),
-                                Expanded(
-                                  child: Text(
-                                    label,
-                                    style: theme.textTheme.bodyLarge?.copyWith(
-                                      fontWeight: selected
-                                          ? FontWeight.w700
-                                          : FontWeight.w500,
-                                      color: selected
-                                          ? foregroundColor
-                                          : colorScheme.onSurface,
-                                    ),
-                                  ),
-                                ),
-                                Icon(
-                                  selected
-                                      ? Icons.check_circle_rounded
-                                      : Icons.radio_button_unchecked_rounded,
-                                  color: selected
-                                      ? foregroundColor
-                                      : colorScheme.onSurface
-                                          .withValues(alpha: 0.45),
-                                ),
-                              ],
+                            const SizedBox(width: AppSpacing.sm),
+                            Expanded(
+                              child: Text(
+                                label,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
-                          ),
+                          ],
                         ),
-                      ),
-                    );
-                  }),
+                      );
+                    }).toList(),
+                    onChanged: (major) {
+                      if (major == null || major == settings.selectedMajor) {
+                        return;
+                      }
+                      _updateSetting(
+                        () => context.read<SettingsProvider>().setMajor(major),
+                      );
+                    },
+                  ),
                 ],
               ),
             ),
