@@ -85,7 +85,9 @@ class _TermFormScreenState extends State<TermFormScreen> {
     _sourceUrlController = TextEditingController(text: t?.sourceUrl ?? '');
     _aliasesController =
         TextEditingController(text: t?.aliases.join(', ') ?? '');
-    _selectedMajor = t?.major;
+    _selectedMajor = (t != null && AppConst.majorSet.contains(t.major))
+        ? t.major
+        : null;
   }
 
   @override
@@ -211,7 +213,9 @@ class _TermFormScreenState extends State<TermFormScreen> {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     DropdownButtonFormField<String>(
-                      initialValue: _selectedMajor,
+                      initialValue: AppConst.majorSet.contains(_selectedMajor)
+                          ? _selectedMajor
+                          : null,
                       isExpanded: true,
                       decoration: const InputDecoration(
                         labelText: 'Chuyên ngành *',

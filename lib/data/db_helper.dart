@@ -1,14 +1,27 @@
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:path/path.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../config/const.dart';
 import '../models/term.dart';
+
+/// Kiểm tra có cần chạy nạp bổ sung dữ liệu mẫu từ `assets/terms.json` hay không.
+/// Chỉ chạy khi bảng rỗng hoặc [targetVersion] lớn hơn [savedVersion].
+bool shouldSeedTerms({
+  required int savedVersion,
+  required int targetVersion,
+  required int existingRowCount,
+}) {
+  return existingRowCount == 0 || savedVersion < targetVersion;
+}
 
 class DbHelper {
   DbHelper._();
   static final DbHelper instance = DbHelper._();
   static const String _tableName = 'terms';
   static const String _seedAssetPath = 'assets/terms.json';
+  static const String seedVersionKey = 'seed_version';
 
   Database? _db;
 
@@ -37,22 +50,41 @@ class DbHelper {
     );
   }
 
-  Future<void> seedIfEmpty() async {
+  /// Nạp bổ sung thuật ngữ từ `assets/terms.json` theo `seed_version`.
+  /// - Dùng `ConflictAlgorithm.ignore` để giữ nguyên yêu thích, lịch sử học
+  ///   và thuật ngữ tự thêm (`user_*`).
+  /// - Sau khi commit thành công mới lưu `seed_version`, nên thuật ngữ đã xóa
+  ///   sẽ không tự hiện lại ở các lần mở app sau.
+  Future<void> seedIfEmpty({int targetVersion = AppConst.seedVersion}) async {
     final db = await database;
+    final prefs = await SharedPreferences.getInstance();
+    final savedVersion = prefs.getInt(seedVersionKey) ?? 0;
     final count = Sqflite.firstIntValue(
           await db.rawQuery('SELECT COUNT(*) FROM $_tableName'),
         ) ??
         0;
-    if (count > 0) return;
+
+    if (!shouldSeedTerms(
+      savedVersion: savedVersion,
+      targetVersion: targetVersion,
+      existingRowCount: count,
+    )) {
+      return;
+    }
 
     final raw = await rootBundle.loadString(_seedAssetPath);
     final terms = decodeTerms(raw);
 
     final batch = db.batch();
     for (final t in terms) {
-      batch.insert(_tableName, t.toMap());
+      batch.insert(
+        _tableName,
+        t.toMap(),
+        conflictAlgorithm: ConflictAlgorithm.ignore,
+      );
     }
     await batch.commit(noResult: true);
+    await prefs.setInt(seedVersionKey, targetVersion);
   }
 
   Future<List<Term>> getAll() async {

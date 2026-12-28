@@ -1,12 +1,15 @@
 import 'dart:convert';
 
-const validMajors = {'security', 'programming', 'network'};
+import '../config/const.dart';
+
+/// Tập mã chuyên ngành hợp lệ, lấy từ nguồn khai báo duy nhất [AppConst.majorDefs].
+Set<String> get validMajors => AppConst.majorSet;
 
 class Term {
   final String id;
   final String term;
   final String definition;
-  final String major; // security | programming | network
+  final String major; // mã chuyên ngành trong AppConst.majorDefs
   final String example;
   final String sourceUrl;
   final List<String> aliases;
