@@ -11,6 +11,8 @@ class FavoritesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     final favorites = context
         .watch<TermProvider>()
         .terms
@@ -33,8 +35,8 @@ class FavoritesScreen extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Image.asset(
-                          AppAssets.owlSearch,
-                          height: 140,
+                          AppAssets.owlHappy,
+                          height: 152,
                           fit: BoxFit.contain,
                           excludeFromSemantics: true,
                         ),
@@ -42,10 +44,20 @@ class FavoritesScreen extends StatelessWidget {
                         Text(
                           'Chưa có thuật ngữ yêu thích',
                           textAlign: TextAlign.center,
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w800,
+                            color: colorScheme.primary,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        Text(
+                          'Chạm vào biểu tượng trái tim ở trang chi tiết '
+                          'để lưu thuật ngữ nhé!',
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color:
+                                colorScheme.onSurface.withValues(alpha: 0.76),
+                          ),
                         ),
                       ],
                     ),
@@ -64,7 +76,7 @@ class FavoritesScreen extends StatelessWidget {
                   background: Container(
                     margin: const EdgeInsets.symmetric(
                       horizontal: AppSpacing.md,
-                      vertical: AppSpacing.xs + 2,
+                      vertical: 5,
                     ),
                     alignment: Alignment.centerRight,
                     padding: const EdgeInsets.symmetric(

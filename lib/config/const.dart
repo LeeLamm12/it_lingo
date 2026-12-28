@@ -5,6 +5,7 @@ class AppConst {
   AppConst._();
 
   static const String appName = 'ITLingo';
+  static const String fontFamily = 'Nunito';
   static const int dailyGoalQuestions = 10;
   static const int maxQrTerms = 20;
 
@@ -58,9 +59,9 @@ class AppColors {
   static const Color primary = Color(0xFF1F4E79);
   static const Color secondary = Color(0xFF4A90D9);
   static const Color softBackground = Color(0xFFCFE3F8);
-  static const Color scaffoldLight = Color(0xFFF4F8FC);
+  static const Color scaffoldLight = Color(0xFFEEF5FC);
   static const Color textDark = Color(0xFF263238);
-  static const Color borderLight = Color(0xFFD9E6F2);
+  static const Color borderLight = Color(0xFFDFEAF5);
 
   // Màu cho chế độ tối (đảm bảo độ tương phản chữ và viền).
   static const Color primaryDark = Color(0xFF7FB8F0);

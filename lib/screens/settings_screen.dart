@@ -30,6 +30,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final theme = Theme.of(context);
     final brightness = theme.brightness;
     final colorScheme = theme.colorScheme;
+    final selectedScaleLabel =
+        SettingsProvider.fontScaleLabels[settings.fontScale] ?? 'Vừa';
 
     return Scaffold(
       appBar: AppBar(title: const Text('Cài đặt')),
@@ -45,7 +47,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Text(
                     'Chuyên ngành ưu tiên',
                     style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w800,
+                      color: colorScheme.primary,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -80,7 +83,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             color: selected
                                 ? foregroundColor
                                 : colorScheme.outlineVariant,
-                            width: selected ? 1.6 : 1,
+                            width: selected ? 1.8 : 1,
                           ),
                         ),
                         clipBehavior: Clip.antiAlias,
@@ -157,36 +160,46 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Text(
                     'Giao diện',
                     style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w800,
+                      color: colorScheme.primary,
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.sm),
-                  Wrap(
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.sm,
-                    children: [
-                      _themeChip(
-                        context: context,
-                        settings: settings,
-                        mode: ThemeMode.system,
-                        label: 'Theo hệ thống',
-                        icon: Icons.brightness_auto_rounded,
-                      ),
-                      _themeChip(
-                        context: context,
-                        settings: settings,
-                        mode: ThemeMode.light,
-                        label: 'Sáng',
-                        icon: Icons.light_mode_rounded,
-                      ),
-                      _themeChip(
-                        context: context,
-                        settings: settings,
-                        mode: ThemeMode.dark,
-                        label: 'Tối',
-                        icon: Icons.dark_mode_rounded,
-                      ),
-                    ],
+                  const SizedBox(height: AppSpacing.md),
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: _themeTile(
+                            context: context,
+                            settings: settings,
+                            mode: ThemeMode.light,
+                            label: 'Sáng',
+                            icon: Icons.light_mode_rounded,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: _themeTile(
+                            context: context,
+                            settings: settings,
+                            mode: ThemeMode.system,
+                            label: 'Hệ thống',
+                            icon: Icons.brightness_auto_rounded,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: _themeTile(
+                            context: context,
+                            settings: settings,
+                            mode: ThemeMode.dark,
+                            label: 'Tối',
+                            icon: Icons.dark_mode_rounded,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -202,46 +215,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Text(
                     'Cỡ chữ',
                     style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w800,
+                      color: colorScheme.primary,
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.sm),
-                  Wrap(
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.sm,
-                    children: SettingsProvider.fontScalePresets.map((scale) {
-                      final label =
-                          SettingsProvider.fontScaleLabels[scale] ?? '$scale';
-                      final selected = settings.fontScale == scale;
-                      return ChoiceChip(
-                        showCheckmark: false,
-                        label: Text(
-                          label,
-                          style: TextStyle(
-                            color: selected
-                                ? colorScheme.onPrimaryContainer
-                                : colorScheme.onSurface,
-                            fontWeight:
-                                selected ? FontWeight.w700 : FontWeight.w500,
+                  const SizedBox(height: AppSpacing.md),
+                  Row(
+                    children: [
+                      for (var i = 0;
+                          i < SettingsProvider.fontScalePresets.length;
+                          i++) ...[
+                        if (i > 0) const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: _fontSizeTile(
+                            context: context,
+                            settings: settings,
+                            scale: SettingsProvider.fontScalePresets[i],
+                            displaySize: 14.0 + i * 4.0,
                           ),
                         ),
-                        selected: selected,
-                        selectedColor: colorScheme.primaryContainer,
-                        side: BorderSide(
-                          color: selected
-                              ? colorScheme.primary
-                              : colorScheme.outlineVariant,
-                        ),
-                        onSelected: (_) {
-                          if (selected) return;
-                          _updateSetting(
-                            () => context
-                                .read<SettingsProvider>()
-                                .setFontScale(scale),
-                          );
-                        },
-                      );
-                    }).toList(),
+                      ],
+                    ],
                   ),
                   const SizedBox(height: AppSpacing.md),
                   Container(
@@ -249,13 +243,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color:
-                          colorScheme.primaryContainer.withValues(alpha: 0.55),
+                          colorScheme.primaryContainer.withValues(alpha: 0.65),
                       borderRadius:
                           BorderRadius.circular(AppSpacing.iconBoxRadius),
                     ),
                     child: Text(
-                      'Xem trước: Phishing là hình thức lừa đảo trực tuyến '
-                      'nhằm đánh cắp thông tin nhạy cảm.',
+                      'Xem trước ($selectedScaleLabel): Phishing là hình thức '
+                      'lừa đảo trực tuyến nhằm đánh cắp thông tin nhạy cảm.',
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: colorScheme.onPrimaryContainer,
                       ),
@@ -271,43 +265,133 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  Widget _themeChip({
+  Widget _themeTile({
     required BuildContext context,
     required SettingsProvider settings,
     required ThemeMode mode,
     required String label,
     required IconData icon,
   }) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     final selected = settings.themeMode == mode;
-    return ChoiceChip(
-      showCheckmark: false,
-      avatar: Icon(
-        icon,
-        size: 18,
+
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: 'Giao diện $label',
+      child: Material(
         color: selected
-            ? colorScheme.onPrimaryContainer
-            : colorScheme.onSurface.withValues(alpha: 0.7),
-      ),
-      label: Text(
-        label,
-        style: TextStyle(
-          color:
-              selected ? colorScheme.onPrimaryContainer : colorScheme.onSurface,
-          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            ? colorScheme.primaryContainer
+            : colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.iconBoxRadius),
+          side: BorderSide(
+            color: selected ? colorScheme.primary : colorScheme.outlineVariant,
+            width: selected ? 1.8 : 1,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () {
+            if (selected) return;
+            _updateSetting(
+              () => context.read<SettingsProvider>().setThemeMode(mode),
+            );
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 6,
+              vertical: 14,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  icon,
+                  size: 24,
+                  color: selected
+                      ? colorScheme.onPrimaryContainer
+                      : colorScheme.onSurface.withValues(alpha: 0.72),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: selected
+                        ? colorScheme.onPrimaryContainer
+                        : colorScheme.onSurface,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
-      selected: selected,
-      selectedColor: colorScheme.primaryContainer,
-      side: BorderSide(
-        color: selected ? colorScheme.primary : colorScheme.outlineVariant,
+    );
+  }
+
+  Widget _fontSizeTile({
+    required BuildContext context,
+    required SettingsProvider settings,
+    required double scale,
+    required double displaySize,
+  }) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final selected = settings.fontScale == scale;
+    final label = SettingsProvider.fontScaleLabels[scale] ?? '$scale';
+
+    return Tooltip(
+      message: label,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: 'Cỡ chữ $label',
+        child: Material(
+          color: selected
+              ? colorScheme.primaryContainer
+              : colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSpacing.iconBoxRadius),
+            side: BorderSide(
+              color:
+                  selected ? colorScheme.primary : colorScheme.outlineVariant,
+              width: selected ? 1.8 : 1,
+            ),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () {
+              if (selected) return;
+              _updateSetting(
+                () => context.read<SettingsProvider>().setFontScale(scale),
+              );
+            },
+            child: SizedBox(
+              height: 54,
+              child: Center(
+                child: MediaQuery.withNoTextScaling(
+                  child: Text(
+                    'A',
+                    style: TextStyle(
+                      fontFamily: AppConst.fontFamily,
+                      fontSize: displaySize,
+                      fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                      color: selected
+                          ? colorScheme.onPrimaryContainer
+                          : colorScheme.onSurface,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
-      onSelected: (_) {
-        if (selected) return;
-        _updateSetting(
-          () => context.read<SettingsProvider>().setThemeMode(mode),
-        );
-      },
     );
   }
 }

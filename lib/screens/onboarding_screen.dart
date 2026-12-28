@@ -47,6 +47,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final brightness = theme.brightness;
+    final isLight = brightness == Brightness.light;
     final colorScheme = theme.colorScheme;
 
     return Scaffold(
@@ -72,14 +73,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   const SizedBox(height: AppSpacing.md),
                   Text(
-                    'Chào mừng đến với ${AppConst.appName}',
-                    style: theme.textTheme.headlineSmall?.copyWith(
+                    AppConst.appName,
+                    style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.w800,
                       color: colorScheme.primary,
                     ),
                     textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
                     'Chọn chuyên ngành bạn muốn ưu tiên học trước. '
                     'Bạn vẫn có thể xem thuật ngữ của các ngành khác.',
@@ -91,8 +92,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   const SizedBox(height: AppSpacing.lg),
                   ...AppConst.majors.map((major) {
                     final isSelected = _selectedMajor == major;
-                    final containerColor =
-                        AppColors.majorContainer(major, brightness);
+                    final baseColor = AppColors.forMajor(major);
+                    final cardBg = baseColor.withValues(
+                      alpha: isSelected
+                          ? (isLight ? 0.22 : 0.30)
+                          : (isLight ? 0.12 : 0.18),
+                    );
+                    final iconBg = baseColor.withValues(
+                      alpha: isLight ? 0.22 : 0.30,
+                    );
                     final foregroundColor =
                         AppColors.onMajorContainer(major, brightness);
                     final label = AppConst.majorLabels[major] ?? major;
@@ -100,18 +108,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
                     return Card(
                       margin: const EdgeInsets.only(bottom: AppSpacing.md),
-                      color: isSelected
-                          ? containerColor.withValues(
-                              alpha: brightness == Brightness.dark ? 0.30 : 0.20,
-                            )
-                          : colorScheme.surface,
+                      color: cardBg,
+                      elevation: isLight ? (isSelected ? 2 : 1) : 0,
                       shape: RoundedRectangleBorder(
                         borderRadius:
                             BorderRadius.circular(AppSpacing.cardRadius),
                         side: BorderSide(
                           color: isSelected
                               ? foregroundColor
-                              : colorScheme.outlineVariant,
+                              : baseColor.withValues(alpha: 0.28),
                           width: isSelected ? 2 : 1,
                         ),
                       ),
@@ -129,10 +134,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           child: Row(
                             children: [
                               Container(
-                                width: 52,
-                                height: 52,
+                                width: 48,
+                                height: 48,
                                 decoration: BoxDecoration(
-                                  color: containerColor,
+                                  color: iconBg,
                                   borderRadius: BorderRadius.circular(
                                     AppSpacing.iconBoxRadius,
                                   ),
@@ -140,7 +145,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 child: Icon(
                                   AppConst.iconForMajor(major),
                                   color: foregroundColor,
-                                  size: 26,
+                                  size: 24,
                                 ),
                               ),
                               const SizedBox(width: AppSpacing.md),
@@ -152,19 +157,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                       label,
                                       style: theme.textTheme.titleMedium
                                           ?.copyWith(
-                                        fontWeight: FontWeight.w700,
-                                        color: isSelected
-                                            ? foregroundColor
-                                            : colorScheme.onSurface,
+                                        fontWeight: FontWeight.w800,
+                                        color: foregroundColor,
                                       ),
                                     ),
-                                    const SizedBox(height: AppSpacing.xs),
+                                    const SizedBox(height: 2),
                                     Text(
                                       description,
                                       style:
                                           theme.textTheme.bodySmall?.copyWith(
                                         color: colorScheme.onSurface
-                                            .withValues(alpha: 0.78),
+                                            .withValues(alpha: 0.80),
                                       ),
                                     ),
                                   ],
@@ -175,10 +178,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 isSelected
                                     ? Icons.check_circle_rounded
                                     : Icons.chevron_right_rounded,
-                                color: isSelected
-                                    ? foregroundColor
-                                    : colorScheme.onSurface
-                                        .withValues(alpha: 0.45),
+                                color: foregroundColor,
                               ),
                             ],
                           ),
@@ -199,6 +199,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor:
+                        isLight ? AppColors.primary : colorScheme.primary,
+                    foregroundColor:
+                        isLight ? Colors.white : colorScheme.onPrimary,
+                  ),
                   onPressed: (_selectedMajor == null || _isSaving)
                       ? null
                       : _confirmSelection,
@@ -208,7 +214,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           width: 20,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: colorScheme.onPrimary,
+                            color:
+                                isLight ? Colors.white : colorScheme.onPrimary,
                           ),
                         )
                       : const Text('Bắt đầu'),

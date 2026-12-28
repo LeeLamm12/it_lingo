@@ -29,8 +29,11 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.scaffoldLight,
       cardColor: Colors.white,
+      cardElevation: 2,
+      cardShadowColor: AppColors.primary.withValues(alpha: 0.12),
       borderColor: AppColors.borderLight,
       inputFillColor: Colors.white,
+      appBarTitleColor: AppColors.primary,
     );
   }
 
@@ -57,8 +60,11 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.scaffoldDark,
       cardColor: AppColors.cardDark,
+      cardElevation: 0,
+      cardShadowColor: Colors.transparent,
       borderColor: AppColors.borderDark,
       inputFillColor: AppColors.cardDark,
+      appBarTitleColor: AppColors.primaryDark,
     );
   }
 
@@ -66,8 +72,11 @@ class AppTheme {
     required ColorScheme colorScheme,
     required Color scaffoldBackgroundColor,
     required Color cardColor,
+    required double cardElevation,
+    required Color cardShadowColor,
     required Color borderColor,
     required Color inputFillColor,
+    required Color appBarTitleColor,
   }) {
     final roundedShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
@@ -75,23 +84,27 @@ class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: AppConst.fontFamily,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: scaffoldBackgroundColor,
       appBarTheme: AppBarTheme(
         backgroundColor: scaffoldBackgroundColor,
-        foregroundColor: colorScheme.onSurface,
+        foregroundColor: appBarTitleColor,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
-          color: colorScheme.onSurface,
+          fontFamily: AppConst.fontFamily,
+          color: appBarTitleColor,
           fontSize: 20,
-          fontWeight: FontWeight.w700,
+          fontWeight: FontWeight.w800,
         ),
       ),
       cardTheme: CardThemeData(
         color: cardColor,
-        elevation: 0,
+        elevation: cardElevation,
+        shadowColor: cardShadowColor,
+        surfaceTintColor: Colors.transparent,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
@@ -107,8 +120,9 @@ class AppTheme {
         backgroundColor: cardColor,
         checkmarkColor: colorScheme.onPrimaryContainer,
         labelStyle: TextStyle(
+          fontFamily: AppConst.fontFamily,
           color: colorScheme.onSurface,
-          fontWeight: FontWeight.w500,
+          fontWeight: FontWeight.w600,
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -138,7 +152,10 @@ class AppTheme {
           elevation: 0,
           minimumSize: const Size(0, 48),
           shape: const StadiumBorder(),
-          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(
+            fontFamily: AppConst.fontFamily,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -147,21 +164,32 @@ class AppTheme {
           foregroundColor: colorScheme.onPrimary,
           minimumSize: const Size(0, 48),
           shape: const StadiumBorder(),
-          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(
+            fontFamily: AppConst.fontFamily,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
-        elevation: 2,
+        elevation: 3,
         shape: const CircleBorder(),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: cardColor,
         selectedItemColor: colorScheme.primary,
-        unselectedItemColor: colorScheme.onSurface.withValues(alpha: 0.65),
+        unselectedItemColor: colorScheme.onSurface.withValues(alpha: 0.62),
         type: BottomNavigationBarType.fixed,
-        elevation: 4,
+        elevation: 6,
+        selectedLabelStyle: const TextStyle(
+          fontFamily: AppConst.fontFamily,
+          fontWeight: FontWeight.w700,
+        ),
+        unselectedLabelStyle: const TextStyle(
+          fontFamily: AppConst.fontFamily,
+          fontWeight: FontWeight.w500,
+        ),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,

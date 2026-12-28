@@ -65,12 +65,15 @@ class _HomeScreenState extends State<HomeScreen> {
     final theme = Theme.of(context);
     final brightness = theme.brightness;
     final colorScheme = theme.colorScheme;
+    final isAllSelected = _filterMajor == null;
+    final isLight = brightness == Brightness.light;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
           AppConst.appName,
           style: theme.appBarTheme.titleTextStyle?.copyWith(
+            fontSize: 22,
             color: colorScheme.primary,
             fontWeight: FontWeight.w800,
           ),
@@ -121,30 +124,32 @@ class _HomeScreenState extends State<HomeScreen> {
                   padding: const EdgeInsets.only(right: AppSpacing.sm),
                   child: ChoiceChip(
                     showCheckmark: false,
+                    backgroundColor: isLight
+                        ? AppColors.softBackground.withValues(alpha: 0.7)
+                        : AppColors.primaryContainerDark.withValues(alpha: 0.6),
+                    selectedColor: colorScheme.primary,
                     avatar: Icon(
                       Icons.apps_rounded,
                       size: 18,
-                      color: _filterMajor == null
-                          ? colorScheme.onPrimaryContainer
-                          : colorScheme.onSurface.withValues(alpha: 0.7),
+                      color: isAllSelected
+                          ? colorScheme.onPrimary
+                          : colorScheme.primary,
                     ),
                     label: Text(
                       'Tất cả',
                       style: TextStyle(
-                        color: _filterMajor == null
-                            ? colorScheme.onPrimaryContainer
-                            : colorScheme.onSurface,
-                        fontWeight: _filterMajor == null
-                            ? FontWeight.w700
-                            : FontWeight.w500,
+                        color: isAllSelected
+                            ? colorScheme.onPrimary
+                            : colorScheme.primary,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                    selected: _filterMajor == null,
-                    selectedColor: colorScheme.primaryContainer,
+                    selected: isAllSelected,
                     side: BorderSide(
-                      color: _filterMajor == null
+                      color: isAllSelected
                           ? colorScheme.primary
-                          : colorScheme.outlineVariant,
+                          : colorScheme.primary.withValues(alpha: 0.25),
+                      width: isAllSelected ? 1.6 : 1,
                     ),
                     onSelected: (_) {
                       setState(() {
@@ -160,34 +165,45 @@ class _HomeScreenState extends State<HomeScreen> {
                       AppColors.majorContainer(major, brightness);
                   final foregroundColor =
                       AppColors.onMajorContainer(major, brightness);
+                  final baseColor = AppColors.forMajor(major);
+
+                  // Chế độ sáng khi chọn dùng nền màu ngành đậm (WCAG > 6:1 với chữ trắng).
+                  // Chế độ tối khi chọn tăng độ đậm nền và viền sáng nổi bật.
+                  final chipBg = selected
+                      ? (isLight
+                          ? foregroundColor
+                          : baseColor.withValues(alpha: 0.34))
+                      : containerColor;
+                  final chipFg = selected
+                      ? (isLight ? Colors.white : foregroundColor)
+                      : foregroundColor;
+                  final chipBorder = selected
+                      ? foregroundColor
+                      : baseColor.withValues(alpha: 0.30);
 
                   return Padding(
                     padding: const EdgeInsets.only(right: AppSpacing.sm),
                     child: ChoiceChip(
                       showCheckmark: false,
+                      backgroundColor: containerColor,
+                      selectedColor: chipBg,
                       avatar: Icon(
                         AppConst.iconForMajor(major),
                         size: 18,
-                        color: selected
-                            ? foregroundColor
-                            : colorScheme.onSurface.withValues(alpha: 0.7),
+                        color: chipFg,
                       ),
                       label: Text(
                         label,
                         style: TextStyle(
-                          color: selected
-                              ? foregroundColor
-                              : colorScheme.onSurface,
+                          color: chipFg,
                           fontWeight:
-                              selected ? FontWeight.w700 : FontWeight.w500,
+                              selected ? FontWeight.w800 : FontWeight.w600,
                         ),
                       ),
                       selected: selected,
-                      selectedColor: containerColor,
                       side: BorderSide(
-                        color: selected
-                            ? foregroundColor
-                            : colorScheme.outlineVariant,
+                        color: chipBorder,
+                        width: selected ? 1.8 : 1,
                       ),
                       onSelected: (_) {
                         setState(() {
@@ -227,6 +243,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 textAlign: TextAlign.center,
                                 style: theme.textTheme.titleMedium?.copyWith(
                                   fontWeight: FontWeight.w700,
+                                  color: colorScheme.primary,
                                 ),
                               ),
                             ],

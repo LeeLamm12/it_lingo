@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../config/const.dart';
 import '../models/term.dart';
 
-/// Mục hiển thị một thuật ngữ dạng thẻ bo góc, icon và màu theo ngành.
+/// Mục hiển thị một thuật ngữ dạng thẻ gọn, khoảng 5 thẻ mỗi màn hình ở cỡ chữ Vừa.
 class TermTile extends StatelessWidget {
   final Term term;
   final VoidCallback onTap;
@@ -16,101 +16,82 @@ class TermTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final brightness = Theme.of(context).brightness;
+    final theme = Theme.of(context);
+    final brightness = theme.brightness;
+    final colorScheme = theme.colorScheme;
     final containerColor = AppColors.majorContainer(term.major, brightness);
     final foregroundColor = AppColors.onMajorContainer(term.major, brightness);
-    final majorLabel = AppConst.majorLabels[term.major] ?? term.major;
     final majorIcon = AppConst.iconForMajor(term.major);
-    final colorScheme = Theme.of(context).colorScheme;
 
     return Card(
       margin: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
-        vertical: AppSpacing.xs + 2,
+        vertical: 5,
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 14,
+            vertical: 10,
+          ),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
-                width: 48,
-                height: 48,
+                width: 40,
+                height: 40,
                 decoration: BoxDecoration(
                   color: containerColor,
-                  borderRadius: BorderRadius.circular(AppSpacing.iconBoxRadius),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
                   majorIcon,
                   color: foregroundColor,
-                  size: 24,
+                  size: 20,
                 ),
               ),
-              const SizedBox(width: AppSpacing.md),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Expanded(
                           child: Text(
                             term.term,
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleMedium
-                                ?.copyWith(fontWeight: FontWeight.w700),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.xs),
-                        if (term.isFavorite)
-                          const Padding(
-                            padding: EdgeInsets.only(top: 2, right: 2),
-                            child: Icon(
-                              Icons.favorite_rounded,
-                              size: 18,
-                              color: AppColors.favorite,
-                              semanticLabel: 'Yêu thích',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              color: colorScheme.primary,
                             ),
                           ),
-                        Icon(
-                          Icons.chevron_right_rounded,
-                          size: 20,
-                          color: colorScheme.onSurface.withValues(alpha: 0.45),
                         ),
+                        if (term.isFavorite) ...[
+                          const SizedBox(width: AppSpacing.xs),
+                          const Icon(
+                            Icons.favorite_rounded,
+                            size: 18,
+                            color: AppColors.favorite,
+                            semanticLabel: 'Yêu thích',
+                          ),
+                        ],
                       ],
                     ),
-                    const SizedBox(height: AppSpacing.xs),
+                    const SizedBox(height: 2),
                     Text(
                       term.definition,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color:
-                                colorScheme.onSurface.withValues(alpha: 0.78),
-                          ),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: containerColor,
-                        borderRadius: BorderRadius.circular(999),
-                      ),
-                      child: Text(
-                        majorLabel,
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                              color: foregroundColor,
-                              fontWeight: FontWeight.w700,
-                            ),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontSize: 13,
+                        height: 1.3,
+                        color: colorScheme.onSurface.withValues(alpha: 0.78),
                       ),
                     ),
                   ],
