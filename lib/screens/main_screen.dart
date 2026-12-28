@@ -16,17 +16,15 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
 
-  static const List<Widget> _pages = [
-    HomeScreen(),
-    QuizScreen(),
-    ToolsScreen(),
-    SettingsScreen(),
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _pages[_currentIndex],
+      body: [
+        const HomeScreen(),
+        QuizScreen(onHome: () => setState(() => _currentIndex = 0)),
+        const ToolsScreen(),
+        const SettingsScreen(),
+      ][_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         type: BottomNavigationBarType.fixed,

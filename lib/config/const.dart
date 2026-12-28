@@ -129,11 +129,13 @@ class AppConst {
     ),
   ];
 
-  static final List<String> majors =
-      List.unmodifiable(majorDefs.map((m) => m.code));
+  static final List<String> majors = List.unmodifiable(
+    majorDefs.map((m) => m.code),
+  );
 
-  static final Set<String> majorSet =
-      Set.unmodifiable(majorDefs.map((m) => m.code));
+  static final Set<String> majorSet = Set.unmodifiable(
+    majorDefs.map((m) => m.code),
+  );
 
   static final Map<String, MajorInfo> _majorMap = {
     for (final info in majorDefs) info.code: info,
@@ -162,6 +164,7 @@ class AppAssets {
   static const String owlHello = 'assets/images/owl_hello.png';
   static const String owlSearch = 'assets/images/owl_search.png';
   static const String owlHappy = 'assets/images/owl_happy.png';
+  static const String owlCelebrate = 'assets/images/owl_celebrate.png';
   static const String owlThink = 'assets/images/owl_think.png';
 }
 
