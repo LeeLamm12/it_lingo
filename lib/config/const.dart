@@ -37,7 +37,7 @@ class AppConst {
 
   /// Phiên bản dữ liệu mẫu trong `assets/terms.json`.
   /// Mỗi lần thêm dữ liệu vào `terms.json` phải tăng số này.
-  static const int seedVersion = 2;
+  static const int seedVersion = 3;
 
   // Mã 3 chuyên ngành ban đầu (giữ hằng để tiện tham chiếu).
   static const String majorSecurity = 'security';
