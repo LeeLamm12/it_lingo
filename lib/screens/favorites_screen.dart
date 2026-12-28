@@ -55,8 +55,9 @@ class FavoritesScreen extends StatelessWidget {
                           'để lưu thuật ngữ nhé!',
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodyMedium?.copyWith(
-                            color:
-                                colorScheme.onSurface.withValues(alpha: 0.76),
+                            color: colorScheme.onSurface.withValues(
+                              alpha: 0.76,
+                            ),
                           ),
                         ),
                       ],
@@ -84,7 +85,9 @@ class FavoritesScreen extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.error,
-                      borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
+                      borderRadius: BorderRadius.circular(
+                        AppSpacing.cardRadius,
+                      ),
                     ),
                     child: const Icon(
                       Icons.heart_broken_outlined,
@@ -99,9 +102,7 @@ class FavoritesScreen extends StatelessWidget {
                       ..hideCurrentSnackBar()
                       ..showSnackBar(
                         SnackBar(
-                          content: Text(
-                            'Đã bỏ "${term.term}" khỏi yêu thích',
-                          ),
+                          content: Text('Đã bỏ "${term.term}" khỏi yêu thích'),
                           duration: const Duration(seconds: 4),
                           persist: false,
                           action: SnackBarAction(
@@ -115,11 +116,13 @@ class FavoritesScreen extends StatelessWidget {
                   },
                   child: TermTile(
                     term: term,
+                    enableHero: true,
                     onTap: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => TermDetailScreen(term: term),
+                          builder: (_) =>
+                              TermDetailScreen(term: term, animateIcon: true),
                         ),
                       );
                     },

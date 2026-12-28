@@ -1,20 +1,158 @@
+import 'dart:async';
+
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../config/const.dart';
 import '../models/term.dart';
 import '../providers/term_provider.dart';
+import '../services/source_url_service.dart';
+import '../widgets/term_tile.dart';
 import 'graph_screen.dart';
 import 'term_form_screen.dart';
 
-/// Màn hình chi tiết thuật ngữ (F3, F4, F6).
-class TermDetailScreen extends StatelessWidget {
+final termDetailRouteObserver = RouteObserver<ModalRoute<dynamic>>();
+
+/// Màn hình chi tiết thuật ngữ.
+class TermDetailScreen extends StatefulWidget {
   final Term term;
+  final bool animateIcon;
 
   const TermDetailScreen({
     super.key,
     required this.term,
+    this.animateIcon = false,
   });
+
+  @override
+  State<TermDetailScreen> createState() => _TermDetailScreenState();
+}
+
+class _TermDetailScreenState extends State<TermDetailScreen>
+    with RouteAware, WidgetsBindingObserver {
+  final _tts = FlutterTts();
+  Future<void> _speechQueue = Future<void>.value();
+  ModalRoute<dynamic>? _route;
+  int _speechRequest = 0;
+  bool _active = true;
+
+  Term get term => widget.term;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route != _route) {
+      if (_route != null) termDetailRouteObserver.unsubscribe(this);
+      _route = route;
+      if (route != null) termDetailRouteObserver.subscribe(this, route);
+    }
+  }
+
+  // Xếp lệnh để stop và speak không chạy đan xen khi bấm liên tiếp.
+  Future<void> _stopSpeech() {
+    _speechRequest++;
+    _speechQueue = _speechQueue.then((_) async {
+      try {
+        await _tts.stop();
+      } catch (_) {
+        // Có thể máy không có bộ đọc.
+      }
+    });
+    return _speechQueue;
+  }
+
+  bool _canSpeak(int request) =>
+      mounted && _active && request == _speechRequest;
+
+  void _showMessage(String message) {
+    if (!mounted || !_active) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  void _speak(String text) {
+    final request = ++_speechRequest;
+    _speechQueue = _speechQueue.then((_) async {
+      if (!_canSpeak(request)) return;
+      try {
+        await _tts.stop();
+        if (!_canSpeak(request)) return;
+        final available = await _tts.isLanguageAvailable('en-US');
+        if (!_canSpeak(request)) return;
+        if (available != true) {
+          _showMessage('Máy chưa có giọng en-US.');
+          return;
+        }
+        final language = await _tts.setLanguage('en-US');
+        if (!_canSpeak(request)) return;
+        if (language == 0) throw StateError('Không đặt được giọng đọc.');
+        final result = await _tts.speak(text);
+        if (!_canSpeak(request)) return;
+        if (result != 1) throw StateError('Không đọc được.');
+      } catch (_) {
+        if (_canSpeak(request)) _showMessage('Không đọc được thuật ngữ.');
+      }
+    });
+  }
+
+  @override
+  void didPushNext() {
+    _active = false;
+    unawaited(_stopSpeech());
+  }
+
+  @override
+  void didPopNext() => _active = true;
+
+  @override
+  void didPop() {
+    if (_active) {
+      _active = false;
+      unawaited(_stopSpeech());
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) unawaited(_stopSpeech());
+  }
+
+  @override
+  void dispose() {
+    termDetailRouteObserver.unsubscribe(this);
+    WidgetsBinding.instance.removeObserver(this);
+    if (_active) unawaited(_stopSpeech());
+    _active = false;
+    super.dispose();
+  }
+
+  Future<void> _openSource(String source) async {
+    final uri = parseSourceUrl(source);
+    if (uri == null) {
+      _showMessage('Nguồn phải là URL HTTPS hợp lệ.');
+      return;
+    }
+    await _stopSpeech();
+    if (!mounted || !_active) return;
+    try {
+      final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      if (!mounted) return;
+      if (!opened) _showMessage('Không mở được trình duyệt.');
+    } catch (_) {
+      if (!mounted) return;
+      _showMessage('Không mở được trình duyệt.');
+    }
+  }
 
   Future<void> _confirmDelete(BuildContext context, Term currentTerm) async {
     final confirmed = await showDialog<bool>(
@@ -49,9 +187,7 @@ class TermDetailScreen extends StatelessWidget {
       );
       navigator.pop();
     } catch (e) {
-      messenger.showSnackBar(
-        SnackBar(content: Text('Không xóa được: $e')),
-      );
+      messenger.showSnackBar(SnackBar(content: Text('Không xóa được: $e')));
     }
   }
 
@@ -77,13 +213,26 @@ class TermDetailScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final brightness = theme.brightness;
     final colorScheme = theme.colorScheme;
-    final majorContainer =
-        AppColors.majorContainer(currentTerm.major, brightness);
-    final onMajorContainer =
-        AppColors.onMajorContainer(currentTerm.major, brightness);
+    final majorContainer = AppColors.majorContainer(
+      currentTerm.major,
+      brightness,
+    );
+    final onMajorContainer = AppColors.onMajorContainer(
+      currentTerm.major,
+      brightness,
+    );
     final majorLabel =
         AppConst.majorLabels[currentTerm.major] ?? currentTerm.major;
     final majorIcon = AppConst.iconForMajor(currentTerm.major);
+    final icon = Container(
+      width: 64,
+      height: 64,
+      decoration: BoxDecoration(
+        color: majorContainer,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Icon(majorIcon, color: onMajorContainer, size: 32),
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -99,8 +248,8 @@ class TermDetailScreen extends StatelessWidget {
             ),
             onPressed: () {
               context.read<TermProvider>().update(
-                    currentTerm.copyWith(isFavorite: !currentTerm.isFavorite),
-                  );
+                currentTerm.copyWith(isFavorite: !currentTerm.isFavorite),
+              );
             },
           ),
           IconButton(
@@ -131,19 +280,10 @@ class TermDetailScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 64,
-                    height: 64,
-                    decoration: BoxDecoration(
-                      color: majorContainer,
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                    child: Icon(
-                      majorIcon,
-                      color: onMajorContainer,
-                      size: 32,
-                    ),
-                  ),
+                  if (widget.animateIcon)
+                    Hero(tag: termIconHeroTag(currentTerm.id), child: icon)
+                  else
+                    icon,
                   const SizedBox(height: AppSpacing.md),
                   Text(
                     currentTerm.term,
@@ -151,6 +291,11 @@ class TermDetailScreen extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                       color: colorScheme.onSurface,
                     ),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => _speak(currentTerm.term),
+                    icon: const Icon(Icons.volume_up_rounded),
+                    label: const Text('Đọc thuật ngữ'),
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   Container(
@@ -215,10 +360,8 @@ class TermDetailScreen extends StatelessWidget {
                     .map(
                       (alias) => Chip(
                         label: Text(alias),
-                        backgroundColor:
-                            colorScheme.surfaceContainerHighest.withValues(
-                          alpha: 0.45,
-                        ),
+                        backgroundColor: colorScheme.surfaceContainerHighest
+                            .withValues(alpha: 0.45),
                         side: BorderSide(color: colorScheme.outlineVariant),
                       ),
                     )
@@ -268,19 +411,27 @@ class TermDetailScreen extends StatelessWidget {
               },
             ),
           ),
-          if (currentTerm.sourceUrl.trim().isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.md),
-            _SectionCard(
-              icon: Icons.public_rounded,
-              title: 'Nguồn tham khảo',
-              child: SelectableText(
-                currentTerm.sourceUrl,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: colorScheme.primary,
-                ),
-              ),
-            ),
-          ],
+          const SizedBox(height: AppSpacing.md),
+          _SectionCard(
+            icon: Icons.public_rounded,
+            title: 'Nguồn tham khảo',
+            child: currentTerm.sourceUrl.trim().isEmpty
+                ? const Text('Chưa có nguồn')
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        currentTerm.sourceUrl,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                      TextButton.icon(
+                        onPressed: () => _openSource(currentTerm.sourceUrl),
+                        icon: const Icon(Icons.open_in_new_rounded),
+                        label: const Text('Mở trong trình duyệt'),
+                      ),
+                    ],
+                  ),
+          ),
           const SizedBox(height: AppSpacing.md),
         ],
       ),
@@ -331,10 +482,7 @@ class _SectionCard extends StatelessWidget {
               ],
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: child,
-          ),
+          Padding(padding: const EdgeInsets.all(AppSpacing.md), child: child),
         ],
       ),
     );
