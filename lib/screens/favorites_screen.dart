@@ -20,19 +20,36 @@ class FavoritesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Yêu thích')),
       body: favorites.isEmpty
-          ? const Center(
-              child: Padding(
-                padding: EdgeInsets.all(AppSpacing.lg),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.favorite_border, size: 48),
-                    SizedBox(height: AppSpacing.sm),
-                    Text(
-                      'Chưa có thuật ngữ yêu thích',
-                      textAlign: TextAlign.center,
+          ? LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: (constraints.maxHeight - AppSpacing.lg * 2)
+                        .clamp(0.0, double.infinity),
+                  ),
+                  child: Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Image.asset(
+                          AppAssets.owlSearch,
+                          height: 140,
+                          fit: BoxFit.contain,
+                          excludeFromSemantics: true,
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        Text(
+                          'Chưa có thuật ngữ yêu thích',
+                          textAlign: TextAlign.center,
+                          style:
+                              Theme.of(context).textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             )
@@ -45,11 +62,18 @@ class FavoritesScreen extends StatelessWidget {
                   key: ValueKey(term.id),
                   direction: DismissDirection.endToStart,
                   background: Container(
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                      vertical: AppSpacing.xs + 2,
+                    ),
                     alignment: Alignment.centerRight,
                     padding: const EdgeInsets.symmetric(
                       horizontal: AppSpacing.lg,
                     ),
-                    color: AppColors.error,
+                    decoration: BoxDecoration(
+                      color: AppColors.error,
+                      borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
+                    ),
                     child: const Icon(
                       Icons.heart_broken_outlined,
                       color: Colors.white,

@@ -73,9 +73,16 @@ class TermDetailScreen extends StatelessWidget {
       }
     }
 
-    final majorColor = AppColors.forMajor(currentTerm.major);
+    final theme = Theme.of(context);
+    final brightness = theme.brightness;
+    final colorScheme = theme.colorScheme;
+    final majorContainer =
+        AppColors.majorContainer(currentTerm.major, brightness);
+    final onMajorContainer =
+        AppColors.onMajorContainer(currentTerm.major, brightness);
     final majorLabel =
         AppConst.majorLabels[currentTerm.major] ?? currentTerm.major;
+    final majorIcon = AppConst.iconForMajor(currentTerm.major);
 
     return Scaffold(
       appBar: AppBar(
@@ -84,7 +91,9 @@ class TermDetailScreen extends StatelessWidget {
           IconButton(
             tooltip: currentTerm.isFavorite ? 'Bỏ yêu thích' : 'Yêu thích',
             icon: Icon(
-              currentTerm.isFavorite ? Icons.favorite : Icons.favorite_border,
+              currentTerm.isFavorite
+                  ? Icons.favorite_rounded
+                  : Icons.favorite_border_rounded,
               color: currentTerm.isFavorite ? AppColors.favorite : null,
             ),
             onPressed: () {
@@ -107,7 +116,7 @@ class TermDetailScreen extends StatelessWidget {
           ),
           IconButton(
             tooltip: 'Xóa',
-            icon: const Icon(Icons.delete_outline),
+            icon: const Icon(Icons.delete_outline_rounded),
             onPressed: () => _confirmDelete(context, currentTerm),
           ),
         ],
@@ -115,54 +124,103 @@ class TermDetailScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.md),
         children: [
-          Text(
-            currentTerm.term,
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Chip(
-              label: Text(
-                majorLabel,
-                style: TextStyle(
-                  color: majorColor,
-                  fontWeight: FontWeight.w600,
-                ),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 64,
+                    height: 64,
+                    decoration: BoxDecoration(
+                      color: majorContainer,
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: Icon(
+                      majorIcon,
+                      color: onMajorContainer,
+                      size: 32,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    currentTerm.term,
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: colorScheme.onSurface,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: majorContainer,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(majorIcon, size: 16, color: onMajorContainer),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            majorLabel,
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: onMajorContainer,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-              backgroundColor: majorColor.withValues(alpha: 0.12),
-              side: BorderSide.none,
             ),
           ),
           const SizedBox(height: AppSpacing.md),
           _SectionCard(
+            icon: Icons.menu_book_rounded,
             title: 'Định nghĩa',
             child: Text(
               currentTerm.definition,
-              style: Theme.of(context).textTheme.bodyLarge,
+              style: theme.textTheme.bodyLarge,
             ),
           ),
           if (currentTerm.example.trim().isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
             _SectionCard(
+              icon: Icons.lightbulb_outline_rounded,
               title: 'Ví dụ',
               child: Text(
                 currentTerm.example,
-                style: Theme.of(context).textTheme.bodyMedium,
+                style: theme.textTheme.bodyMedium,
               ),
             ),
           ],
           if (currentTerm.aliases.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
             _SectionCard(
+              icon: Icons.label_outline_rounded,
               title: 'Tên gọi khác',
               child: Wrap(
                 spacing: AppSpacing.sm,
                 runSpacing: AppSpacing.sm,
                 children: currentTerm.aliases
-                    .map((alias) => Chip(label: Text(alias)))
+                    .map(
+                      (alias) => Chip(
+                        label: Text(alias),
+                        backgroundColor:
+                            colorScheme.surfaceContainerHighest.withValues(
+                          alpha: 0.45,
+                        ),
+                        side: BorderSide(color: colorScheme.outlineVariant),
+                      ),
+                    )
                     .toList(),
               ),
             ),
@@ -170,12 +228,25 @@ class TermDetailScreen extends StatelessWidget {
           if (relatedNames.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
             _SectionCard(
+              icon: Icons.link_rounded,
               title: 'Thuật ngữ liên quan',
               child: Wrap(
                 spacing: AppSpacing.sm,
                 runSpacing: AppSpacing.sm,
                 children: relatedNames
-                    .map((name) => Chip(label: Text(name)))
+                    .map(
+                      (name) => Chip(
+                        label: Text(
+                          name,
+                          style: TextStyle(
+                            color: colorScheme.onPrimaryContainer,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        backgroundColor: colorScheme.primaryContainer,
+                        side: BorderSide.none,
+                      ),
+                    )
                     .toList(),
               ),
             ),
@@ -183,13 +254,17 @@ class TermDetailScreen extends StatelessWidget {
           if (currentTerm.sourceUrl.trim().isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
             _SectionCard(
+              icon: Icons.public_rounded,
               title: 'Nguồn tham khảo',
               child: SelectableText(
                 currentTerm.sourceUrl,
-                style: Theme.of(context).textTheme.bodyMedium,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: colorScheme.primary,
+                ),
               ),
             ),
           ],
+          const SizedBox(height: AppSpacing.md),
         ],
       ),
     );
@@ -197,32 +272,53 @@ class TermDetailScreen extends StatelessWidget {
 }
 
 class _SectionCard extends StatelessWidget {
+  final IconData icon;
   final String title;
   final Widget child;
 
   const _SectionCard({
+    required this.icon,
     required this.title,
     required this.child,
   });
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: 10,
             ),
-            const SizedBox(height: AppSpacing.sm),
-            child,
-          ],
-        ),
+            color: colorScheme.primaryContainer.withValues(alpha: 0.65),
+            child: Row(
+              children: [
+                Icon(icon, size: 18, color: colorScheme.onPrimaryContainer),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: colorScheme.onPrimaryContainer,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: child,
+          ),
+        ],
       ),
     );
   }

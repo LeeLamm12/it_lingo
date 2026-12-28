@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import 'config/app_theme.dart';
 import 'config/const.dart';
 import 'providers/settings_provider.dart';
 import 'providers/term_provider.dart';
@@ -24,13 +25,8 @@ class ItLingoApp extends StatelessWidget {
         builder: (context, settings, _) {
           return MaterialApp(
             title: AppConst.appName,
-            theme: ThemeData(
-              colorSchemeSeed: AppColors.seed,
-            ),
-            darkTheme: ThemeData(
-              colorSchemeSeed: AppColors.seed,
-              brightness: Brightness.dark,
-            ),
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
             themeMode: settings.themeMode,
             builder: (context, child) {
               return MediaQuery(

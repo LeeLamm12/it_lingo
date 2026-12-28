@@ -62,18 +62,28 @@ class _HomeScreenState extends State<HomeScreen> {
         ? allTerms
         : allTerms.where((t) => t.major == _filterMajor).toList();
 
+    final theme = Theme.of(context);
+    final brightness = theme.brightness;
+    final colorScheme = theme.colorScheme;
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Trang chủ'),
+        title: Text(
+          AppConst.appName,
+          style: theme.appBarTheme.titleTextStyle?.copyWith(
+            color: colorScheme.primary,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
         actions: [
           IconButton(
             tooltip: 'Tìm kiếm',
-            icon: const Icon(Icons.search),
+            icon: const Icon(Icons.search_rounded),
             onPressed: _openSearch,
           ),
           IconButton(
             tooltip: 'Yêu thích',
-            icon: const Icon(Icons.favorite_outline),
+            icon: const Icon(Icons.favorite_outline_rounded),
             onPressed: () {
               Navigator.push(
                 context,
@@ -95,7 +105,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           );
         },
-        child: const Icon(Icons.add),
+        child: const Icon(Icons.add_rounded, size: 28),
       ),
       body: Column(
         children: [
@@ -110,8 +120,32 @@ class _HomeScreenState extends State<HomeScreen> {
                 Padding(
                   padding: const EdgeInsets.only(right: AppSpacing.sm),
                   child: ChoiceChip(
-                    label: const Text('Tất cả'),
+                    showCheckmark: false,
+                    avatar: Icon(
+                      Icons.apps_rounded,
+                      size: 18,
+                      color: _filterMajor == null
+                          ? colorScheme.onPrimaryContainer
+                          : colorScheme.onSurface.withValues(alpha: 0.7),
+                    ),
+                    label: Text(
+                      'Tất cả',
+                      style: TextStyle(
+                        color: _filterMajor == null
+                            ? colorScheme.onPrimaryContainer
+                            : colorScheme.onSurface,
+                        fontWeight: _filterMajor == null
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                      ),
+                    ),
                     selected: _filterMajor == null,
+                    selectedColor: colorScheme.primaryContainer,
+                    side: BorderSide(
+                      color: _filterMajor == null
+                          ? colorScheme.primary
+                          : colorScheme.outlineVariant,
+                    ),
                     onSelected: (_) {
                       setState(() {
                         _filterMajor = null;
@@ -121,11 +155,40 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 ...AppConst.majors.map((major) {
                   final label = AppConst.majorLabels[major] ?? major;
+                  final selected = _filterMajor == major;
+                  final containerColor =
+                      AppColors.majorContainer(major, brightness);
+                  final foregroundColor =
+                      AppColors.onMajorContainer(major, brightness);
+
                   return Padding(
                     padding: const EdgeInsets.only(right: AppSpacing.sm),
                     child: ChoiceChip(
-                      label: Text(label),
-                      selected: _filterMajor == major,
+                      showCheckmark: false,
+                      avatar: Icon(
+                        AppConst.iconForMajor(major),
+                        size: 18,
+                        color: selected
+                            ? foregroundColor
+                            : colorScheme.onSurface.withValues(alpha: 0.7),
+                      ),
+                      label: Text(
+                        label,
+                        style: TextStyle(
+                          color: selected
+                              ? foregroundColor
+                              : colorScheme.onSurface,
+                          fontWeight:
+                              selected ? FontWeight.w700 : FontWeight.w500,
+                        ),
+                      ),
+                      selected: selected,
+                      selectedColor: containerColor,
+                      side: BorderSide(
+                        color: selected
+                            ? foregroundColor
+                            : colorScheme.outlineVariant,
+                      ),
                       onSelected: (_) {
                         setState(() {
                           _filterMajor = major;
@@ -139,19 +202,43 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           Expanded(
             child: filteredTerms.isEmpty
-                ? const Center(
-                    child: Padding(
-                      padding: EdgeInsets.all(AppSpacing.md),
-                      child: Text(
-                        'Chưa có thuật ngữ',
-                        textAlign: TextAlign.center,
+                ? LayoutBuilder(
+                    builder: (context, constraints) => SingleChildScrollView(
+                      padding: const EdgeInsets.all(AppSpacing.lg),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight:
+                              (constraints.maxHeight - AppSpacing.lg * 2)
+                                  .clamp(0.0, double.infinity),
+                        ),
+                        child: Center(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Image.asset(
+                                AppAssets.owlSearch,
+                                height: 140,
+                                fit: BoxFit.contain,
+                                excludeFromSemantics: true,
+                              ),
+                              const SizedBox(height: AppSpacing.md),
+                              Text(
+                                'Chưa có thuật ngữ',
+                                textAlign: TextAlign.center,
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   )
                 : ListView.builder(
                     padding: const EdgeInsets.only(
-                      top: AppSpacing.sm / 2,
-                      bottom: AppSpacing.md,
+                      top: AppSpacing.xs,
+                      bottom: 88,
                     ),
                     itemCount: filteredTerms.length,
                     itemBuilder: (context, index) {
