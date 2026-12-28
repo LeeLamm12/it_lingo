@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../config/const.dart';
 import '../models/term.dart';
 import '../providers/term_provider.dart';
+import 'graph_screen.dart';
 import 'term_form_screen.dart';
 
 /// Màn hình chi tiết thuật ngữ (F3, F4, F6).
@@ -251,6 +252,22 @@ class TermDetailScreen extends StatelessWidget {
               ),
             ),
           ],
+          const SizedBox(height: AppSpacing.md),
+          Tooltip(
+            message: 'Mở bản đồ các thuật ngữ liên quan',
+            child: OutlinedButton.icon(
+              icon: const Icon(Icons.account_tree_outlined),
+              label: const Text('Xem bản đồ thuật ngữ'),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => GraphScreen(termId: currentTerm.id),
+                  ),
+                );
+              },
+            ),
+          ),
           if (currentTerm.sourceUrl.trim().isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
             _SectionCard(
