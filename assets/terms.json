@@ -653,5 +653,314 @@
       "iot_telemetry",
       "iot_mqtt"
     ]
+  },
+  {
+    "id": "db_primary_key",
+    "term": "Primary Key",
+    "definition": "Cột hoặc nhóm cột xác định duy nhất mỗi hàng trong bảng và không được chứa giá trị NULL.",
+    "major": "database",
+    "example": "Mã sinh viên là khóa chính của bảng sinh viên.",
+    "source_url": "https://learn.microsoft.com/en-us/sql/relational-databases/tables/primary-and-foreign-key-constraints?view=sql-server-ver16",
+    "aliases": [
+      "khóa chính",
+      "PK"
+    ],
+    "related": [
+      "db_foreign_key",
+      "db_unique_constraint"
+    ]
+  },
+  {
+    "id": "db_foreign_key",
+    "term": "Foreign Key",
+    "definition": "Cột hoặc nhóm cột tham chiếu đến khóa chính hoặc khóa duy nhất của bảng được liên kết, giúp duy trì tính toàn vẹn tham chiếu.",
+    "major": "database",
+    "example": "Mã lớp trong bảng sinh viên tham chiếu đến bảng lớp.",
+    "source_url": "https://learn.microsoft.com/en-us/sql/relational-databases/tables/primary-and-foreign-key-constraints?view=sql-server-ver16",
+    "aliases": [
+      "khóa ngoại",
+      "FK"
+    ],
+    "related": [
+      "db_primary_key",
+      "db_check_constraint"
+    ]
+  },
+  {
+    "id": "db_unique_constraint",
+    "term": "Unique Constraint",
+    "definition": "Ràng buộc yêu cầu các giá trị trong một cột hoặc nhóm cột không bị trùng theo quy tắc của hệ quản trị.",
+    "major": "database",
+    "example": "Ràng buộc UNIQUE ngăn hai tài khoản có cùng tên đăng nhập.",
+    "source_url": "https://learn.microsoft.com/en-us/sql/relational-databases/tables/unique-constraints-and-check-constraints?view=sql-server-ver16",
+    "aliases": [
+      "ràng buộc duy nhất"
+    ],
+    "related": [
+      "db_primary_key",
+      "db_check_constraint"
+    ]
+  },
+  {
+    "id": "db_check_constraint",
+    "term": "Check Constraint",
+    "definition": "Ràng buộc kiểm tra điều kiện đối với dữ liệu của hàng khi ghi vào bảng.",
+    "major": "database",
+    "example": "Điều kiện CHECK yêu cầu số lượng sản phẩm lớn hơn hoặc bằng 0.",
+    "source_url": "https://learn.microsoft.com/en-us/sql/relational-databases/tables/unique-constraints-and-check-constraints?view=sql-server-ver16",
+    "aliases": [
+      "ràng buộc kiểm tra"
+    ],
+    "related": [
+      "db_unique_constraint",
+      "db_foreign_key"
+    ]
+  },
+  {
+    "id": "db_index",
+    "term": "Index",
+    "definition": "Cấu trúc dữ liệu giúp tìm hàng nhanh hơn theo một số điều kiện truy vấn. Chỉ mục cũng tốn chỗ và chi phí khi cập nhật dữ liệu.",
+    "major": "database",
+    "example": "Tạo chỉ mục trên mã khách hàng để tìm đơn hàng nhanh hơn.",
+    "source_url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+    "aliases": [
+      "chỉ mục"
+    ],
+    "related": [
+      "db_primary_key",
+      "db_multicolumn_index"
+    ]
+  },
+  {
+    "id": "db_sql",
+    "term": "SQL",
+    "definition": "Ngôn ngữ dùng để truy vấn, thêm, sửa và xóa dữ liệu trong cơ sở dữ liệu quan hệ.",
+    "major": "database",
+    "example": "Dùng SQL để lấy danh sách đơn hàng của một khách hàng.",
+    "source_url": "https://www.ibm.com/think/topics/structured-query-language",
+    "aliases": [
+      "Structured Query Language",
+      "ngôn ngữ truy vấn có cấu trúc"
+    ],
+    "related": [
+      "db_join",
+      "db_view",
+      "db_cte"
+    ]
+  },
+  {
+    "id": "db_join",
+    "term": "JOIN",
+    "definition": "Phép kết hợp các hàng từ hai hay nhiều bảng theo điều kiện hoặc kiểu kết hợp đã chọn.",
+    "major": "database",
+    "example": "Dùng JOIN để lấy tên khách hàng cùng các đơn hàng của họ.",
+    "source_url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/joins?view=sql-server-ver15",
+    "aliases": [
+      "phép nối bảng"
+    ],
+    "related": [
+      "db_sql",
+      "db_foreign_key",
+      "db_view"
+    ]
+  },
+  {
+    "id": "db_multicolumn_index",
+    "term": "Multicolumn Index",
+    "definition": "Chỉ mục gồm nhiều cột, có thể hỗ trợ truy vấn lọc hoặc sắp xếp theo các cột đó.",
+    "major": "database",
+    "example": "Chỉ mục trên mã khách hàng và ngày đặt hỗ trợ tìm đơn theo khách và ngày.",
+    "source_url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
+    "aliases": [
+      "chỉ mục nhiều cột"
+    ],
+    "related": [
+      "db_index",
+      "db_primary_key"
+    ]
+  },
+  {
+    "id": "db_transaction",
+    "term": "Transaction",
+    "definition": "Nhóm thao tác được xử lý như một đơn vị, cùng được xác nhận hoặc hủy bỏ.",
+    "major": "database",
+    "example": "Chuyển tiền gồm trừ số dư tài khoản gửi và cộng vào tài khoản nhận.",
+    "source_url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+    "aliases": [
+      "giao dịch"
+    ],
+    "related": [
+      "db_commit",
+      "db_rollback",
+      "db_savepoint"
+    ]
+  },
+  {
+    "id": "db_commit",
+    "term": "COMMIT",
+    "definition": "Thao tác xác nhận giao dịch để các thay đổi của giao dịch được lưu lại.",
+    "major": "database",
+    "example": "Sau khi cập nhật hai số dư thành công, ứng dụng xác nhận giao dịch.",
+    "source_url": "https://www.postgresql.org/docs/current/sql-commit.html",
+    "aliases": [
+      "xác nhận giao dịch"
+    ],
+    "related": [
+      "db_transaction",
+      "db_rollback"
+    ]
+  },
+  {
+    "id": "db_rollback",
+    "term": "ROLLBACK",
+    "definition": "Thao tác hủy giao dịch hiện tại và bỏ các thay đổi chưa được xác nhận của nó.",
+    "major": "database",
+    "example": "Nếu cập nhật số dư thất bại, hệ thống hủy giao dịch.",
+    "source_url": "https://www.postgresql.org/docs/current/sql-rollback.html",
+    "aliases": [
+      "hủy giao dịch"
+    ],
+    "related": [
+      "db_transaction",
+      "db_commit",
+      "db_savepoint"
+    ]
+  },
+  {
+    "id": "db_savepoint",
+    "term": "Savepoint",
+    "definition": "Mốc bên trong giao dịch cho phép hoàn tác các thao tác thực hiện sau mốc đó.",
+    "major": "database",
+    "example": "Đặt một mốc trước khi thêm dòng cuối để có thể hủy riêng phần sau mốc.",
+    "source_url": "https://www.postgresql.org/docs/current/sql-savepoint.html",
+    "aliases": [
+      "điểm lưu"
+    ],
+    "related": [
+      "db_transaction",
+      "db_rollback"
+    ]
+  },
+  {
+    "id": "db_transaction_isolation",
+    "term": "Transaction Isolation",
+    "definition": "Mức độ các giao dịch đồng thời được phép thấy ảnh hưởng của nhau. Mức cô lập quyết định những thay đổi nào có thể xuất hiện khi đọc.",
+    "major": "database",
+    "example": "Hai lần đọc trong một giao dịch có thể thấy kết quả khác nhau tùy mức cô lập.",
+    "source_url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+    "aliases": [
+      "cô lập giao dịch"
+    ],
+    "related": [
+      "db_transaction",
+      "db_commit"
+    ]
+  },
+  {
+    "id": "db_view",
+    "term": "View",
+    "definition": "Bảng ảo được xác định bằng một truy vấn và hiển thị kết quả khi được tham chiếu.",
+    "major": "database",
+    "example": "Một view hiển thị danh sách đơn hàng kèm tên khách hàng.",
+    "source_url": "https://www.postgresql.org/docs/current/sql-createview.html",
+    "aliases": [
+      "khung nhìn"
+    ],
+    "related": [
+      "db_materialized_view",
+      "db_cte"
+    ]
+  },
+  {
+    "id": "db_materialized_view",
+    "term": "Materialized View",
+    "definition": "Khung nhìn lưu kết quả truy vấn thành dữ liệu để đọc lại. Kết quả cần được làm mới khi muốn phản ánh dữ liệu nguồn mới hơn.",
+    "major": "database",
+    "example": "Lưu tổng doanh thu theo ngày rồi làm mới sau khi nhập đơn hàng.",
+    "source_url": "https://www.postgresql.org/docs/current/rules-materializedviews.html",
+    "aliases": [
+      "khung nhìn vật hóa"
+    ],
+    "related": [
+      "db_view",
+      "db_index"
+    ]
+  },
+  {
+    "id": "db_cte",
+    "term": "Common Table Expression",
+    "definition": "Biểu thức truy vấn có tên, khai báo bằng WITH và dùng trong câu lệnh chứa nó.",
+    "major": "database",
+    "example": "Dùng CTE để tính tổng theo khách hàng trước khi lọc kết quả.",
+    "source_url": "https://www.postgresql.org/docs/current/queries-with.html",
+    "aliases": [
+      "CTE",
+      "biểu thức bảng chung"
+    ],
+    "related": [
+      "db_view",
+      "db_window_function"
+    ]
+  },
+  {
+    "id": "db_window_function",
+    "term": "Window Function",
+    "definition": "Hàm tính toán trên một nhóm hàng liên quan đến hàng hiện tại mà vẫn giữ từng hàng trong kết quả.",
+    "major": "database",
+    "example": "Dùng ROW_NUMBER để đánh số đơn hàng của từng khách.",
+    "source_url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+    "aliases": [
+      "hàm cửa sổ"
+    ],
+    "related": [
+      "db_cte",
+      "db_view"
+    ]
+  },
+  {
+    "id": "db_normalization",
+    "term": "Normalization",
+    "definition": "Quá trình tổ chức bảng theo các dạng chuẩn để giảm dữ liệu dư thừa và hạn chế lỗi khi thêm, sửa hoặc xóa dữ liệu.",
+    "major": "database",
+    "example": "Tách thông tin khách hàng khỏi bảng đơn hàng và liên kết bằng mã khách hàng.",
+    "source_url": "https://www.ibm.com/think/topics/database-normalization",
+    "aliases": [
+      "chuẩn hóa cơ sở dữ liệu"
+    ],
+    "related": [
+      "db_primary_key",
+      "db_foreign_key",
+      "db_join"
+    ]
+  },
+  {
+    "id": "db_trigger",
+    "term": "Trigger",
+    "definition": "Cơ chế tự gọi một hàm khi sự kiện đã khai báo xảy ra trên bảng hoặc đối tượng phù hợp.",
+    "major": "database",
+    "example": "Trigger ghi thời điểm sửa khi một hàng sản phẩm được cập nhật.",
+    "source_url": "https://www.postgresql.org/docs/current/sql-createtrigger.html",
+    "aliases": [
+      "bộ kích hoạt"
+    ],
+    "related": [
+      "db_transaction",
+      "db_check_constraint"
+    ]
+  },
+  {
+    "id": "db_table_partitioning",
+    "term": "Table Partitioning",
+    "definition": "Cách chia dữ liệu của một bảng logic thành nhiều phần theo khóa và quy tắc phân vùng.",
+    "major": "database",
+    "example": "Bảng nhật ký được chia thành các phân vùng theo tháng.",
+    "source_url": "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+    "aliases": [
+      "phân vùng bảng"
+    ],
+    "related": [
+      "db_index",
+      "db_multicolumn_index"
+    ]
   }
 ]
