@@ -93,8 +93,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
                             'ngày liên tiếp',
                             textAlign: TextAlign.center,
                             style: theme.textTheme.bodySmall?.copyWith(
-                              color:
-                                  colorScheme.onSurface.withValues(alpha: 0.75),
+                              color: colorScheme.onSurface.withValues(
+                                alpha: 0.75,
+                              ),
                             ),
                           ),
                         ],
@@ -110,7 +111,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          ProgressRing(
+                          AnimatedProgressRing(
                             progress: todayRatio,
                             color: todayCount >= goal
                                 ? AppColors.success
@@ -134,8 +135,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
                             textAlign: TextAlign.center,
                             style: theme.textTheme.bodySmall?.copyWith(
                               fontWeight: FontWeight.w700,
-                              color:
-                                  colorScheme.onSurface.withValues(alpha: 0.8),
+                              color: colorScheme.onSurface.withValues(
+                                alpha: 0.8,
+                              ),
                             ),
                           ),
                         ],
@@ -204,8 +206,11 @@ class _ProgressScreenState extends State<ProgressScreen> {
                     builder: (context, constraints) {
                       final maxWidth = constraints.maxWidth;
                       // Tự xuống hàng cho 7 chuyên ngành, không ép trên 1 Row gây tràn.
-                      final textScale = MediaQuery.textScalerOf(context).scale(1);
-                      final columns = maxWidth < 260 || textScale >= 1.25 ? 2 : 3;
+                      final textScale = MediaQuery.textScalerOf(context)
+                          .scale(1);
+                      final columns = maxWidth < 260 || textScale >= 1.25
+                          ? 2
+                          : 3;
                       const gap = AppSpacing.sm;
                       final itemWidth =
                           (maxWidth - gap * (columns - 1)) / columns;
@@ -267,10 +272,10 @@ class _WeeklyBarChart extends StatelessWidget {
         final barColor = hitGoal
             ? AppColors.success
             : bar.isToday
-                ? colorScheme.primary
-                : (bar.count > 0
-                    ? colorScheme.secondary.withValues(alpha: 0.8)
-                    : trackColor);
+            ? colorScheme.primary
+            : (bar.count > 0
+                  ? colorScheme.secondary.withValues(alpha: 0.8)
+                  : trackColor);
 
         return Expanded(
           child: Padding(
@@ -282,8 +287,9 @@ class _WeeklyBarChart extends StatelessWidget {
                   child: Text(
                     '${bar.count}',
                     style: theme.textTheme.labelSmall?.copyWith(
-                      fontWeight:
-                          bar.isToday || hitGoal ? FontWeight.w800 : FontWeight.w600,
+                      fontWeight: bar.isToday || hitGoal
+                          ? FontWeight.w800
+                          : FontWeight.w600,
                       color: bar.count > 0
                           ? colorScheme.onSurface
                           : colorScheme.onSurface.withValues(alpha: 0.5),
@@ -295,18 +301,25 @@ class _WeeklyBarChart extends StatelessWidget {
                   height: maxBarHeight,
                   child: Align(
                     alignment: Alignment.bottomCenter,
-                    child: Container(
-                      width: 24,
-                      height: barHeight,
-                      decoration: BoxDecoration(
-                        color: barColor,
-                        borderRadius: BorderRadius.circular(8),
-                        border: bar.isToday && !hitGoal
-                            ? Border.all(
-                                color: colorScheme.primary,
-                                width: 1.5,
-                              )
-                            : null,
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0, end: barHeight),
+                      duration: MediaQuery.disableAnimationsOf(context)
+                          ? Duration.zero
+                          : const Duration(milliseconds: 600),
+                      curve: Curves.easeOut,
+                      builder: (context, height, _) => Container(
+                        width: 24,
+                        height: height,
+                        decoration: BoxDecoration(
+                          color: barColor,
+                          borderRadius: BorderRadius.circular(8),
+                          border: bar.isToday && !hitGoal
+                              ? Border.all(
+                                  color: colorScheme.primary,
+                                  width: 1.5,
+                                )
+                              : null,
+                        ),
                       ),
                     ),
                   ),
@@ -316,8 +329,9 @@ class _WeeklyBarChart extends StatelessWidget {
                   child: Text(
                     bar.label,
                     style: theme.textTheme.labelSmall?.copyWith(
-                      fontWeight:
-                          bar.isToday ? FontWeight.w800 : FontWeight.w600,
+                      fontWeight: bar.isToday
+                          ? FontWeight.w800
+                          : FontWeight.w600,
                       color: bar.isToday
                           ? colorScheme.primary
                           : colorScheme.onSurface.withValues(alpha: 0.72),
@@ -337,10 +351,7 @@ class _MajorRingItem extends StatelessWidget {
   final MajorProgress progress;
   final Color trackColor;
 
-  const _MajorRingItem({
-    required this.progress,
-    required this.trackColor,
-  });
+  const _MajorRingItem({required this.progress, required this.trackColor});
 
   @override
   Widget build(BuildContext context) {
@@ -354,7 +365,7 @@ class _MajorRingItem extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        ProgressRing(
+        AnimatedProgressRing(
           progress: progress.ratio,
           color: ringColor,
           trackColor: trackColor,

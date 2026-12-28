@@ -15,12 +15,13 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
+  bool _animateHome = true;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: [
-        const HomeScreen(),
+        HomeScreen(animateEntrance: _animateHome),
         QuizScreen(onHome: () => setState(() => _currentIndex = 0)),
         const ToolsScreen(),
         const SettingsScreen(),
@@ -30,6 +31,7 @@ class _MainScreenState extends State<MainScreen> {
         type: BottomNavigationBarType.fixed,
         onTap: (index) {
           setState(() {
+            if (_currentIndex == 0 && index != 0) _animateHome = false;
             _currentIndex = index;
           });
         },

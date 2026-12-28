@@ -9,6 +9,7 @@ import '../config/const.dart';
 import '../models/term.dart';
 import '../providers/term_provider.dart';
 import '../services/source_url_service.dart';
+import '../widgets/favorite_button.dart';
 import '../widgets/term_tile.dart';
 import 'graph_screen.dart';
 import 'term_form_screen.dart';
@@ -238,14 +239,9 @@ class _TermDetailScreenState extends State<TermDetailScreen>
       appBar: AppBar(
         title: Text(currentTerm.term),
         actions: [
-          IconButton(
-            tooltip: currentTerm.isFavorite ? 'Bỏ yêu thích' : 'Yêu thích',
-            icon: Icon(
-              currentTerm.isFavorite
-                  ? Icons.favorite_rounded
-                  : Icons.favorite_border_rounded,
-              color: currentTerm.isFavorite ? AppColors.favorite : null,
-            ),
+          FavoriteButton(
+            key: ValueKey(currentTerm.id),
+            isFavorite: currentTerm.isFavorite,
             onPressed: () {
               context.read<TermProvider>().update(
                 currentTerm.copyWith(isFavorite: !currentTerm.isFavorite),

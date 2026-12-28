@@ -2,6 +2,54 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+/// Vòng chạy từ 0 khi xuất hiện và từ giá trị cũ khi dữ liệu đổi.
+class AnimatedProgressRing extends StatelessWidget {
+  final double progress;
+  final Color color;
+  final Color trackColor;
+  final double size;
+  final double strokeWidth;
+  final Widget? child;
+
+  const AnimatedProgressRing({
+    super.key,
+    required this.progress,
+    required this.color,
+    required this.trackColor,
+    this.size = 76,
+    this.strokeWidth = 8,
+    this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final target = progress.clamp(0.0, 1.0);
+    if (MediaQuery.disableAnimationsOf(context)) {
+      return ProgressRing(
+        progress: target,
+        color: color,
+        trackColor: trackColor,
+        size: size,
+        strokeWidth: strokeWidth,
+        child: child,
+      );
+    }
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: target),
+      duration: const Duration(milliseconds: 600),
+      curve: Curves.easeOut,
+      builder: (context, value, _) => ProgressRing(
+        progress: value,
+        color: color,
+        trackColor: trackColor,
+        size: size,
+        strokeWidth: strokeWidth,
+        child: child,
+      ),
+    );
+  }
+}
+
 /// Vòng tiến trình tự vẽ bằng [CustomPainter] với `drawArc` (B3, B4).
 class ProgressRing extends StatelessWidget {
   final double progress; // 0.0 -> 1.0
