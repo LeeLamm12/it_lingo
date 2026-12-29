@@ -16,6 +16,21 @@ bool shouldSeedTerms({
   return existingRowCount == 0 || savedVersion < targetVersion;
 }
 
+/// Chỉ thêm ID chưa có trong một giao dịch, giữ nguyên dữ liệu học cũ.
+Future<int> insertNewTerms(Database db, List<Term> terms) {
+  return db.transaction((txn) async {
+    final rows = await txn.query('terms', columns: ['id']);
+    final ids = rows.map((row) => row['id'] as String).toSet();
+    var count = 0;
+    for (final term in terms) {
+      if (!ids.add(term.id)) continue;
+      await txn.insert('terms', term.toMap());
+      count++;
+    }
+    return count;
+  });
+}
+
 class DbHelper {
   DbHelper._();
   static final DbHelper instance = DbHelper._();
@@ -59,7 +74,8 @@ class DbHelper {
     final db = await database;
     final prefs = await SharedPreferences.getInstance();
     final savedVersion = prefs.getInt(seedVersionKey) ?? 0;
-    final count = Sqflite.firstIntValue(
+    final count =
+        Sqflite.firstIntValue(
           await db.rawQuery('SELECT COUNT(*) FROM $_tableName'),
         ) ??
         0;
@@ -89,10 +105,7 @@ class DbHelper {
 
   Future<List<Term>> getAll() async {
     final db = await database;
-    final rows = await db.query(
-      _tableName,
-      orderBy: 'term COLLATE NOCASE ASC',
-    );
+    final rows = await db.query(_tableName, orderBy: 'term COLLATE NOCASE ASC');
     return rows.map(Term.fromMap).toList();
   }
 
@@ -101,22 +114,17 @@ class DbHelper {
     return db.insert(_tableName, t.toMap());
   }
 
+  Future<int> insertDownloadedTerms(List<Term> terms) async {
+    return insertNewTerms(await database, terms);
+  }
+
   Future<int> update(Term t) async {
     final db = await database;
-    return db.update(
-      _tableName,
-      t.toMap(),
-      where: 'id = ?',
-      whereArgs: [t.id],
-    );
+    return db.update(_tableName, t.toMap(), where: 'id = ?', whereArgs: [t.id]);
   }
 
   Future<int> delete(String id) async {
     final db = await database;
-    return db.delete(
-      _tableName,
-      where: 'id = ?',
-      whereArgs: [id],
-    );
+    return db.delete(_tableName, where: 'id = ?', whereArgs: [id]);
   }
 }

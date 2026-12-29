@@ -1,0 +1,102 @@
+[
+  {
+    "id": "pro_promise",
+    "term": "Promise",
+    "definition": "Đối tượng đại diện cho kết quả hoặc lỗi của một thao tác bất đồng bộ trong tương lai.",
+    "major": "programming",
+    "example": "Hàm tải dữ liệu trả về Promise để xử lý kết quả khi tải xong.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Promise",
+    "aliases": [],
+    "related": ["pro_asynchronous", "pro_callback"]
+  },
+  {
+    "id": "pro_callback",
+    "term": "Callback Function",
+    "definition": "Hàm được truyền vào hàm khác để được gọi khi cần xử lý một sự kiện hoặc kết quả.",
+    "major": "programming",
+    "example": "Hàm xử lý được gọi khi người dùng bấm nút.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Callback_function",
+    "aliases": ["Hàm gọi lại"],
+    "related": ["pro_function", "pro_closure"]
+  },
+  {
+    "id": "pro_hoisting",
+    "term": "Hoisting",
+    "definition": "Hiện tượng trong JavaScript khi khai báo có ảnh hưởng đến phạm vi trước vị trí xuất hiện của nó trong mã.",
+    "major": "programming",
+    "example": "Một khai báo hàm có thể được gọi trước dòng khai báo trong cùng phạm vi.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Hoisting",
+    "aliases": [],
+    "related": ["pro_function"]
+  },
+  {
+    "id": "pro_prototype",
+    "term": "Prototype",
+    "definition": "Đối tượng mà một đối tượng khác có thể kế thừa thuộc tính trong JavaScript.",
+    "major": "programming",
+    "example": "Các đối tượng có thể dùng chung phương thức qua prototype.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/Prototype",
+    "aliases": [],
+    "related": ["pro_object", "pro_inheritance"]
+  },
+  {
+    "id": "net_cors",
+    "term": "CORS",
+    "definition": "Cơ chế dùng tiêu đề HTTP để cho phép trình duyệt truy cập tài nguyên từ nguồn khác theo chính sách của máy chủ.",
+    "major": "network",
+    "example": "Máy chủ cho phép một trang web ở tên miền khác đọc phản hồi API.",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/CORS",
+    "aliases": ["Cross-Origin Resource Sharing"],
+    "related": ["net_http", "pro_api"]
+  },
+  {
+    "id": "net_websocket",
+    "term": "WebSocket",
+    "definition": "Giao thức cho phép hai bên trao đổi dữ liệu hai chiều qua một kết nối được duy trì.",
+    "major": "network",
+    "example": "Ứng dụng trò chuyện nhận tin nhắn mới qua kết nối WebSocket.",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc6455",
+    "aliases": [],
+    "related": ["net_tcp", "net_http"]
+  },
+  {
+    "id": "net_doh",
+    "term": "DNS over HTTPS",
+    "definition": "Cách gửi truy vấn DNS qua HTTPS để bảo vệ nội dung truy vấn trên đường truyền tới máy chủ DNS.",
+    "major": "network",
+    "example": "Trình duyệt gửi yêu cầu phân giải tên miền qua kết nối HTTPS.",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8484",
+    "aliases": ["DoH"],
+    "related": ["net_dns", "net_tls"]
+  },
+  {
+    "id": "sec_hsts",
+    "term": "HTTP Strict Transport Security",
+    "definition": "Chính sách yêu cầu trình duyệt chỉ kết nối tới tên miền qua HTTPS trong một khoảng thời gian.",
+    "major": "security",
+    "example": "Trang web gửi tiêu đề HSTS để trình duyệt ưu tiên HTTPS ở các lần truy cập sau.",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc6797",
+    "aliases": ["HSTS"],
+    "related": ["net_http", "net_tls"]
+  },
+  {
+    "id": "sec_jwt",
+    "term": "JSON Web Token",
+    "definition": "Định dạng gọn để truyền các thông tin xác nhận dưới dạng JSON, có thể được ký hoặc mã hóa.",
+    "major": "security",
+    "example": "Dịch vụ kiểm tra chữ ký của JWT trước khi dùng thông tin bên trong.",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc7519",
+    "aliases": ["JWT"],
+    "related": ["pro_json", "sec_digital_signature"]
+  },
+  {
+    "id": "sec_oauth2",
+    "term": "OAuth 2.0",
+    "definition": "Khung cấp quyền cho phép ứng dụng truy cập tài nguyên thay mặt người dùng trong phạm vi được cho phép.",
+    "major": "security",
+    "example": "Người dùng cho phép ứng dụng đọc lịch mà không cung cấp mật khẩu cho ứng dụng.",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc6749",
+    "aliases": ["OAuth 2"],
+    "related": ["sec_authorization", "sec_authentication"]
+  }
+]
