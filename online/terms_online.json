@@ -98,5 +98,15 @@
     "source_url": "https://www.rfc-editor.org/rfc/rfc6749",
     "aliases": ["OAuth 2"],
     "related": ["sec_authorization", "sec_authentication"]
+  },
+  {
+    "id": "test",
+    "term": "OAuth 2.0",
+    "definition": "test.",
+    "major": "security",
+    "example": "test.",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc6749",
+    "aliases": ["OAuth 2"],
+    "related": ["sec_authorization", "sec_authentication"]
   }
 ]
