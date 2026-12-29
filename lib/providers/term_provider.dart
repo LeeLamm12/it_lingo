@@ -28,10 +28,13 @@ class TermProvider extends ChangeNotifier {
     await load();
   }
 
-  Future<int> saveDownloadedTerms(List<Term> terms) async {
-    final count = await _db.insertDownloadedTerms(terms);
-    if (count > 0) await load();
-    return count;
+  Future<int> saveDownloadedTerms(List<Term> terms) async =>
+      (await saveDownloadedTermIds(terms)).length;
+
+  Future<List<String>> saveDownloadedTermIds(List<Term> terms) async {
+    final ids = await _db.insertDownloadedTermIds(terms);
+    if (ids.isNotEmpty) await load();
+    return ids;
   }
 
   Future<void> update(Term t) async {
