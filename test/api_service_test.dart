@@ -165,8 +165,9 @@ void main() {
       definition: 'Khác',
       major: 'programming',
     );
-    expect(await insertNewTerms(db, [duplicate, fresh, fresh]), 1);
+    expect(await insertNewTermIds(db, [duplicate, fresh, fresh]), ['b']);
     expect(db.rows['a'], original.toMap());
+    expect(await insertNewTermIds(db, [duplicate, fresh]), isEmpty);
     expect(await insertNewTerms(db, [duplicate, fresh]), 0);
   });
 }

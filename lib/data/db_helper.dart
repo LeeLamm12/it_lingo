@@ -17,17 +17,20 @@ bool shouldSeedTerms({
 }
 
 /// Chỉ thêm ID chưa có trong một giao dịch, giữ nguyên dữ liệu học cũ.
-Future<int> insertNewTerms(Database db, List<Term> terms) {
+Future<int> insertNewTerms(Database db, List<Term> terms) async =>
+    (await insertNewTermIds(db, terms)).length;
+
+Future<List<String>> insertNewTermIds(Database db, List<Term> terms) {
   return db.transaction((txn) async {
     final rows = await txn.query('terms', columns: ['id']);
     final ids = rows.map((row) => row['id'] as String).toSet();
-    var count = 0;
+    final inserted = <String>[];
     for (final term in terms) {
       if (!ids.add(term.id)) continue;
       await txn.insert('terms', term.toMap());
-      count++;
+      inserted.add(term.id);
     }
-    return count;
+    return inserted;
   });
 }
 
@@ -115,7 +118,11 @@ class DbHelper {
   }
 
   Future<int> insertDownloadedTerms(List<Term> terms) async {
-    return insertNewTerms(await database, terms);
+    return (await insertDownloadedTermIds(terms)).length;
+  }
+
+  Future<List<String>> insertDownloadedTermIds(List<Term> terms) async {
+    return insertNewTermIds(await database, terms);
   }
 
   Future<int> update(Term t) async {

@@ -11,6 +11,7 @@ import '../widgets/home_study_header.dart';
 import '../widgets/term_search_delegate.dart';
 import '../widgets/term_tile.dart';
 import 'favorites_screen.dart';
+import 'import_screen.dart';
 import 'term_detail_screen.dart';
 import 'term_form_screen.dart';
 
@@ -82,6 +83,16 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         actions: [
+          IconButton(
+            tooltip: 'Nhập thuật ngữ online',
+            icon: const Icon(Icons.cloud_download_rounded),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ImportScreen()),
+              );
+            },
+          ),
           IconButton(
             tooltip: 'Tìm kiếm',
             icon: const Icon(Icons.search_rounded),
