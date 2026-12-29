@@ -101,7 +101,7 @@
   },
   {
     "id": "test",
-    "term": "OAuth 2.0",
+    "term": "test",
     "definition": "test.",
     "major": "security",
     "example": "test.",
