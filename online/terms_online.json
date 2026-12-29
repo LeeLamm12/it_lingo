@@ -98,5 +98,5 @@
     "source_url": "https://www.rfc-editor.org/rfc/rfc6749",
     "aliases": ["OAuth 2"],
     "related": ["sec_authorization", "sec_authentication"]
-  }
+  },
 ]
